@@ -1,4 +1,0 @@
-- **Inicio**: [[Home]]
-- **Guías**:
-  - [[Tutorial Markdown]]
-  - [[Comandos Git]]
