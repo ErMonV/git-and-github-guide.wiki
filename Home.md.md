@@ -1,4 +1,4 @@
 # Índice
 
-- [Tutorial Markdown](/Tutorial-Markdown.md)
+- [Tutorial Markdown](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown.md)
 - [Comandos Git](/Comandos-Git)
