@@ -20,7 +20,7 @@ Hay distribuciones de Git para sistemas Linux y POSIX en el sitio web oficial Gi
 
 https://git-scm.com
 
-# CONFIGURAR HERRAMIENTAS
+# Configurar herramientas
 
 Configura la información del usuario para todos los repositorios locales
 
