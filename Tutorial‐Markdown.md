@@ -119,7 +119,9 @@ Comando 3
 
 ## Videos
 
-![9. Vídeos | Curso de Markdown desde cero](https://www.youtube.com/watch?v=1BzzckYqT9w)
+En Markdown (como en GitHub, Obsidian, o plataformas similares), no puedes incrustar directamente la previsualización de un video como lo harías en HTML con un tag <video>. Sin embargo, hay varias formas de lograr un efecto similar:
+
+[![Miniatura clickeable de un video](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoiMtJG_PC4lsb3-GZAiTZkUXAm3VlkJC1Ag&s)](https://www.youtube.com/watch?v=9eaA1-U3Nyk)
 
 ---
 
