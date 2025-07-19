@@ -58,6 +58,13 @@ Visita el tutorial de markdown: [Texto que toma el lugar del enlace](https://www
 	1. Item 3.1
 	2. Item 3.2
 
+## Listas de tareas
+
+- [x] Task 1
+- [ ] Task 2
+- [ ] Task 3
+- [ ] \(Si se escribe entre parentesis, se pone antes un \) Task 4
+
 ---
 
 ## Tablas
