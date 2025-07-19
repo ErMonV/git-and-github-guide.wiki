@@ -1,12 +1,62 @@
-# Encabezado 1
+[Sintaxis de escritura y formato básicos](https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 
-## Encabezado 2
+[Trabajar con formato avanzado](https://docs.github.com/es/get-started/writing-on-github/working-with-advanced-formatting)
+
+---
+
+## Encabezado colapsado
+
+<details>
+
+<summary>Tips para secciones colapsadas</summary>
+
+### Ejemplo con contenido
+Contenido contenido contenido contenido.
+
+```ruby
+   contenido
+```
+
+</details>
+
+Opcionalmente, para que la sección se muestre como abierta de manera predeterminada, agregue el atributo open a la etiqueta \<details>:
+
+\<details open>
+
+---
+
+<details>
+<summary>Encabezados</summary>
+
+# Encabezado 1 (con separador)
+
+## Encabezado 2 (con separador)
 
 ### Encabezado 3
 
 #### Encabezado 4
 
+</details>
+
 ---
+
+<details>
+
+<summary>Comentarios</summary>
+
+El contenido bajo el siguiente formato no se mostrará en el renderizado de Markdown:
+
+\<!-- Comentario -->
+
+<!-- Este contenido no se mostrará en el renderizado de Markdown -->
+
+</details>
+
+---
+
+<details>
+
+<summary>Texto</summary>
 
 Texto normal
 
@@ -22,11 +72,43 @@ _Italica_
 
 **~~Este es un texto combinado tachado + negritas~~**
 
-> Quote: Meega nala kweesta
+</details>
+
+---
+
+<details>
+
+<summary>Ignorar formato Markdown</summary>
+
+Texto de ejemplo: Cambiar el nombre de \*proyecto-nuevo\* a \*proyecto-viejo\*. < --- En este caso, se evitan las negritas a pesar del texto entre asteriscos.
+
+</details>
+
+---
+
+<details>
+
+<summary>Quotes</summary>
+
+> Frase: Meega nala kweesta
+
+</details>
+
+---
+
+<details>
+
+<summary>Emojis</summary>
 
 Emojis: :smile_cat:
 
+</details>
+
 ---
+
+<details>
+
+<summary>Enlaces</summary>
 
 ## Enlace
 
@@ -38,18 +120,29 @@ Visita el tutorial de markdown: [Texto que toma el lugar del enlace](https://www
 
 ## Referencias
 
-Esto es una referencia[ref]
+Esta es una referencia a un [video][YouTube] de YouTube.
 
-Here is a simple footnote[^1].
-A footnote can also have multiple lines[^2].
+Este es un texto con dos referencias<sup>[1]</sup> y otra más<sup>[2]</sup>.  
 
-[ref]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s
+Referencias:
 
-[^1]: My reference.
-[^2]: To add line breaks within a footnote, prefix new lines with 2 spaces.
-  This is a second line.
+\[YouTube]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s.
+
+\[1]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s.
+
+\[2]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s.
+
+[YouTube]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s "Tooltip opcional"
+[1]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s
+[2]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s
+
+</details>
 
 ---
+
+<details>
+
+<summary>Listas</summary>
 
 ## Lista desordenadas
  
@@ -74,17 +167,42 @@ A footnote can also have multiple lines[^2].
 - [ ] Task 3
 - [ ] \(Si se escribe entre parentesis, se pone antes un \) Task 4
 
+</details>
+
 ---
 
-## Tablas
+<details>
+
+<summary>Tablas</summary>
 
 [Sugerencia: Markdown Tables generator](https://www.tablesgenerator.com/markdown_tables)
 
-| Item 1 | Item 2 | Item 3 |
-| ------ | ------ | ------ |
-| P1      | P2     | P3     |
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+Puede alinear el texto a la izquierda, a la derecha o en el centro de una columna al incluir dos puntos : a la izquierda, a la derecha o a ambos lados de los guiones en la línea de encabezamiento.
+
+| Left-aligned | Center-aligned | Right-aligned |
+| :---         |     :---:      |          ---: |
+| git status   | git status     | git status    |
+| git diff     | git diff       | git diff      |
+
+Para incluir una barra vertical | como contenido en su celda, utilice una \ antes de la barra vertical:
+
+| Name     | Character |
+| ---      | ---       |
+| Backtick | `         |
+| Pipe     | \|        |
+
+</details>
 
 ---
+
+<details>
+
+<summary>Código</summary>
 
 ## Código inline
 
@@ -104,6 +222,14 @@ print("Adios")
 # En este bloque indicamos el lenguaje de programacion especifico
 ```
 
+Para mostrar las comillas simples triples en un bloque de código cercado, enciérralas en comillas simples cuádruples.
+
+````
+```
+Look! You can see my backticks.
+```
+````
+
 ## Command prompt
 
 ~~~
@@ -113,17 +239,25 @@ Comando 2
 Comando 3
 ~~~
 
+</details>
+
 ---
 
-## Imágenes
+<details>
+
+<summary>Imágenes</summary>
 
 ![Texto de la imagen](https://images.unsplash.com/photo-1741696482470-37544b32e8e6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
 
 ![Texto de la imagen](https://media.giphy.com/media/v1.Y2lkPTgyYTE0OTNieG9zcWU0dXJ2dG9kcGd3b2c0NDRzNDk0bWdhbThscjI3ajZ0aHRqcSZlcD12MV9naWZzX3RyZW5kaW5nJmN0PWc/xT4uQ8In2MldI3JL56/giphy.gif)
 
+</details>
+
 ---
 
-## Insignias o badges
+<details>
+
+<summary>Insignias (badges)</summary>
 
 ![](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)
 
@@ -131,44 +265,108 @@ Comando 3
 
 ![GitHub followers](https://img.shields.io/github/followers/ErMonV)
 
+</details>
+
 ---
 
-## Videos
+<details>
+
+<summary>Videos</summary>
 
 En Markdown (como en GitHub, Obsidian, o plataformas similares), no puedes incrustar directamente la previsualización de un video como lo harías en HTML con un tag <video>. Sin embargo, hay varias formas de lograr un efecto similar:
 
 [![Miniatura clickeable de un video](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoiMtJG_PC4lsb3-GZAiTZkUXAm3VlkJC1Ag&s)](https://www.youtube.com/watch?v=9eaA1-U3Nyk)
 
----
+</details>
 
 ---
-## Ecuaciones LaTex
 
-$$ \sqrt[3]{\frac{250}{2}} = \sqrt[3]{125} = 5 $$
+<details>
 
-$$ \int_0^{\infty} x \mathrm{d}x $$
+<summary>Alertas</summary>
 
-$$ \lim_{x\rightarrow\infty}\frac{3+x}{x^2} $$
+> [!NOTE]
+> Información útil que los usuarios deben conocer, incluso al leer el contenido por encima.
 
-$$ \begin{matrix}
+> [!TIP]
+> Consejos útiles para hacer las cosas mejor o más fácilmente.
+
+> [!IMPORTANT]
+> Información clave que los usuarios necesitan conocer para lograr su objetivo.
+
+> [!WARNING]
+> Información urgente que requiere atención inmediata del usuario para evitar problemas.
+
+> [!CAUTION]
+> Advierte sobre los riesgos o las consecuencias negativas de ciertas acciones.
+
+</details>
+
+---
+
+<details>
+
+<summary>Expresiones matemáticas</summary>
+
+Para habilitar una comunicación clara de las expresiones matemáticas, GitHub admite expresiones matemáticas con formato LaTeX en Markdown.
+Hay dos opciones para delimitar una expresión matemática insertada con el texto. Puedes rodear la expresión con símbolos de dólar ($) o iniciar la expresión con $` y terminarla con `$. Esta última sintaxis es útil cuando la expresión que escribes contiene caracteres que se superponen con la sintaxis de Markdown.
+
+Esta oración usa delimitadores `$` para mostrar math inline: $\sqrt{3x-1}+(1+x)^2$
+
+Esta oración usa delimitadores $ \` y \` $ para mostrar math inline: $`\sqrt{3x-1}+(1+x)^2`$
+
+Dentro de una expresión matemática, agrega el símbolo \ antes del símbolo $ explícito.
+
+Esta expresión utiliza `\$` para mostrar un signo de dólar: $`\sqrt{\$4}`$
+
+Fuera de una expresión matemática, pero en la misma línea, rodea de etiquetas "span" el símbolo $ explícito.
+
+Para dividir <span>$</span>100 por la mitad, calculamos $100/2$
+
+$\sqrt[3]{\frac{250}{2}} = \sqrt[3]{125} = 5$
+
+$\int_0^{\infty} x \mathrm{d}x$
+
+$\lim_{x\rightarrow\infty}\frac{3+x}{x^2}$
+
+Para agregar una expresión matemática como un bloque, empieza una línea nueva y delimita la expresión con dos símbolos de dólar ($$).
+
+**The Cauchy-Schwarz Inequality**
+
+$$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
+
+$$\begin{matrix}
 5 & 4 & 8 \\  
 4 & 0 & 7 \\  
 3 & 5 & 6
-\end{matrix} $$
+\end{matrix}$$
 
-$$ \begin{equation}
+$$\begin{equation}
 F = ma \quad\text{Segunda ley de Newton}
-\end{equation} $$
+\end{equation}$$
+
+Otra opción es usar la sintaxis de bloque de código ```math para mostrar una expresión matemática como un bloque. Con esta sintaxis, no es necesario usar los delimitadores $$. Lo siguiente se representará igual que antes:
+
+**The Cauchy-Schwarz Inequality**
+```math
+\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)
+```
+
 
 GitHub no soporta entornos LaTeX complejos como multline, align, o saltos de línea (\\) en su renderizado nativo de Markdown. Pero hay soluciones efectivas:
-$$ \begin{multline}
+
+$$\begin{multline}
 (x+y+z)^3+k = x^3+y^3+z^3 \\  
 + 3x^2y + 3x^2z + 3xy^2 + 3y^2z + 3xz^2 + 3yz^2 + 6xyz + k
-\end{multline} $$
+\end{multline}$$
+
+</details>
 
 ---
 
-## Diagramas en mermaid
+<details>
+
+<summary>Uso de mermaid</summary>
 
 [Sugerencia: Mermaid Live Editor](https://mermaid.live/edit#pako:eNpVjUFvgkAQhf_KZk5tgkZABfbQpGLrxaQ9eCp4mMjIEmWXLEusBf57F4ypfad5ed9708JBZQQcjmd1OQjUhu3WqWRWr0ksdFGbEus9m0xeug0ZVipJ146tnjaK1UJVVSHz5xu_GiAWt9sBI2ZEIU_9LYrH_oekjq2TLVZGVfvHZHdRHXtLik9h5_8nQpNtvSdH5EecHFCzGPWIgAO5LjLgRjfkQEm6xMFCO6QpGEElpcDtmaE-pZDK3nYqlF9KlfeaVk0uwG6fa-uaKkND6wJzjX8IyYx0rBppgC_GBeAtfAP3l8tp6LteGMy8pRt6ngNX4PNw6s2jKFi4cz-IIj_sHfgZX86mYbCYPcjtfwG0QnUd)
 
@@ -316,118 +514,198 @@ gitGraph
 
 ```mermaid
 pie title Pets adopted by volunteers
-	"Dogs" : 386
-	"Cats" : 85
-	"Rats" : 15
+    "Dogs" : 386
+    "Cats" : 85
+    "Rats" : 15
 ```
 
 
 ```mermaid
 mindmap
-	root((mindmap))
-		Origins
-			Long history
-			::icon(fa fa-book)
-			Popularisation
-				British popular psychology author Tony Buzan
-		Research
-			On effectiveness<br/>and features
-			On Automatic creation
-				Uses
-					Creative techniques
-					Strategic planning
-					Argument mapping
-		Tools
-			Pen and paper
-			Mermaid
+    root((mindmap))
+        Origins
+            Long history
+            ::icon(fa fa-book)
+            Popularisation
+                British popular psychology author Tony Buzan
+        Research
+            On effectiveness<br/>and features
+            On Automatic creation
+                Uses
+                    Creative techniques
+                    Strategic planning
+                    Argument mapping
+        Tools
+            Pen and paper
+            Mermaid
 ```
 
 
 ```mermaid
 quadrantChart
-
-    title Reach and engagement of campaigns
-
-    x-axis Low Reach --> High Reach
-
-    y-axis Low Engagement --> High Engagement
-
-    quadrant-1 We should expand
-
-    quadrant-2 Need to promote
-
-    quadrant-3 Re-evaluate
-
-    quadrant-4 May be improved
-
-    Campaign A: [0.3, 0.6]
-
-    Campaign B: [0.45, 0.23]
-
-    Campaign C: [0.57, 0.69]
-
-    Campaign D: [0.78, 0.34]
-
-    Campaign E: [0.40, 0.34]
-
-    Campaign F: [0.35, 0.78]
+    title Reach and engagement of campaigns
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 We should expand
+    quadrant-2 Need to promote
+    quadrant-3 Re-evaluate
+    quadrant-4 May be improved
+    Campaign A: [0.3, 0.6]
+    Campaign B: [0.45, 0.23]
+    Campaign C: [0.57, 0.69]
+    Campaign D: [0.78, 0.34]
+    Campaign E: [0.40, 0.34]
+    Campaign F: [0.35, 0.78]
 ```
 
 
 ```mermaid
 xychart-beta
-
-    title "Sales Revenue"
-
-    x-axis [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
-
-    y-axis "Revenue (in $)" 4000 --> 11000
-
-    bar [5000, 6000, 7500, 8200, 9500, 10500, 11000, 10200, 9200, 8500, 7000, 6000]
-
-    line [5000, 6000, 7500, 8200, 9500, 10500, 11000, 10200, 9200, 8500, 7000, 6000]
+    title "Sales Revenue"
+    x-axis [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
+    y-axis "Revenue (in $)" 4000 --> 11000
+    bar [5000, 6000, 7500, 8200, 9500, 10500, 11000, 10200, 9200, 8500, 7000, 6000]
+    line [5000, 6000, 7500, 8200, 9500, 10500, 11000, 10200, 9200, 8500, 7000, 6000]
 ```
 
 
 ```mermaid
 block-beta
+    columns 3
+    doc>"Document"]:3
+    space down1<[" "]>(down) space
 
-    columns 3
-
-    doc>"Document"]:3
-
-    space down1<[" "]>(down) space
-
-  
-
-  block:e:3
-
-          l["left"]
-
-          m("A wide one in the middle")
-
-          r["right"]
-
-  end
-
-    space down2<[" "]>(down) space
-
-    db[("DB")]:3
-
-    space:3
-
-    D space C
-
-    db --> D
-
-    C --> db
-
-    D --> C
-
-    style m fill:#d6d,stroke:#333,stroke-width:4px
+  block:e:3
+          l["left"]
+          m("A wide one in the middle")
+          r["right"]
+  end
+    space down2<[" "]>(down) space
+    db[("DB")]:3
+    space:3
+    D space C
+    db --> D
+    C --> db
+    D --> C
+    style m fill:#d6d,stroke:#333,stroke-width:4px
 ```
 
+</details>
 
-```mermaid
+---
 
+<details>
+
+<summary>Uso de GeoJSON</summary>
+
+```geojson
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "ID": 0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+              [-90,35],
+              [-90,30],
+              [-85,30],
+              [-85,35],
+              [-90,35]
+          ]
+        ]
+      }
+    }
+  ]
+}
 ```
+</details>
+
+---
+
+<details>
+
+<summary>Uso de TopoJSON</summary>
+
+```topojson
+{
+  "type": "Topology",
+  "transform": {
+    "scale": [0.0005000500050005, 0.00010001000100010001],
+    "translate": [100, 0]
+  },
+  "objects": {
+    "example": {
+      "type": "GeometryCollection",
+      "geometries": [
+        {
+          "type": "Point",
+          "properties": {"prop0": "value0"},
+          "coordinates": [4000, 5000]
+        },
+        {
+          "type": "LineString",
+          "properties": {"prop0": "value0", "prop1": 0},
+          "arcs": [0]
+        },
+        {
+          "type": "Polygon",
+          "properties": {"prop0": "value0",
+            "prop1": {"this": "that"}
+          },
+          "arcs": [[1]]
+        }
+      ]
+    }
+  },
+  "arcs": [[[4000, 0], [1999, 9999], [2000, -9999], [2000, 9999]],[[0, 0], [0, 9999], [2000, 0], [0, -9999], [-2000, 0]]]
+}
+```
+
+</details>
+
+---
+
+<details>
+
+<summary>Uso de modelos STL 3D</summary>
+
+```stl
+solid cube_corner
+  facet normal 0.0 -1.0 0.0
+    outer loop
+      vertex 0.0 0.0 0.0
+      vertex 1.0 0.0 0.0
+      vertex 0.0 0.0 1.0
+    endloop
+  endfacet
+  facet normal 0.0 0.0 -1.0
+    outer loop
+      vertex 0.0 0.0 0.0
+      vertex 0.0 1.0 0.0
+      vertex 1.0 0.0 0.0
+    endloop
+  endfacet
+  facet normal -1.0 0.0 0.0
+    outer loop
+      vertex 0.0 0.0 0.0
+      vertex 0.0 0.0 1.0
+      vertex 0.0 1.0 0.0
+    endloop
+  endfacet
+  facet normal 0.577 0.577 0.577
+    outer loop
+      vertex 1.0 0.0 0.0
+      vertex 0.0 1.0 0.0
+      vertex 0.0 0.0 1.0
+    endloop
+  endfacet
+endsolid
+```
+</details>
+
