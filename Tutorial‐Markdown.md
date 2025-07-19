@@ -24,6 +24,8 @@ _Italica_
 
 > Quote: Meega nala kweesta
 
+Emojis: :smile_cat:
+
 ---
 
 ## Enlace
@@ -36,9 +38,16 @@ Visita el tutorial de markdown: [Texto que toma el lugar del enlace](https://www
 
 ## Referencias
 
-[Esto es una referencia][ref]
+Esto es una referencia[ref]
 
-[ref]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s)
+Here is a simple footnote[^1].
+A footnote can also have multiple lines[^2].
+
+[ref]: https://www.youtube.com/watch?v=_hI14xuvQag&t=231s
+
+[^1]: My reference.
+[^2]: To add line breaks within a footnote, prefix new lines with 2 spaces.
+  This is a second line.
 
 ---
 
