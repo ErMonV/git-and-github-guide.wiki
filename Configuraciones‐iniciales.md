@@ -33,8 +33,6 @@
 
 ## 🚀 Cómo Crear tu Primer Repositorio
 
-### Opción 1: Inicializar repositorio local
-
 1. Crear carpeta para el proyecto
    ```bash
    mkdir mi-proyecto
@@ -71,31 +69,18 @@
    git commit -m "Primer commit: agregado README"
    ```
    
-### Opción 2: Clonar repositorio existente
-
-❗❗❗ NOTA: Para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura), necesitas realizar la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
-
-1. Copiar URL desde GitHub/GitLab/Bitbucket
-   ```bash
-   git clone [URL-del-repositorio]
-   ```
-   
-2. Entrar al directorio del proyecto
-   ```bash
-   cd repositorio
-   ```
-   
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
-❗❗❗ NOTA: Para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura), necesitas realizar la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
+### Para crear y usar un nuevo repositorio:
 
-1. Crear repositorio remoto
+1. ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura)
+2. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente. Esto se explica más adelante):
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
    - Completa la información del repositorio
    - Sigue los pasos para inicializar repositorio local que vimos anteriormente
       - No inicialices con README si ya lo creaste localmente
 
-2. Conectar repositorio local con remoto por primera vez
+2. Conectar repositorio local con repositorio remoto por primera vez
 
    - Agregar origen remoto (cambia la URL por la tuya)
 
@@ -119,4 +104,18 @@
    ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
    ```bash
    git push
+   ```
+
+### Para utilizar repositorios existentes:
+
+1. ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
+
+2. Copiar URL desde GitHub/GitLab/Bitbucket
+   ```bash
+   git clone [URL-del-repositorio]
+   ```
+   
+3. Entrar al directorio del proyecto
+   ```bash
+   cd repositorio
    ```
