@@ -2,6 +2,11 @@
 
 * [Home](https://github.com/ErMonV/Git-GitHub-Notes/wiki)
 
-   * [Tutorial Markdown](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown)
+   * [Tutorial de Markdown](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown)
+
+   * [Comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal)
+   * [Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
+   * [Configuraciones iniciales de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
+
    * [Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet)
    * [Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
