@@ -6,7 +6,7 @@
 
    * [Comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal)
 
-   * [Tutorial de Git/GitHub]
+   * Tutorial de Git/GitHub
       * [Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
       * [Configuraciones iniciales de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
       * [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
