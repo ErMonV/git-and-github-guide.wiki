@@ -30,6 +30,7 @@
       ```bash
       git config --list
       ```
+---
 
 
 ## 🚀 Cómo Crear tu Primer Repositorio
@@ -74,6 +75,8 @@
    
 ### Opción 2: Clonar repositorio existente
 
+❗❗❗ NOTA: Para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura), necesitas configurar autenticación SSH.
+
 1. Copiar URL desde GitHub/GitLab/Bitbucket
    ```bash
    git clone [URL-del-repositorio]
@@ -85,6 +88,8 @@
    ```
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
+
+❗❗❗ NOTA: Para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura), necesitas configurar autenticación SSH.
 
 1. Crear repositorio remoto
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
