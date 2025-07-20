@@ -119,3 +119,16 @@
    ```bash
    cd repositorio
    ```
+
+4. Subir cambios (solo para el primer push)
+
+   Subir cambios a la rama main
+   
+   ```bash
+   git push -u origin main
+   ```
+   
+   ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
+   ```bash
+   git push
+   ```
