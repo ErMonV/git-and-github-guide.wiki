@@ -1,4 +1,6 @@
-# ⚙️ Configuración Inicial de Git
+# ⚙️ Configuraciones Iniciales
+
+## ⚙️ Configuración Inicial de Git
 
 1. Configurar tu nombre de usuario en Git a nivel global (para todos tus repositorios).
    ```bash
