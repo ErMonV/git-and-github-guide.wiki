@@ -1,4 +1,5 @@
 # ⚙️ Configuraciones Iniciales
+---
 
 ## ⚙️ Configuración Inicial de Git
 
@@ -31,7 +32,6 @@
       git config --list
       ```
 ---
-
 
 ## 🚀 Cómo Crear tu Primer Repositorio
 
@@ -86,6 +86,7 @@
    ```bash
    cd repositorio
    ```
+---
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
