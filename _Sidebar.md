@@ -10,7 +10,6 @@
 ## 🔗 Recursos
 - [Documentación Oficial Git](https://git-scm.com/docs)
 - [Guías GitHub](https://guides.github.com)
-- [Reportar Issues](https://github.com/ErMonV/Git-GitHub-Notes/issues)
 
 ---
 
