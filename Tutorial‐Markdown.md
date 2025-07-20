@@ -2,24 +2,22 @@ Para más información visita: [Sintaxis de escritura y formato básicos](https:
 
 ---
 
-## Encabezado colapsado
-
 <details>
 
-<summary>Tips para secciones colapsadas</summary>
+<summary>Encabezado colapsado</summary>
 
-### Ejemplo con contenido
-Contenido contenido contenido contenido.
+\<details>
 
-```ruby
-   contenido
-```
+\<summary>"Título del encabezado colapsado"</summary>
 
-</details>
+Cuerpo del texto
+
+\<details>
 
 Opcionalmente, para que la sección se muestre como abierta de manera predeterminada, agregue el atributo open a la etiqueta \<details>:
-
 \<details open>
+
+<details open>
 
 ---
 
