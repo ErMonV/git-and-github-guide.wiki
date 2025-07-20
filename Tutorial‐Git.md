@@ -1,5 +1,8 @@
 # Guía de Instalación y Configuración de Git y GitHub
 
+## 🤓 Comandos básicos de terminal
+Es importante primero conocer los [comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal).
+
 ## 📌 Requisitos principales
 
 ### 🔹 Instalar Git (obligatorio)
