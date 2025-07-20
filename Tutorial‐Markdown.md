@@ -4,20 +4,21 @@ Para más información visita: [Sintaxis de escritura y formato básicos](https:
 
 <details>
 
-<summary>Encabezado colapsado</summary>
+<summary>Estructura para encabezado colapsado</summary>
 
-\<details>
+**_\<details>_**
 
-\<summary>"Título del encabezado colapsado"</summary>
+**_\<summary>"Título del encabezado colapsado"\</summary>_**
 
-Cuerpo del texto
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas risus dolor, vehicula vitae tempor sed, congue facilisis nulla. Integer odio dui, lobortis nec imperdiet ac, laoreet vel lorem. Nam accumsan lacus et odio faucibus, varius iaculis mauris feugiat. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Ut at erat erat. Etiam malesuada euismod lorem, eu sagittis justo mollis ac. Duis mattis consectetur vulputate. Nulla leo odio, egestas vitae vestibulum ut, ullamcorper vitae erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Curabitur dictum nisi in tortor scelerisque finibus. Nam non laoreet ipsum, eget lobortis nisl. Phasellus congue eros ex, mollis pulvinar purus dignissim sit amet. Proin mattis mauris non sollicitudin iaculis. Sed vehicula nisl sit amet interdum aliquam. Mauris sed mi quis lorem volutpat maximus. Integer sit amet augue eget libero consequat sodales vel finibus sem.
 
-\<details>
+**_\<details>_**
 
 Opcionalmente, para que la sección se muestre como abierta de manera predeterminada, agregue el atributo open a la etiqueta \<details>:
-\<details open>
 
-<details open>
+**_\<details open>_**
+
+</details>
 
 ---
 
