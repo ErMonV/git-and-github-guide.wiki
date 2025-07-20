@@ -12,7 +12,7 @@
    ```
 3. Establecer 'main' como rama por defecto
    ```bash
-   git config --global init.default branch main
+   git config --global init.defaultBranch main
    ```
 4. Otras configuraciones recomendadas:
 
@@ -68,6 +68,10 @@
    ```bash
    git commit -m "Primer commit: agregado README"
    ```
+7. Ver historial de commits
+   ```bash
+   git log
+   ```
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
@@ -83,10 +87,10 @@
 
 2. Conectar repositorio local con repositorio remoto por primera vez
 
-   - Agregar origen remoto (cambia la URL por la tuya)
+   - Agregar origen remoto (cambia la URL por la tuya, ya sea en formato HTTPS o SSH)
 
       ```bash
-      git remote add origin https://github.com/tu-usuario/tu-repo.git
+      git remote add origin git@github.com:usuario/repo.git
       ```
          
    - Ver remotos configurados
@@ -109,7 +113,7 @@
 
 ### Para utilizar repositorios existentes:
 
-1. Copiar URL desde GitHub/GitLab/Bitbucket
+1. Copiar URL desde GitHub/GitLab/Bitbucket (ya sea en formato HTTPS o SSH)
    ```bash
    git clone [URL-del-repositorio]
    ```
@@ -119,6 +123,10 @@
    cd repositorio
    ```
    ⚠️ Primeras acciones recomendadas:
+      - Ver todas las ramas (locales y remotas)
+         ```bash
+         git branch -a
+         ```
       - Configurar rama principal (si no se hizo automáticamente):
          ```bash
          git checkout main  # o "master" según el repositorio
@@ -130,7 +138,7 @@
          # (Aseguras tener la última versión del código)
 
          # **Evitas trabajar accidentalmente en ramas equivocadas**  
-         # (Como `HEAD detached` que puede ocurrir en algunos casos)
+         # (Como ⚠️ `HEAD detached` que puede ocurrir en algunos casos)
          ```
       - Sincronizar cambios recientes:
          ```bash
