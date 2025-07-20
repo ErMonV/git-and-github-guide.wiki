@@ -71,10 +71,11 @@
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
+### ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura)
+
 ### Para crear y usar un nuevo repositorio:
 
-1. ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura)
-2. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente. Esto se explica más adelante):
+1. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente y clonarlo. Esto se explica más adelante):
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
    - Completa la información del repositorio
    - Sigue los pasos para inicializar repositorio local que vimos anteriormente
@@ -108,19 +109,39 @@
 
 ### Para utilizar repositorios existentes:
 
-1. ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
-
-2. Copiar URL desde GitHub/GitLab/Bitbucket
+1. Copiar URL desde GitHub/GitLab/Bitbucket
    ```bash
    git clone [URL-del-repositorio]
    ```
    
-3. Entrar al directorio del proyecto
+2. Entrar al directorio clonado del proyecto
    ```bash
    cd repositorio
    ```
+   ⚠️ Primeras acciones recomendadas:
+      - Configurar rama principal (si no se hizo automáticamente):
+         ```bash
+         git checkout main  # o "master" según el repositorio
 
-4. Subir cambios (solo para el primer push)
+         # **Confirmas que estás en la rama correcta**  
+         # (Algunos repositorios usan `main`, otros `master` o incluso otros nombres)
+
+         # **Sincronizas tu rama local con la remota**  
+         # (Aseguras tener la última versión del código)
+
+         # **Evitas trabajar accidentalmente en ramas equivocadas**  
+         # (Como `HEAD detached` que puede ocurrir en algunos casos)
+         ```
+      - Sincronizar cambios recientes:
+         ```bash
+         git pull
+         ```
+      - Crear una rama nueva para trabajar (buena práctica):
+         ```bash
+         git checkout -b mi-rama
+         ```
+   
+3. Subir cambios (solo para el primer push)
 
    Subir cambios a la rama main
    
