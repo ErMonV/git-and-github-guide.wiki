@@ -53,25 +53,40 @@ git merge feature/login
    git commit  # Git genera un mensaje automático
    ```
 
-### **Paso 4: Sube los cambios**  
+### **Paso 4: Sube los cambios y limpia**  
 ```bash
-git push origin main
+# Subir cambios (observa el -u para establecer upstream)
+git push -u origin main
+
+# Eliminar rama local y remota
+git branch -d feature/login
+git push origin --delete feature/login
 ```
 
 ---
 
 ## **4. Buenas Prácticas**  
-- **Usa `--no-ff`**: Evita merges invisibles (siempre crea un commit de fusión).  
-  ```bash
-  git merge --no-ff feature/login
-  ```
-- **Mergea solo cuando esté listo**: Nunca merges código no probado.  
-- **Sincroniza primero**: Siempre haz `git pull` antes de mergear.  
-- **Elimina ramas mergeadas**:  
-  ```bash
-  git branch -d feature/login  # Borra la rama local
-  git push origin --delete feature/login  # Borra la rama remota
-  ```
+1. **Mergea solo cuando esté listo**: Nunca merges código no probado. 
+2. Siempre usa --no-ff en merges importantes: Evita merges invisibles (siempre crea un commit de fusión).  
+   ```bash
+   git merge --no-ff feature/login
+   ```
+3. Sincroniza antes de mergear:
+   ```bash
+   git pull origin main # -> Equivale a git fetch origin + git merge origin/main  
+   # o git pull --rebase origin main -> Equivale a git fetch origin + git rebase origin/main
+   ```
+4. Elimina ramas mergeadas:
+   - Reduce desorden en el repositorio
+   - Evita confusiones futuras
+      ```bash
+     git branch -d feature/login  # Borra la rama local
+     git push origin --delete feature/login  # Borra la rama remota
+     ```
+5. Usa mensajes descriptivos:
+   ```bash
+   git merge --no-ff feature/login -m "FEAT: Merge login authentication system"
+   ```
 
 ---
 
@@ -81,6 +96,14 @@ git push origin main
 |---------|-------------|  
 | `git merge <rama>` | Fusiona una rama con la actual. |  
 | `git merge --abort` | Cancela el merge si hay conflictos. |  
+| `git merge --no-ff` | Merge con commit de fusión (recomendado). |
+
+| `git push -u origin main` | Sube cambios y establece upstream. |
+
+| `git branch -d feature` | Elimina rama local mergeada. |
+| `git push origin --delete feature` | Elimina rama remota. |
+
+
 | `git log --graph --oneline` | Muestra el historial de merges. |  
 | `git diff main..feature` | Compara cambios antes de mergear. |  
 
