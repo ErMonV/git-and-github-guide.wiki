@@ -414,25 +414,24 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A(["✨ New-File creado (guardado en Working Directory)"]) --"📥 git add"--> B["🟢 Pasa a Staging Area (New-File preparado para commit)"]
-    B --"💾 git commit -m 'mensaje'"--> C["🔶 Pasa al Repositorio (New-File guardado en historial de commits)"]
-    C --"✏️ Editar archivo"--> D["🔴 Cambios solo en Working Directory (cambios modificados no stageados 🚨)"]
-    D --"📥 git add"--> B
+    A(["✨ File en Working Directory (cambios no stageados 🚨)"]) --"📥 git add"--> B["🟢 File pasa a Staging Area con sus respectivas modificaciones (preparado para commit)"]
+    B --"💾 git commit -m 'mensaje'"--> C["🔶 File va al Repositorio (guardado en historial de commits)"]
+    C --"✏️ Editar archivo"--> A
 
     %% Estilos mejorados
     style A fill:#E1F5FE,stroke:#039BE5,stroke-width:2px
     style B fill:#E8F5E9,stroke:#43A047,stroke-width:2px
     style C fill:#FFF9C4,stroke:#FFD600,stroke-width:2px
-    style D fill:#FFEBEE,stroke:#EF5350,stroke-width:2px
-
+    
     classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
     class A start
 ```
+
 ```mermaid
 flowchart TD
-    Untracked file (e.g., a new file) --"git add"--> Staged
-    Staged --"git commit"--> Committed
-    Modified file --"git add"--> Staged
+	A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
+	B --"git commit"--> C["Committed"]
+	D["Modified file"] --"git add"--> B
 ```
 
 ---
