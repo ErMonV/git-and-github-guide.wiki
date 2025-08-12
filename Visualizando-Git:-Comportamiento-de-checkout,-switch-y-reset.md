@@ -413,19 +413,6 @@ flowchart TD
 ## Ciclo de vida de un archivo en Git: Working Directory → Staging → Repositorio
 
 ```mermaid
-gitGraph
-    commit id: "A"
-    commit id: "B"
-    branch feature/login
-    checkout feature/login
-    commit id: "C"
-    commit id: "D"
-    checkout main
-    commit id: "E"
-    commit id: "F"
-    commit id: "G"tag: "HEAD en main"
-```
-```mermaid
 flowchart TD
     A(["✨ New-File creado (guardado en Working Directory)"]) --"📥 git add"--> B["🟢 Pasa a Staging Area (New-File preparado para commit)"]
     B --"💾 git commit -m 'mensaje'"--> C["🔶 Pasa al Repositorio (New-File guardado en historial de commits)"]
@@ -440,6 +427,12 @@ flowchart TD
 
     classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
     class A start
+```
+```mermaid
+flowchart TD
+    Untracked file (e.g., a new file) --"git add"--> Staged
+    Staged --"git commit"--> Committed
+    Modified file --"git add"--> Staged
 ```
 
 ---
