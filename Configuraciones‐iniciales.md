@@ -33,7 +33,7 @@
 
 ## 🚀 Cómo Crear tu Primer Repositorio
 
-1. Crear carpeta para el proyecto
+1. Crear Working Directory en local
    ```bash
    mkdir mi-proyecto
    cd mi-proyecto
@@ -48,34 +48,58 @@
       git branch -m main  # Cambia de 'master' a 'main'
       ```
 
-3. Crear primer archivo
+3. Crear primer archivo en Working Directory local
    ```bash
    New-Item README.md
    ```
 
    Nota: A partir de aquí, puedes hacer otras modificaciones en el repositorio si así lo deseas, tal como editar el archivo.
 
-4. Ver estado del repositorio
-   ```bash
-   git status
-   ```
+   3.1. Ver estado del repositorio
+      ```bash
+      git status
+      ```
 
-5. Agregar archivos al área de staging
+4. Agregar archivos al área de staging
    ```bash
-   git add README.md
+   # git add README.md
    
    # o para agregar todos los archivos:
    git add .
    ```
 
-6. Hacer primer commit
+5. Hacer primer commit (guardar cambios en el historial de commits del repositorio)
    ```bash
-   git commit -m "Primer commit: agregado README"
+   git commit -m "Primer commit: agregar README"
    ```
-7. Ver historial de commits
-   ```bash
-   git log
-   ```
+   5.1. Ver historial de commits
+      ```bash
+      git log
+      ```
+
+## Ciclo de vida de un archivo
+
+```mermaid
+flowchart TD
+    A(["✨ File en Working Directory (cambios no stageados 🚨)"]) --"📥 git add"--> B["🟢 File pasa a Staging Area con sus respectivas modificaciones (preparado para commit)"]
+    B --"💾 git commit -m 'mensaje'"--> C["🔶 File va al Repositorio (guardado en historial de commits)"]
+    C --"✏️ Editar archivo"--> A
+
+    %% Estilos mejorados
+    style A fill:#E1F5FE,stroke:#039BE5,stroke-width:2px
+    style B fill:#E8F5E9,stroke:#43A047,stroke-width:2px
+    style C fill:#FFF9C4,stroke:#FFD600,stroke-width:2px
+    
+    classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
+    class A start
+```
+
+```mermaid
+flowchart TD
+	A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
+	B --"git commit"--> C["Committed"]
+	D["Modified file"] --"git add"--> B
+```
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
