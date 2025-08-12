@@ -21,6 +21,8 @@ gitGraph
 - "📍HEAD | main": Indica que **HEAD** está en la rama main (commit G).
 - feature/login: Rama separada con commits C y D.
 
+---
+
 # Git checkout
 
 ## Cambiar de commit
@@ -154,6 +156,8 @@ flowchart TD
     class B question
     class n1,n2,n5,n6,n7 action
 ```
+
+---
 
 # Git reset
 
@@ -436,4 +440,176 @@ flowchart TD
 
     classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
     class A start
+```
+
+---
+
+# Git switch
+
+## **Resumen: git switch vs git checkout vs git reset**
+
+### **1. git switch**
+
+- **Qué hace**:
+    
+    - Cambia entre **ramas** (ej: `git switch main`).
+        
+    - Crea y cambia a una rama nueva (`git switch -c nueva-rama`).
+        
+- **Diferencia clave**:
+    
+    - Especializado **solo para cambiar ramas** (más seguro y claro que `git checkout`).
+        
+    - No permite manipular commits individuales (para eso usa `git checkout <commit>`).
+        
+
+### **2. git checkout**
+
+- **Qué hace**:
+    
+    - Cambia ramas (**igual que `switch`**).
+        
+    - **Desplaza HEAD a un commit específico** (entra en _detached HEAD_):
+        
+        bash
+        
+        git checkout abc123  # HEAD apunta al commit abc123 (no a una rama).
+        
+    - Restaura archivos del repositorio al Working Directory (`git checkout -- archivo.txt`).
+        
+- **Diferencia clave**:
+    
+    - Es un **"navaja suiza"** (hace muchas cosas, lo que puede confundir).
+        
+    - `git switch` y `git restore` fueron creados para reemplazar sus funciones principales.
+        
+
+### **3. git reset**
+
+- **Qué hace**:
+    
+    - **Mueve HEAD y la rama actual** a un commit anterior (reescribe el historial).
+        
+    - Tres modos:
+        
+        - `--soft`: Conserva cambios en **Staging**.
+            
+        - `--mixed` (default): Conserva cambios en **Working Directory**.
+            
+        - `--hard`: **Borra todo** (Staging + Working Directory).
+            
+- **Diferencia clave**:
+    
+    - **No cambia entre ramas**, sino que **modifica el historial** de la rama actual.
+
+## **Tabla Comparativa**
+
+|Comando|Cambia ramas|Desplaza HEAD a commit|Restaura archivos|Reescribe historial|
+|---|---|---|---|---|
+|`git switch`|✅ Sí|❌ No|❌ No|❌ No|
+|`git checkout`|✅ Sí|✅ Sí (detached HEAD)|✅ Sí|❌ No|
+|`git reset`|❌ No|✅ Sí (en misma rama)|❌ No|✅ Sí|
+
+## **¿Cuándo usar cada uno?**
+
+- Para **cambiar de rama**: `git switch` (recomendado) o `git checkout`.
+    
+- Para **explorar commits viejos**: `git checkout <hash>`.
+    
+- Para **deshacer commits locales**: `git reset --soft/--mixed`.
+    
+- Para **descargar archivos del repositorio**: `git restore` (o `git checkout -- archivo`).
+    
+
+👉 **Regla mnemotécnica**:
+
+- `switch` → Solo ramas.
+    
+- `checkout` → Ramas + commits + archivos.
+    
+- `reset` → Borrar/reescribir commits.
+
+
+
+---
+---
+---
+
+# EXTRA
+
+### **`git restore` vs `git checkout -- archivo`**
+
+Ambos comandos restauran archivos a un estado anterior, pero con diferencias clave:
+
+### **1. `git restore` (Recomendado en Git moderno)**
+
+**Qué hace**:
+
+- Restaura archivos desde el **Staging Area** o el **último commit** al Working Directory.
+    
+- Diseñado para reemplazar el uso ambiguo de `git checkout -- archivo`.
+    
+
+#### **Casos de uso**:
+
+|Comando|Descripción|
+|---|---|
+|`git restore archivo.txt`|Descarta cambios en el Working Directory (lo vuelve igual al último commit).|
+|`git restore --staged archivo.txt`|Quita el archivo del Staging Area (pero mantiene cambios en Working Directory).|
+|`git restore --source=HEAD~2 archivo.txt`|Trae la versión del archivo desde 2 commits atrás.|
+
+**Ejemplo**:
+
+```bash
+# Descarta cambios locales en 'archivo.txt' (lo iguala al último commit):
+git restore archivo.txt
+
+# Quita 'archivo.txt' del Staging (pero guarda los cambios):
+git restore --staged archivo.txt
+```
+
+### **2. `git checkout -- archivo` (Legacy)**
+
+**Qué hace**:
+
+- Descarta cambios en el **Working Directory** (igual que `git restore archivo`).
+    
+- **No puede sacar archivos del Staging** (para eso se usa `git reset HEAD archivo` o `git restore --staged`).
+    
+
+#### **Ejemplo**:
+
+```bash
+# Descarta cambios en 'archivo.txt' (como git restore):
+git checkout -- archivo.txt
+```
+
+### **🔍 Diferencias Clave**:
+
+|Característica|`git restore`|`git checkout -- archivo`|
+|---|---|---|
+|**Quitar del Staging**|✅ `--staged`|❌ (Requiere `git reset`)|
+|**Restaurar versiones antiguas**|✅ `--source=<commit>`|❌|
+|**Recomendado**|✅ (Git 2.23+)|⚠️ (Legacy)|
+
+### **📌 ¿Cuándo usar cada uno?**
+
+1. **Para descartar cambios locales**:
+
+```bash
+git restore archivo.txt      # Moderno
+git checkout -- archivo.txt  # Legacy (funciona igual)
+```
+    
+2. **Para sacar archivos del Staging**: 
+
+```bash
+git restore --staged archivo.txt  # Moderno
+git reset HEAD archivo.txt        # Alternativa
+```
+
+3. **Para recuperar versiones antiguas**:
+
+```bash
+git restore --source=HEAD~2 archivo.txt  # Trae versión de 2 commits atrás
 ```
