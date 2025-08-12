@@ -41,8 +41,12 @@
 
 2. Inicializar repositorio Git
    ```bash
-   git init
+   git init # Crea un directorio .git donde se almacena el historial
    ```
+   - Si es necesario, renombrar la rama principal:
+      ```bash
+      git branch -m main  # Cambia de 'master' a 'main'
+      ```
 
 3. Crear primer archivo
    ```bash
