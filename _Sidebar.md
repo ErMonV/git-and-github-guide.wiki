@@ -13,3 +13,7 @@
       * [Visualizando Git: Comportamiento de checkout, switch y reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
       * [_**Extra**_: Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet)
       * [_**Extra**_: Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
+
+
+Otros:
+* [Merge](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge-de-Ramas-en-Git)
