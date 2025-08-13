@@ -36,5 +36,4 @@
 * [Otros comandos de git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
 
 ## **7. Cheat Sheets**
-* [Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet)
-* [Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)  
+* [Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) o [Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)  
