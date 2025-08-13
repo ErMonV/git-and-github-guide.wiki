@@ -126,17 +126,17 @@ flowchart TD
       git remote -v
       ```
 
-3. Subir cambios (solo para el primer push)
-
-   Subir cambios a la rama main
+3. Subir cambios a la rama (establecer upstream solo para el primer push)
    
    ```bash
-   git push -u origin main
+   git push -u origin main # El flag -u establece la relación de tracking (upstream) entre: tu rama local main y la rama remota origin/main
+   
+   # Esto permite que en el futuro uses simplemente: git push
    ```
    
    ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
    ```bash
-   git push
+   git push  # Equivalente a git push origin main
    ```
 
 ### Para utilizar repositorios existentes:
@@ -151,41 +151,37 @@ flowchart TD
    cd repositorio
    ```
    ⚠️ Primeras acciones recomendadas:
-      - Ver todas las ramas (locales y remotas)
+      1. Ver todas las ramas (locales y remotas)
          ```bash
          git branch -a
          ```
-      - Configurar rama principal (si no se hizo automáticamente):
+      2. Configurar rama principal (si no se hizo automáticamente):
          ```bash
+         # Asegúrate de estar en la rama correcta
          git checkout main  # o "master" según el repositorio
 
-         # **Confirmas que estás en la rama correcta**  
-         # (Algunos repositorios usan `main`, otros `master` o incluso otros nombres)
+         # **Sincronizas tu rama local con la remota** y aseguras tener la última versión del código)
 
-         # **Sincronizas tu rama local con la remota**  
-         # (Aseguras tener la última versión del código)
-
-         # **Evitas trabajar accidentalmente en ramas equivocadas**  
-         # (Como ⚠️ `HEAD detached` que puede ocurrir en algunos casos)
+         # **Evitas trabajar accidentalmente en ramas equivocadas** (Como ⚠️ `HEAD detached` que puede ocurrir en algunos casos)
          ```
-      - Sincronizar cambios recientes:
+      3. Sincronizar cambios recientes:
          ```bash
          git pull
          ```
-      - Crear una rama nueva para trabajar (buena práctica):
+      4. Crear una rama nueva para trabajar (buena práctica):
          ```bash
          git checkout -b mi-rama
          ```
    
-3. Subir cambios (solo para el primer push)
-
-   Subir cambios a la rama main
+3. Subir cambios a la rama (establecer upstream solo para el primer push)
    
    ```bash
-   git push -u origin main
+   git push -u origin main # El flag -u establece la relación de tracking (upstream) entre: tu rama local main y la rama remota origin/main
+   
+   # Esto permite que en el futuro uses simplemente: git push
    ```
    
    ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
    ```bash
-   git push
+   git push  # Equivalente a git push origin main
    ```
