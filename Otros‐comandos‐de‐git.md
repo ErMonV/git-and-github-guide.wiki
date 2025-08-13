@@ -2,11 +2,11 @@
 
 ## Tabla de Contenidos
 
-1. [📦 git stash: Guardar cambios no commitados temporalmente](#📦git-stash-guardar-cambios-no-commiteados-temporalmente)
-2. [🔍 git diff: Comparar cambios](#🔍git-diff-comparar-cambios)
-3. [🏷 Tags (versiones)](#🏷-tags-versiones)
-4. [📁 Ignorar archivos (.gitignore)](#📁-ignorar-archivos-gitignore)
-5. [🎦 Historial gráfico de commits](#🎦-historial-gráfico-de-commits)
+1. [git stash: Guardar cambios no commitados temporalmente](#git-stash-guardar-cambios-no-commiteados-temporalmente)
+2. [git diff: Comparar cambios](#git-diff-comparar-cambios)
+3. [Tags (versiones)](#tags-versiones)
+4. [Ignorar archivos (.gitignore)](#ignorar-archivos-gitignore)
+5. [Historial gráfico de commits](#historial-gráfico-de-commits)
 
 ---
 
