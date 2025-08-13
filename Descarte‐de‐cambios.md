@@ -7,6 +7,8 @@
 3. [Diferencias Clave](#-diferencias-clave)
 4. [¿Cuándo usar cada uno?](#-cuándo-usar-cada-uno)
 
+---
+
 ## 1. git restore (Recomendado en Git moderno)
 
 **Qué hace**:
