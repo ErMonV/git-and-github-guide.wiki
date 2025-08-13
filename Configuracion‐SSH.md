@@ -6,13 +6,13 @@
 
 1. [Configuración Completa de Git con SSH](#-configuración-completa-de-git-con-autenticación-ssh-para-github)
 2. [Configuración de Claves SSH](#-configuración-de-claves-ssh-todos-los-sistemas)
-   1. [Verificar claves existentes](#1-verificar-si-ya-tienes-claves-ssh-existentes)
-   2. [Generar nueva clave SSH](#2-generar-nueva-clave-ssh-elige-tu-sistema)
-   3. [Iniciar ssh-agent](#3-iniciar-el-ssh-agent-y-agregarle-tu-clave)
-   4. [Copiar clave pública](#4-copiar-clave-pública-al-portapapeles)
-   5. [Vincular Clave con GitHub](#-vincular-clave-ssh-con-github)
-   6. [Probar Conexión SSH](#-probar-la-conexión-ssh)
-   7. [Configurar Repositorios para SSH](#-configura-tu-repositorio-para-usar-ssh)
+   - 2.1. [Verificar claves existentes](#1-verificar-si-ya-tienes-claves-ssh-existentes)
+   - 2.2. [Generar nueva clave SSH](#2-generar-nueva-clave-ssh-elige-tu-sistema)
+   - 2.3. [Iniciar ssh-agent](#3-iniciar-el-ssh-agent-y-agregarle-tu-clave)
+   - 2.4. [Copiar clave pública](#4-copiar-clave-pública-al-portapapeles)
+   - 2.5. [Vincular Clave con GitHub](#-vincular-clave-ssh-con-github)
+   - 2.6. [Probar Conexión SSH](#-probar-la-conexión-ssh)
+   - 2.7. [Configurar Repositorios para SSH](#-configura-tu-repositorio-para-usar-ssh)
 
 ---
 
