@@ -6,7 +6,7 @@
 2. [📦 git stash: Guardar cambios no commitados temporalmente](#📦git-stash-guardar-cambios-no-commiteados-temporalmente)
 3. [🔍 git diff: Comparar cambios](#🔍git-diff-comparar-cambios)
 4. [🏷 Tags (versiones)](#🏷-tags-versiones)
-5. [📁 Ignorar archivos (`.gitignore`)](#📁-ignorar-archivos-gitignore)
+5. [📁 Ignorar archivos (.gitignore)](#📁-ignorar-archivos-gitignore)
 6. [🎦 Historial gráfico de commits](#🎦-historial-gráfico-de-commits)
 
 ---
@@ -151,7 +151,7 @@ git push origin --delete v1.0.0  # Elimina tag en remoto
 
 ---
 
-## 📁 Ignorar archivos (`.gitignore`)
+## 📁 Ignorar archivos (.gitignore)
 
 ### ¿Qué es?  
 El archivo **`.gitignore`** le indica a Git qué archivos o carpetas **no debe rastrear** ni incluir en los commits. Es esencial para evitar subir al repositorio archivos innecesarios o sensibles (como contraseñas, archivos temporales o dependencias).
