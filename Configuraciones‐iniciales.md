@@ -1,5 +1,15 @@
 # ⚙️ Configuraciones Iniciales
 
+## Tabla de Contenidos
+1. [Configuración Inicial de Git](#️-configuración-inicial-de-git)
+2. [Crear tu Primer Repositorio](#-cómo-crear-tu-primer-repositorio)
+3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)
+4. [Conectar con GitHub](#-cómo-conectar-con-github-o-similar)
+   - [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
+   - [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
+
+---
+
 ## ⚙️ Configuración Inicial de Git
 
 1. Configurar tu nombre de usuario en Git a nivel global (para todos tus repositorios).
