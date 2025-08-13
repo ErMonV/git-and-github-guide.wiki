@@ -17,5 +17,5 @@
 
 Otros:
 * [Merge de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
-* [Cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Cambios)
+* [Descarte de cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
 * [Otros](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros)
