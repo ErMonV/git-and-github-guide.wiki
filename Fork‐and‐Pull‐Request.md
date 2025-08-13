@@ -1,18 +1,23 @@
 # Guía para Trabajar con Bifurcaciones (Forks) y Pull Requests en GitHub
 
 ## Tabla de Contenidos
-1. [Introducción a las Bifurcaciones](#introducción-a-las-bifurcaciones)
-2. [Crear una Bifurcación](#crear-una-bifurcación)
-3. [Clonar tu Bifurcación](#clonar-tu-bifurcación)
-4. [Sincronizar una Bifurcación](#sincronizar-una-bifurcación)
-5. [Introducción a las Pull Requests](#introducción-a-las-pull-requests)
-6. [Crear una Pull Request](#crear-una-pull-request)
-7. [Resolver Conflictos de Fusión](#resolver-conflictos-de-fusión)
-8. [Mejores Prácticas](#mejores-prácticas)
+
+1. [Forks (bifurcaciones)](#forks-bifurcaciones)
+   - 1.1. [Introducción](#introducción)
+   - 1.2. [Crear una Bifurcación](#crear-una-bifurcación)
+   - 1.3. [Clonar tu Bifurcación](#clonar-tu-bifurcación)
+   - 1.4. [Sincronizar una Bifurcación](#sincronizar-una-bifurcación)
+2. [Pull Requests](#pull-requests)
+   - 2.1. [Introducción](#introducción-1)
+   - 2.2. [Crear una Pull Request](#crear-una-pull-request)
+   - 2.3. [Resolver Conflictos de Fusión](#resolver-conflictos-de-fusión)
+3. [Mejores Prácticas](#mejores-prácticas)
+4. [Recursos Adicionales](#recursos-adicionales)
 
 ---
 
-## Introducción a las Bifurcaciones
+## Forks (bifurcaciones)
+### Introducción
 Una bifurcación (fork) es una copia personal de un repositorio que:
 - Comparte configuración de visibilidad y código con el repositorio original ("upstream")
 - Permite hacer cambios sin afectar el proyecto original
@@ -27,7 +32,7 @@ Una bifurcación (fork) es una copia personal de un repositorio que:
 - Puedes bifurcar repositorios públicos a tu cuenta personal
 - Para repositorios privados, necesitas permisos específicos
 
-## Crear una Bifurcación
+### Crear una Bifurcación
 1. Navega al repositorio que deseas bifurcar en GitHub
 2. Haz clic en el botón "Fork" en la esquina superior derecha
 3. Selecciona el propietario (tu cuenta personal u organización)
@@ -35,7 +40,7 @@ Una bifurcación (fork) es una copia personal de un repositorio que:
 5. Decide si copiar solo la rama predeterminada o todas las ramas
 6. Haz clic en "Create fork"
 
-## Clonar tu Bifurcación
+### Clonar tu Bifurcación
 Para trabajar localmente:
 ```bash
 git clone https://github.com/tu-usuario/repositorio-bifurcado.git
@@ -47,13 +52,13 @@ Configura el repositorio upstream (original):
 git remote add upstream https://github.com/original/repositorio.git
 ```
 
-## Sincronizar una Bifurcación
-### Desde la interfaz web:
+### Sincronizar una Bifurcación
+#### Desde la interfaz web:
 1. Ve a tu repositorio bifurcado
 2. Haz clic en "Sync fork" sobre la lista de archivos
 3. Revisa los cambios y haz clic en "Update branch"
 
-### Desde la línea de comandos:
+#### Desde la línea de comandos:
 ```bash
 git fetch upstream
 git checkout main
@@ -61,7 +66,9 @@ git merge upstream/main
 git push origin main
 ```
 
-## Introducción a las Pull Requests
+## Pull Requests
+
+### Introducción
 Una Pull Request (PR) es:
 - Una propuesta para combinar cambios entre ramas
 - Un espacio para revisar y discutir cambios antes de fusionarlos
@@ -72,7 +79,7 @@ Una Pull Request (PR) es:
 - Permiten revisión colaborativa
 - Pueden vincularse a issues
 
-## Crear una Pull Request
+### Crear una Pull Request
 1. Haz cambios en tu bifurcación y envíalos a GitHub:
 ```bash
 git checkout -b nueva-funcionalidad
@@ -91,7 +98,7 @@ git push origin nueva-funcionalidad
      - Asigna revisores si es necesario
    - Haz clic en "Create pull request"
 
-## Resolver Conflictos de Fusión
+### Resolver Conflictos de Fusión
 Cuando hay cambios conflictivos en las mismas líneas:
 
 1. En la PR, haz clic en "Resolve conflicts"
