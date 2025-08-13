@@ -521,6 +521,3 @@ flowchart TD
     
 - `reset` → Borrar/reescribir commits.
 
-
-
----
