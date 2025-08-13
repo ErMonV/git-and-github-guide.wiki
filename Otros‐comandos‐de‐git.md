@@ -4,13 +4,13 @@
 
 1. [git stash: Guardar cambios no commitados temporalmente](#git-stash-guardar-cambios-no-commiteados-temporalmente)
 2. [git diff: Comparar cambios](#git-diff-comparar-cambios)
-3. [Tags (versiones)](#tags-versiones)
+3. [git tag](#git-tag)
 4. [Ignorar archivos (.gitignore)](#ignorar-archivos-gitignore)
 5. [Historial gráfico de commits](#historial-gráfico-de-commits)
 
 ---
 
-## 📦git stash: Guardar cambios no commitados temporalmente
+## git stash: Guardar cambios no commitados temporalmente
 
 ### ¿Para Qué Sirve?
 `git stash` es un comando de Git que **guarda temporalmente cambios no commitados** (tanto en el _Working Directory_ como en el _Staging Area_) para que puedas limpiar tu directorio de trabajo sin perder tu progreso.
@@ -48,7 +48,7 @@ git stash clear # Borra TODOS los stashes
 
 ---
 
-## 🔍git diff: Comparar cambios
+## git diff: Comparar cambios
 
 ### ¿Para Qué Sirve?
 
@@ -97,7 +97,7 @@ git diff --staged archivo.txt  # Cambios stageados en ese archivo
 
 ---
 
-## 🏷 Tags (versiones)
+## git tag
 
 ### ¿Para Qué Sirve?
 
@@ -150,7 +150,7 @@ git push origin --delete v1.0.0  # Elimina tag en remoto
 
 ---
 
-## 📁 Ignorar archivos (.gitignore)
+## Ignorar archivos (.gitignore)
 
 ### ¿Qué es?  
 El archivo **`.gitignore`** le indica a Git qué archivos o carpetas **no debe rastrear** ni incluir en los commits. Es esencial para evitar subir al repositorio archivos innecesarios o sensibles (como contraseñas, archivos temporales o dependencias).
@@ -214,7 +214,7 @@ dist/
 
 ---
 
-## 🎦 Historial gráfico de commits
+## Historial gráfico de commits
 
 ### ¿Para Qué Sirve?
 
