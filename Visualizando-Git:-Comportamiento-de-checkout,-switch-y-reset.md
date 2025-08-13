@@ -1,3 +1,5 @@
+# Introducción
+
 **Estado inicial:**
 
 ```mermaid
