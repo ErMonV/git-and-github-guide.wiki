@@ -1,5 +1,16 @@
 # Más Allá de lo Básico: Stash, Diff, Tags y Más
 
+## Tabla de Contenidos
+
+1. [Introducción](#más-allá-de-lo-básico-stash-diff-tags-y-más)
+2. [📦 git stash: Guardar cambios no commitados temporalmente](#📦git-stash-guardar-cambios-no-commiteados-temporalmente)
+3. [🔍 git diff: Comparar cambios](#🔍git-diff-comparar-cambios)
+4. [🏷 Tags (versiones)](#🏷-tags-versiones)
+5. [📁 Ignorar archivos (`.gitignore`)](#📁-ignorar-archivos-gitignore)
+6. [🎦 Historial gráfico de commits](#🎦-historial-gráfico-de-commits)
+
+---
+
 ## 📦git stash: Guardar cambios no commitados temporalmente
 
 ### ¿Para Qué Sirve?
