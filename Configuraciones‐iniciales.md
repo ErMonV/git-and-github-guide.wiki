@@ -5,8 +5,8 @@
 2. [Crear tu Primer Repositorio](#-cómo-crear-tu-primer-repositorio)
 3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)
 4. [Conectar con GitHub](#-cómo-conectar-con-github-o-similar)
-   - [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
-   - [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
+   - 4.1. [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
+   - 4.2. [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
 
 ---
 
