@@ -1,5 +1,14 @@
 # Guía de Instalación y Configuración de Git y GitHub
 
+## Tabla de Contenidos
+1. [Comandos básicos de terminal](#-comandos-básicos-de-terminal)
+2. [Requisitos principales](#-requisitos-principales)
+3. [Herramientas Opcionales](#-herramientas-opcionales-recomendadas)
+4. [Recursos Adicionales](#-recursos-adicionales)
+5. [Configuraciones iniciales de Git](#️-configuraciones-iniciales-de-git)
+
+---
+
 ## 🤓 Comandos básicos de terminal
 Es importante primero conocer los [comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal).
 
