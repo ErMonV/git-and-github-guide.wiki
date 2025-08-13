@@ -1,5 +1,23 @@
 # Guía Completa sobre Merge de Ramas en Git
 
+## Tabla de Contenidos
+
+1. [¿Qué es un Merge?](#1-qué-es-un-merge)
+2. [Tipos de Merge](#2-tipos-de-merge)
+   - 2.1 [Fast-Forward Merge](#a-fast-forward-merge)
+   - 2.2 [Merge con Commit de Fusión](#b-merge-con-commit-de-fusión)
+   - 2.3 [Merge con Conflictos](#c-merge-con-conflictos)
+3. [Pasos para Hacer un Merge](#3-pasos-para-hacer-un-merge)
+   - 3.1 [Actualizar rama local](#paso-1-actualiza-tu-rama-local)
+   - 3.2 [Fusionar la rama](#paso-2-fusiona-la-rama-en-la-rama-actual)
+   - 3.3 [Resolver conflictos](#paso-3-resuelve-conflictos-si-los-hay)
+   - 3.4 [Subir cambios y limpiar](#paso-4-sube-los-cambios-y-limpia)
+4. [Buenas Prácticas](#4-buenas-prácticas)
+5. [Comandos Clave](#5-comandos-clave)
+6. [Alternativas al Merge](#6-alternativas-al-merge)
+
+---
+
 ## 1. ¿Qué es un Merge?
 Un **merge** (fusión) combina los cambios de una rama con otra, integrando el historial de commits. Es fundamental para trabajar con equipos y mantener un código organizado. 
 
