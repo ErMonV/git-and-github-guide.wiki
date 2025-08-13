@@ -1,13 +1,13 @@
 # **Manual de Git**  
 *Guía práctica de comandos y conceptos esenciales*
 
-## **1. Instalación de Git**
+## **1. Guía de Instalación de Git**
 
 * [Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
 
 ---
 
-## **2. Configuración Inicial e Inicialización de un Repositorio**
+## **2. Configuraciones Iniciales e Inicialización de Repositorio**
 
  * [Configuraciones iniciales de Git/GitHub](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
 * [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
@@ -20,7 +20,7 @@
 
 ---
 
-## **4. Mergear ramas**
+## **4. Merge de ramas**
 
 * [Merge de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
 
