@@ -22,13 +22,13 @@
 
 ## **4. Mergear ramas**
 
-* [Merge](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge-de-Ramas-en-Git)
+* [Merge de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
 
 ---
 
 ## **5. Deshacer Cambios**
  
- * [Cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Cambios)
+* [Descarte de cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
  
 ---
 
