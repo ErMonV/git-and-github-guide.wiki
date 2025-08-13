@@ -33,12 +33,15 @@ Si los cambios en ambas ramas modifican las mismas líneas de código, Git pide 
 ### **Paso 1: Actualiza tu rama local**  
 ```bash
 git switch main
-git pull origin main  # Sincroniza con el repositorio remoto
+
+# Sincroniza con el repositorio remoto
+git pull origin main  # Equivale a git fetch origin main + git merge origin/main 
+# Solo la primera vez, después simplemente: git pull que equivale a git fetch origin + git merge origin/main
 ```
 
 ### **Paso 2: Fusiona la rama**  
 ```bash
-git merge feature/login
+git merge feature/login # o git merge --no-ff feature/login -m "Merge feature/login into main"
 ```
 
 ### **Paso 3: Resuelve Conflictos (si los hay)**  
@@ -56,11 +59,11 @@ git merge feature/login
 ### **Paso 4: Sube los cambios y limpia**  
 ```bash
 # Subir cambios (observa el -u para establecer upstream)
-git push -u origin main
+git push -u origin main # Solo la primera vez, después simplemente: git push
 
-# Eliminar rama local y remota
-git branch -d feature/login
-git push origin --delete feature/login
+# Eliminar rama remota y local
+git push origin --delete feature/login # Primero remota
+git branch -d feature/login # Luego local
 ```
 
 ---
@@ -73,8 +76,11 @@ git push origin --delete feature/login
    ```
 3. Sincroniza antes de mergear:
    ```bash
-   git pull origin main # -> Equivale a git fetch origin + git merge origin/main  
-   # o git pull --rebase origin main -> Equivale a git fetch origin + git rebase origin/main
+   # Sincroniza tu rama local con el remoto:
+   git pull origin main # Solo la primera vez (establece upstream), después simplemente: git pull
+
+   # Alternativa con rebase (para historial lineal):
+   # git pull --rebase origin main (git pull --rebase para las veces posteriores)
    ```
 4. Elimina ramas mergeadas:
    - Reduce desorden en el repositorio
@@ -83,6 +89,11 @@ git push origin --delete feature/login
      git branch -d feature/login  # Borra la rama local
      git push origin --delete feature/login  # Borra la rama remota
      ```
+   **⚠️ Precaución**: Solo elimina ramas después de:
+      - Haber hecho merge a la rama principal
+      - Confirmar que todos los cambios están integrados
+      - Asegurarte que nadie más está trabajando en esa rama
+
 5. Usa mensajes descriptivos:
    ```bash
    git merge --no-ff feature/login -m "FEAT: Merge login authentication system"
