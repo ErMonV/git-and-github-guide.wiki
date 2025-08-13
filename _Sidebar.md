@@ -17,3 +17,4 @@
 
 Otros:
 * [Merge](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge-de-Ramas-en-Git)
+* [Cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Cambios)
