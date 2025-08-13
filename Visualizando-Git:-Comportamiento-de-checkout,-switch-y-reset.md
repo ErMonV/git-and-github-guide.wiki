@@ -1,3 +1,26 @@
+## Tabla de Contenidos
+
+1. [Introducción](#introduccion)
+2. [Git checkout](#git-checkout)
+   1. [Cambiar de commit](#cambiar-de-commit)
+   2. [Hacer nuevos commits desde HEAD detached](#hacer-nuevos-commits-desde-head-detached)
+   3. [Diagrama de flujo](#diagrama-de-flujo)
+3. [Git reset](#git-reset)
+   1. [Deshacer commits](#deshacer-commits)
+   2. [Diferencias entre git reset --soft, --mixed y --hard](#diferencias-entre-git-reset---soft---mixed-y---hard)
+      1. [--soft](#git-reset---soft-hash)
+      2. [--mixed](#git-reset---mixed-hash)
+      3. [--hard](#git-reset---hard-hash)
+   3. [Tabla comparativa](#tabla-comparativa-de-los-modos-de-git-reset)
+   4. [Diagrama de flujo](#diagrama-de-flujo-de-git-reset)
+4. [Ciclo de vida de archivos](#ciclo-de-vida-de-un-archivo-en-git-working-directory--staging--repositorio)
+5. [Git switch](#git-switch)
+   1. [Resumen comparativo](#resumen-git-switch-vs-git-checkout-vs-git-reset)
+   2. [Tabla comparativa](#tabla-comparativa)
+   3. [Recomendaciones](#cuándo-usar-cada-uno)
+
+---
+
 # Introducción
 
 **Estado inicial:**
