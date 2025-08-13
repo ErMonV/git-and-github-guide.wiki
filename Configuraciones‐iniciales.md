@@ -173,21 +173,35 @@ flowchart TD
       - Ver todas las ramas (locales y remotas)
          ```bash
          git branch -a
+
+         # Te muestra el panorama completo del repositorio
+         # Las ramas remotas aparecen como remotes/origin/nombre-rama
+         # Ayuda a identificar en qué rama debes trabajar (normalmente main/master o ramas de desarrollo)
          ```
       - Configurar la rama principal (si no se hizo automáticamente):
          ```bash
-         # Asegúrate de estar en la rama correcta
          git checkout main  # o "master" según el repositorio
-         # **Sincronizas tu rama local con la remota** y aseguras tener la última versión del código)
-         # **Evitas trabajar accidentalmente en ramas equivocadas** (Como ⚠️ `HEAD detached` que puede ocurrir en algunos casos)
+
+         # Asegura que estás trabajando en la rama base correcta (evita modificar accidentalmente otras ramas)
+         # Previene el estado "detached HEAD" (que ocurre si accidentalmente haces checkout directamente a un commit)
+         # Sincroniza tu copia local con la rama principal remota
          ```
       - Sincronizar cambios recientes:
          ```bash
          git pull # ❗❗❗ Dado lo explicado anteriormente, ya no necesitas hacer git pull origin main la primera vez
+
+         # Actualiza tu rama local con los últimos cambios del remoto (evita conflictos posteriores)
+         # Como el clone ya configuró el upstream, no necesitas especificar origen/rama
+         # Especialmente importante si otros colaboradores han subido cambios después de que clonaste
          ```
       - Crear una rama nueva para trabajar (buena práctica):
          ```bash
          git checkout -b mi-rama
+
+         # Nunca trabajes directamente en main/master (para no romper el código estable)
+         # Aísla tus cambios en una rama específica para esa funcionalidad/arreglo
+         # Facilita el control de versiones y la revisión de código
+         # Permite trabajar en múltiples features simultáneamente sin conflictos
          ```
    
 3. Subir cambios a la rama:
