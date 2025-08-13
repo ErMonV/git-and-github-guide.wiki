@@ -1,6 +1,11 @@
 # Descartando cambios: git restore vs git checkout -- archivo
 
-Ambos comandos restauran archivos a un estado anterior, pero con diferencias clave:
+## Tabla de Contenidos
+
+1. [git restore (Recomendado en Git moderno)](#1-git-restorerecomendado-en-git-moderno)
+2. [git checkout -- archivo (Legacy)](#2-git-checkout---archivolegacy)
+3. [Diferencias Clave](#-diferencias-clave)
+4. [¿Cuándo usar cada uno?](#-cuándo-usar-cada-uno)
 
 ## 1. git restore (Recomendado en Git moderno)
 
