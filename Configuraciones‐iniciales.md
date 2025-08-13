@@ -50,6 +50,7 @@
 
 3. Crear primer archivo en Working Directory local
    ```bash
+   # Ejemplo para Windows
    New-Item README.md
    ```
 
@@ -118,7 +119,10 @@ flowchart TD
    - Agregar origen remoto (cambia la URL por la tuya, ya sea en formato HTTPS o SSH)
 
       ```bash
-      git remote add origin git@github.com:usuario/repo.git 
+      # HTTPS (pide credenciales):
+      git remote add origin https://github.com/usuario/repo.git
+      # SSH (requiere clave configurada):
+      git remote add origin git@github.com:usuario/repo.git
       
       # Configura una conexión con un repositorio remoto (solo guarda el URL del repositorio)
       # Se usa este comando cuando creas un repo local y quieres conectarlo a uno remoto por primera vez
