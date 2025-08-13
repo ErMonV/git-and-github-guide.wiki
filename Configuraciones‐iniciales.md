@@ -118,32 +118,51 @@ flowchart TD
    - Agregar origen remoto (cambia la URL por la tuya, ya sea en formato HTTPS o SSH)
 
       ```bash
-      git remote add origin git@github.com:usuario/repo.git
+      git remote add origin git@github.com:usuario/repo.git 
+      
+      # Configura una conexión con un repositorio remoto (solo guarda el URL del repositorio)
+      # Se usa este comando cuando creas un repo local y quieres conectarlo a uno remoto por primera vez
+      # No sube cambios (para eso necesitas git push)
+      # ❗❗❗ No establece upstream automáticamente (eso lo hace git push -u origin main).
       ```
          
    - Ver remotos configurados
       ```bash
-      git remote -v
+      git remote -v # Este comando lista los repositorios remotos configurados y sus URLs.
       ```
 
 3. Subir cambios a la rama (establecer upstream solo para el primer push)
    
    ```bash
-   git push -u origin main # El flag -u establece la relación de tracking (upstream) entre: tu rama local main y la rama remota origin/main
-   
-   # Esto permite que en el futuro uses simplemente: git push
-   ```
-   
-   ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
-   ```bash
-   git push  # Equivalente a git push origin main
+   git push -u origin main # Sube los commits de main local a origin/main
+
+   # ❗❗❗ Ahora sí, se establece la relación de tracking (upstream) entre la rama local main y la rama remota origin/main
+   # Es -u lo que configura tu rama local (main) para que "rastree" automáticamente la rama remota (origin/main).
+   # ❗❗❗ Esto permite que en el futuro solo necesites usar git push o git pull sin especificar la rama remota.
    ```
 
-### Para utilizar repositorios existentes:
+### Clonar repositorios existentes:
 
 1. Copiar URL desde GitHub/GitLab/Bitbucket (ya sea en formato HTTPS o SSH)
    ```bash
    git clone [URL-del-repositorio]
+   
+   # Descarga una copia completa del repositorio remoto a tu máquina local, incluyendo:
+   # - Todos los archivos del proyecto
+   # - Todo el historial de commits
+   # - Todas las ramas (aunque solo se checkout la rama principal)
+   
+   # Configuración automática que realiza:
+   # 1. Guarda la URL del repositorio remoto bajo el nombre origin: "origin = https://github.com/usuariio/mi-proyecto.git"
+   # 2. Crea una rama local idéntica a la rama principal del remoto (main/master)
+   # 3. ❗❗❗ Configura el upstream (relación de seguimiento) entre:
+   #    - Tu rama local principal (main/master)
+   #    - La rama remota correspondiente (origin/main o origin/master)
+   
+   # ❗❗❗ Beneficio clave:
+   # Al tener el upstream configurado automáticamente, puedes usar directamente:
+   # - git pull (sin especificar origen/rama)
+   # - git push (después del primer push con -u)
    ```
    
 2. Entrar al directorio clonado del proyecto
@@ -151,37 +170,39 @@ flowchart TD
    cd repositorio
    ```
    ⚠️ Primeras acciones recomendadas:
-      1. Ver todas las ramas (locales y remotas)
+      - Ver todas las ramas (locales y remotas)
          ```bash
          git branch -a
          ```
-      2. Configurar rama principal (si no se hizo automáticamente):
+      - Configurar la rama principal (si no se hizo automáticamente):
          ```bash
          # Asegúrate de estar en la rama correcta
          git checkout main  # o "master" según el repositorio
-
          # **Sincronizas tu rama local con la remota** y aseguras tener la última versión del código)
-
          # **Evitas trabajar accidentalmente en ramas equivocadas** (Como ⚠️ `HEAD detached` que puede ocurrir en algunos casos)
          ```
-      3. Sincronizar cambios recientes:
+      - Sincronizar cambios recientes:
          ```bash
-         git pull
+         git pull # ❗❗❗ Dado lo explicado anteriormente, ya no necesitas hacer git pull origin main la primera vez
          ```
-      4. Crear una rama nueva para trabajar (buena práctica):
+      - Crear una rama nueva para trabajar (buena práctica):
          ```bash
          git checkout -b mi-rama
          ```
    
-3. Subir cambios a la rama (establecer upstream solo para el primer push)
-   
-   ```bash
-   git push -u origin main # El flag -u establece la relación de tracking (upstream) entre: tu rama local main y la rama remota origin/main
-   
-   # Esto permite que en el futuro uses simplemente: git push
-   ```
-   
-   ❗❗❗ NOTA: En futuros pushes solo necesitarás: 
-   ```bash
-   git push  # Equivalente a git push origin main
-   ```
+3. Subir cambios a la rama:
+
+   - Para rama principal existente (main/master):
+      ```bash
+      git push
+      # ❗❗❗ Dado lo explicado anteriormente, ya no necesitas hacer git push -u origin main la primera vez
+      # Funciona gracias al upstream configurado por clone
+      ```
+
+   - Para ramas nuevas (como mi-rama):
+      ```bash
+      # Primer push (establece upstream):
+      git push -u origin mi-rama
+      # Pushes posteriores:
+      git push
+      ```
