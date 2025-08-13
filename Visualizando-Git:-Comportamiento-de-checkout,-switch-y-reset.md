@@ -1,10 +1,12 @@
+# Crear/cambiar de ramas: checkout, switch y reset
+
 ## Tabla de Contenidos
 
 1. [Introducción](#introduccion)
 2. [Git checkout](#git-checkout)
    1. [Cambiar de commit](#cambiar-de-commit)
    2. [Hacer nuevos commits desde HEAD detached](#hacer-nuevos-commits-desde-head-detached)
-   3. [Diagrama de flujo](#diagrama-de-flujo)
+   3. [Diagrama de flujo](#diagrama-de-flujo-de-git-checkout)
 3. [Git reset](#git-reset)
    1. [Deshacer commits](#deshacer-commits)
    2. [Diferencias entre git reset --soft, --mixed y --hard](#diferencias-entre-git-reset---soft---mixed-y---hard)
@@ -21,7 +23,7 @@
 
 ---
 
-# Introducción
+## Introducción
 
 **Estado inicial:**
 
@@ -48,9 +50,9 @@ gitGraph
 
 ---
 
-# Git checkout
+## Git checkout
 
-## Cambiar de commit
+### Cambiar de commit
 
 ```bash
 git checkout D # Entrar en detached HEAD
@@ -78,7 +80,7 @@ gitGraph
 - Ahora HEAD es detached y apunta directamente al commit D (no a una rama)
 - Si ejecutas git status, verás: "HEAD detached at D"
 
-## Hacer nuevos commits desde HEAD detached
+### Hacer nuevos commits desde HEAD detached
 
 ```bash
 git add . && git commit -m "Commit en detached"
@@ -103,7 +105,7 @@ gitGraph
 
 **¡Problema!**: El nuevo commit (H) no está en ninguna rama. Si cambias de rama, se perderá.
 
-### Recuperar commits en HEAD detached
+#### Recuperar commits en HEAD detached
 
 ```bash
 git branch new-branch  # Crea una rama en el commit actual (H, en este caso)
@@ -159,7 +161,7 @@ Si perdiste commits en detached HEAD:
    git switch rama-rescate # Vuelve al estado seguro
    ```
 
-## Diagrama de flujo
+### Diagrama de flujo de git checkout
 
 ```mermaid
 flowchart TD
@@ -184,9 +186,9 @@ flowchart TD
 
 ---
 
-# Git reset
+## Git reset
 
-## Deshacer commits
+### Deshacer commits
 
 **Estado inicial:**
 
@@ -281,9 +283,9 @@ gitGraph
 	commit id: "G-rescatada" tag: "📍HEAD | rama-rescatada"
 ```
 
-## Diferencias entre git reset --soft, --mixed y --hard
+### Diferencias entre git reset --soft, --mixed y --hard
 
-### git reset --soft \<hash\>
+#### git reset --soft \<hash\>
 
 **Estado inicial:**
 
@@ -348,7 +350,7 @@ gitGraph
 	commit id: "Commit-mejorado"
 ```
 
-### git reset --mixed \<hash\>
+#### git reset --mixed \<hash\>
 
 El **estado inicial** es el mismo. De igual manera suponemos que \<hash\> es B:
 
@@ -367,7 +369,7 @@ git add .    # Vuelve a stagear los cambios que quieres conservar
 git commit -m "Nuevo commit"  # Recombinas los cambios de forma selectiva
 ```
 
-### git reset --hard \<hash\<
+#### git reset --hard \<hash\<
 
 El **estado inicial** es el mismo. De igual manera suponemos que \<hash\> es B:
 
@@ -394,7 +396,7 @@ git reflog  # Encuentra el hash de E, F o G (el commit perdido)
 git branch rama-rescate abc123  # Usa el hash del commit perdido para recuperar el commit en una nueva rama
 ```
 
-### Tabla comparativa de los modos de git reset
+#### Tabla comparativa de los modos de git reset
 
 | Modo               | HEAD & Branches | Staging Area (Index) | Working Directory | Commits Posteriores       | Uso Típico                          | Peligro |
 |--------------------|----------------|----------------------|------------------|--------------------------|-------------------------------------|---------|
@@ -418,7 +420,7 @@ Git **nunca borra nada inmediatamente**. Los commits "borrados" siguen en el re
       git gc # Elimina commits huérfanos
       ```
 
-### Diagrama de flujo de git reset
+#### Diagrama de flujo de git reset
 
 ```mermaid
 flowchart TD
@@ -435,7 +437,7 @@ flowchart TD
     style D fill:#FFCDD2
 ```
 
-## Ciclo de vida de un archivo en Git: Working Directory → Staging → Repositorio
+### Ciclo de vida de un archivo en Git: Working Directory → Staging → Repositorio
 
 ```mermaid
 flowchart TD
@@ -461,11 +463,11 @@ flowchart TD
 
 ---
 
-# Git switch
+## Git switch
 
-## **Resumen: git switch vs git checkout vs git reset**
+### **Resumen: git switch vs git checkout vs git reset**
 
-### **1. git switch**
+#### **1. git switch**
 
 - **Qué hace**:
     
@@ -480,7 +482,7 @@ flowchart TD
     - No permite manipular commits individuales (para eso usa `git checkout <commit>`).
         
 
-### **2. git checkout**
+#### **2. git checkout**
 
 - **Qué hace**:
     
@@ -501,7 +503,7 @@ flowchart TD
     - `git switch` y `git restore` fueron creados para reemplazar sus funciones principales.
         
 
-### **3. git reset**
+#### **3. git reset**
 
 - **Qué hace**:
     
@@ -519,7 +521,7 @@ flowchart TD
     
     - **No cambia entre ramas**, sino que **modifica el historial** de la rama actual.
 
-## **Tabla Comparativa**
+### **Tabla Comparativa**
 
 |Comando|Cambia ramas|Desplaza HEAD a commit|Restaura archivos|Reescribe historial|
 |---|---|---|---|---|
@@ -527,7 +529,7 @@ flowchart TD
 |`git checkout`|✅ Sí|✅ Sí (detached HEAD)|✅ Sí|❌ No|
 |`git reset`|❌ No|✅ Sí (en misma rama)|❌ No|✅ Sí|
 
-## **¿Cuándo usar cada uno?**
+### **¿Cuándo usar cada uno?**
 
 - Para **cambiar de rama**: `git switch` (recomendado) o `git checkout`.
     
