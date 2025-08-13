@@ -1,5 +1,21 @@
 # 🔐 Configuración Completa de Git con Autenticación SSH para GitHub
 
+## 🔐 Tabla de Contenidos
+
+## 🔐 Tabla de Contenidos
+
+1. [Configuración Completa de Git con SSH](#-configuración-completa-de-git-con-autenticación-ssh-para-github)
+2. [Configuración de Claves SSH](#-configuración-de-claves-ssh-todos-los-sistemas)
+   1. [Verificar claves existentes](#1-verificar-si-ya-tienes-claves-ssh-existentes)
+   2. [Generar nueva clave SSH](#2-generar-nueva-clave-ssh-elige-tu-sistema)
+   3. [Iniciar ssh-agent](#3-iniciar-el-ssh-agent-y-agregarle-tu-clave)
+   4. [Copiar clave pública](#4-copiar-clave-pública-al-portapapeles)
+   5. [Vincular Clave con GitHub](#-vincular-clave-ssh-con-github)
+   6. [Probar Conexión SSH](#-probar-la-conexión-ssh)
+   7. [Configurar Repositorios para SSH](#-configura-tu-repositorio-para-usar-ssh)
+
+---
+
 Antes de Usar GitHub la configuración SSH es obligatoria. Esto te permitirá interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura) mediante autenticación SSH.
 
 Para más información visita [Configuración de Git](https://docs.github.com/es/get-started/git-basics/set-up-git) y [Generación de una nueva clave SSH y adición al agente SSH](https://docs.github.com/es/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
