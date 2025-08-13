@@ -15,7 +15,7 @@
       * [Descarte de cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
       * [Otros comandos de git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
       
-      * [Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) o [Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
+      * _**Extra**_: [Git cheat sheet](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) o [Hoja de referencia de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
 
 
 Otros:
