@@ -277,3 +277,118 @@ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/
       # Pushes posteriores:
       git push
       ```
+
+### _**Manos a la obra**_
+
+
+
+
+
+
+
+Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
+
+1. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
+   ```bash
+   git checkout -b feature/nueva-funcionalidad  # Crea y cambia a la rama
+   # "feature/nueva-funcionalidad" es el nombre de una SOLA rama. Es una convención de nomenclatura para organizar mejor las ramas.
+   ```
+   - **Convención de nombres**: Usa prefijos como `feature/`, `fix/`, o `docs/` para organizar (ej: `feature/search-algorithm`).
+
+2. **Trabaja en tu rama y haz commits**:
+   ```bash
+   git add .
+   git commit -m "Implementa búsqueda binaria"
+   ```
+
+3. **Sube la rama al remoto por primera vez**:
+   ```bash
+   git push -u origin feature/nueva-funcionalidad  
+   # El flag `-u` vincula la nueva rama local (feature/nueva-funcionalidad) con el repositorio remoto.
+   ```
+   - **Nota**: Desde el segundo push, solo necesitarás `git push`.
+   - La rama remota se crea automáticamente con el mismo nombre que la local.
+
+4. **Cuando termines, fusiona con `main`**:
+   - **Opción recomendada**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios antes de fusionar.
+   - **Opción directa (si trabajas solo)**:
+     ```bash
+     git checkout main
+     git merge feature/nueva-funcionalidad
+     git push origin main
+     ```
+
+#### **✅ Beneficios de este flujo**:
+- **`main` siempre estable**: Contiene solo código probado/fusionado.
+- **Trabajo aislado**: Si algo falla en tu rama, `main` no se afecta.
+- **Colaboración**: Otros pueden revisar tus cambios en el PR antes de fusionar.
+
+#### **⚠️ Qué evitar**:
+- Trabajar directamente en `main` (arriesgas romper el código estable).
+- Fusionar ramas sin revisar (usar PRs es ideal).
+
+
+
+
+
+
+
+
+
+Es buena práctica borrar las ramas fusionadas:
+
+1. Si trabajas solo, **después de fusionar** (merge) con `main`:
+   - **Remota**:  
+     ```bash
+     git push origin --delete feature/nombre-rama
+     # O la versión corta:
+     git push origin :feature/nombre-rama
+     ```
+   - **Local**:  
+     ```bash
+     git branch -d feature/nombre-rama  # Borra la rama local (solo si está fusionada)
+     git branch -D feature/nombre-rama  # Fuerza borrado (si no está fusionada)
+     ```
+
+2. **Si usas Pull Requests (PR) en GitHub**:  
+   - GitHub ofrece un botón **"Delete branch"** al mergear el PR.  
+   - **Habilita la opción automática** en ajustes del repo:  
+     *Settings > General > Pull Requests > "Automatically delete head branches"*.
+
+3. **Verifica ramas obsoletas**:  
+   ```bash
+   git fetch --prune origin  # Sincroniza y borra referencias locales de ramas remotas eliminadas.
+   ```
+
+---
+
+### **✅ Beneficios de borrar ramas fusionadas**:
+- **Evita "rama zombie"**: Ramas remotas/locales sin uso.  
+- **Reduce confusión**: Menos ramas = más claridad.  
+- **Optimiza espacio**: (Aunque el impacto es mínimo en Git).
+
+---
+
+### **📌 Ejemplo de flujo completo**:
+```bash
+# 1. Fusionar rama a main (via PR o merge local)
+git checkout main
+git merge feature/nueva-funcionalidad
+
+# 2. Borrar rama local
+git branch -d feature/nueva-funcionalidad
+
+# 3. Borrar rama remota
+git push origin --delete feature/nueva-funcionalidad
+```
+
+---
+
+### **⚠️ Excepciones**:
+- **No borres ramas si**:  
+  - Otros colaboradores aún las usan.  
+  - Son ramas largas-vivas (ej: `dev`, `staging`).  
+
+--- 
+
+**Incluye esto en tu guía como "Mantenimiento post-fusion"** 😊. ¿Necesitas ajustar algo?
