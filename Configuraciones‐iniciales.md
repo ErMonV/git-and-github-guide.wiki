@@ -67,7 +67,7 @@
 
    Nota: A partir de aquí, puedes hacer otras modificaciones en el repositorio si así lo deseas, tal como editar el archivo.
 
-   - Buena práctica: Ver estado del repositorio
+   - Buena práctica: Ver estado del repositorio local
       ```bash
       git status
       ```
