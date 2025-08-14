@@ -53,12 +53,13 @@
    ```bash
    git init # Crea un directorio .git donde se almacena el historial
    ```
-   - Si es necesario, renombrar la rama principal:
-      ```bash
-      git branch -m main  # Cambia de 'master' a 'main'
-      ```
 
-3. Crear archivo en Working Directory local
+3. Si es necesario, renombrar la rama principal:
+   ```bash
+   git branch -m main  # Cambia de 'master' a 'main'
+   ```
+
+4. Crear archivo en Working Directory local
    ```bash
    # Ejemplo para Windows
    New-Item README.md
@@ -66,12 +67,12 @@
 
    Nota: A partir de aquí, puedes hacer otras modificaciones en el repositorio si así lo deseas, tal como editar el archivo.
 
-   3.1. Ver estado del repositorio
+   - Buena práctica: Ver estado del repositorio
       ```bash
       git status
       ```
 
-4. Agregar archivos al área de staging
+5. Agregar archivos al área de staging
    ```bash
    # git add README.md
    
@@ -79,7 +80,7 @@
    git add .
    ```
 
-5. Hacer primer commit (guardar cambios en el historial de commits del repositorio)
+6. Hacer commit (guardar cambios en el historial de commits del repositorio)
    ```bash
    git commit -m "Primer commit: agregar README"
    ```
@@ -122,39 +123,75 @@ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/
 1. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente y clonarlo. Esto se explica más adelante):
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
    - Completa la información del repositorio
-   - Sigue los pasos para inicializar repositorio local que vimos anteriormente
-      - No inicialices con README si ya lo creaste localmente
+   - Si aún no lo has hecho, sigue los pasos que vimos anteriormente para inicializar el repositorio local
+   - ⚠️ No inicialices con README, .gitignore o LICENSE (para evitar conflictos)
 
 2. Conectar repositorio local con repositorio remoto por primera vez
 
    - Agregar origen remoto (cambia la URL por la tuya, ya sea en formato HTTPS o SSH)
 
       ```bash
-      # HTTPS (pide credenciales):
+      # Opción 1: HTTPS (pide credenciales):
       git remote add origin https://github.com/usuario/repo.git
-      # SSH (requiere clave configurada):
+      # Opción 2: SSH (requiere clave configurada):
       git remote add origin git@github.com:usuario/repo.git
       
-      # Configura una conexión con un repositorio remoto (solo guarda el URL del repositorio)
-      # Se usa este comando cuando creas un repo local y quieres conectarlo a uno remoto por primera vez
+      # git remote configura una conexión con un repositorio remoto (solo guarda el URL del repositorio)
+      # Este comando se usa cuando creas un repo local y quieres conectarlo a uno remoto por primera vez
       # No sube cambios (para eso necesitas git push)
-      # ❗❗❗ No establece upstream automáticamente (eso lo hace git push -u origin main).
+      # ❗❗❗ Además, no establece upstream automáticamente (eso lo hace git push -u origin main).
       ```
          
-   - Ver remotos configurados
+   - Buena práctica: Se recomienda revisar los remotos configurados para:
+      - Verificar que la URL remota se configuró correctamente.
+      - Confirmar que los endpoints (fetch/push) apuntan al repositorio deseado.
+
       ```bash
       git remote -v # Este comando lista los repositorios remotos configurados y sus URLs.
       ```
+3. ⚠️ Si el nuevo repositorio remoto está vacío ve directo al paso 4.
 
-3. Subir cambios a la rama (establecer upstream solo para el primer push)
+   Por otro lado, si ya existen otros archivos (por ejemplo, el README.md que opcionalmente se crea al crear el repositorio remoto), pero tu repositorio local también tiene archivos, sigue este proceso para fusionar ambos sin perder tus archivos locales:
+
+   3.1. Descarga los cambios del remoto pero sin fusionarlos aún:
+
+   ```bash
+   git fetch origin
+   ```
+
+   3.2. Fusiona los historiales permitiendo que no estén relacionados (esto preservará tus archivos locales y traerá el README remoto):
+
+   ```bash
+   git pull origin main --allow-unrelated-histories
+   ```
+
+   3.3. Resuelve conflictos si Git te lo pide y luego confirma los cambios (git add + git commit).
+
+   3.4. Sube los cambios fusionados al remoto (y omite el paso 4):
+
+   ```bash
+   git push -u origin main
+   ```
+
+4. Subir cambios a la rama (establecer upstream solo para el primer push)
    
    ```bash
    git push -u origin main # Sube los commits de main local a origin/main
 
-   # ❗❗❗ Ahora sí, se establece la relación de tracking (upstream) entre la rama local main y la rama remota origin/main
-   # Es -u lo que configura tu rama local (main) para que "rastree" automáticamente la rama remota (origin/main).
-   # ❗❗❗ Esto permite que en el futuro solo necesites usar git push o git pull sin especificar la rama remota.
+   # ❗❗❗ El flag -u (o --set-upstream) vincula tu rama local con la remota, permitiendo futuros git push/pull sin especificar rama. Tu rama local (main) ahora "rastrea" automáticamente la rama remota (origin/main).
    ```
+   - Buena práctica:
+
+      ```bash
+      git log --oneline --graph --all  # Debe mostrar ambos historiales fusionados
+      ```
+
+      - Verifica que el historial local y remoto coincidan (confirma que el push se realizó correctamente).
+
+      - Visualiza la estructura de ramas y commits, incluyendo los remotos (útil para detectar inconsistencias).
+
+      - Confirma fusiones (ej: si usaste --allow-unrelated-histories, muestra el commit de merge).
+
 
 ### _**Clonar repositorio existente**_
 
