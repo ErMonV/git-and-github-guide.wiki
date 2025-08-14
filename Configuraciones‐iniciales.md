@@ -4,7 +4,7 @@
 1. [Configuración Inicial de Git](#️-configuración-inicial-de-git)
 2. [Crear tu Primer Repositorio](#-cómo-crear-tu-primer-repositorio)
 3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)
-4. [Conectar con GitHub](#-cómo-conectar-con-github-o-similar)
+4. [Conectar con GitHub](#-conectar-repositorio-local-y-remoto)
    - 4.1. [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
    - 4.2. [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
 
@@ -113,7 +113,7 @@ flowchart TD
 	D["Modified file"] --"git add"--> B
 ```
    
-## 🔗 Cómo Conectar con GitHub (o similar)
+## 🔗 Conectar repositorio local y remoto
 
 ### [_**Configuración SSH**_](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) ❗❗❗
 Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
