@@ -58,7 +58,7 @@
       git branch -m main  # Cambia de 'master' a 'main'
       ```
 
-3. Crear primer archivo en Working Directory local
+3. Crear archivo en Working Directory local
    ```bash
    # Ejemplo para Windows
    New-Item README.md
@@ -114,9 +114,10 @@ flowchart TD
    
 ## 🔗 Cómo Conectar con GitHub (o similar)
 
-### ❗❗❗ Necesitas realizar primero la [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura)
+### [_**Configuración SSH**_](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) ❗❗❗
+Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
 
-### Para crear y usar un nuevo repositorio:
+### _**Crear y usar un nuevo repositorio**_
 
 1. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente y clonarlo. Esto se explica más adelante):
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
@@ -155,7 +156,7 @@ flowchart TD
    # ❗❗❗ Esto permite que en el futuro solo necesites usar git push o git pull sin especificar la rama remota.
    ```
 
-### Clonar repositorios existentes:
+### _**Clonar repositorio existente**_
 
 1. Copiar URL desde GitHub/GitLab/Bitbucket (ya sea en formato HTTPS o SSH)
    ```bash
