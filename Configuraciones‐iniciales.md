@@ -156,8 +156,13 @@ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/
    3.1. Descarga los cambios del remoto pero sin fusionarlos aún:
 
    ```bash
-   git fetch origin
+   git fetch origin # Descarga los últimos cambios del repositorio remoto (origin) pero no los fusiona con tu código local.
+   # Actualiza referencias remotas (ej: origin/main).
+   # No modifica tus archivos locales ni el historial.
    ```
+   - Para qué sirve:
+      - Ver cambios nuevos en el remoto.
+      - Prepararte para decidir si fusionar (git pull) o no.
 
    3.2. Fusiona los historiales permitiendo que no estén relacionados (esto preservará tus archivos locales y traerá el README remoto):
 
