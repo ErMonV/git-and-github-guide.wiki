@@ -1,4 +1,4 @@
-# Fusión (merge) de Ramas
+# Combinar Cambios: Fusión (Merge) de Ramas
 
 ## Tabla de Contenidos
 
