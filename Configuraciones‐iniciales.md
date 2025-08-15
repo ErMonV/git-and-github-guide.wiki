@@ -121,7 +121,7 @@ flowchart TD
 
 ### 1. _**Configuración de Git con Autenticación SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
-Para más información visita: [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
+Para más información visita: [Configuración de Git con Autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
 
 ### 2. _**Configurar conexión con el remoto**_
 
