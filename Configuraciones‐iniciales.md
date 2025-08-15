@@ -1,16 +1,16 @@
 # ⚙️ Configuraciones Iniciales
 
 ## Tabla de Contenidos  
-1. [Configuración Inicial de Git](#-configuracion-inicial-de-git)  
+1. [Configuración Inicial de Git](#%EF%B8%8F-configuración-inicial-de-git)  
 2. [Crear Repositorio Local](#-crear-repositorio-local)  
-3. [Ciclo de Vida de un Archivo](#-ciclo-de-vida-de-un-archivo)  
-4. [Conectar Repositorio Remoto](#-conexion-de-repositorio-remoto)  
-   - 4.1. [Configuración SSH](#configuracion-ssh)  
-   - 4.2. [Configurar conexión con el remoto](#configurar-conexion-con-el-remoto)  
-      - 4.2.1. [Crear y Usar Nuevo Repositorio](#crear-y-usar-nuevo-repositorio)  
-      - 4.2.2. [Clonar y Usar Repositorio Existente](#clonar-y-usar-repositorio-existente)  
-   - 4.3. [Buena Práctica: Trabajar en Otras Ramas](#buena-practica-trabajar-en-otras-ramas)  
-   - 4.4. [Buena Práctica: Mantenimiento Post-Fusión](#buena-practica-mantenimiento-post-fusion)  
+3. [Ciclo de Vida de un Archivo](#%EF%B8%8F-ciclo-de-vida-de-un-archivo)  
+4. [Conexión con Repositorio Remoto](#-conexión-con-repositorio-remoto)  
+   - 4.1. [Configuración SSH](#1-configuración-ssh)  
+   - 4.2. [Configurar conexión con el remoto](#2-configurar-conexión-con-el-remoto)  
+      - 4.2.1. [Crear y Usar Nuevo Repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
+      - 4.2.2. [Clonar y Usar Repositorio Existente](#22-clonar-y-usar-un-repositorio-existente)  
+   - 4.3. [Buena Práctica: Trabajar en Otras Ramas](#3-buena-práctica-crear-rama-de-trabajo)  
+   - 4.4. [Buena Práctica: Mantenimiento Post-Fusión](#4-buena-práctica-mantenimiento-post-fusión)  
 
 ---
 
