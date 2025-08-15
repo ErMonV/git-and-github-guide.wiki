@@ -5,7 +5,7 @@
 2. [Crear Repositorio Local](#-crear-repositorio-local)  
 3. [Ciclo de Vida de un Archivo](#%EF%B8%8F-ciclo-de-vida-de-un-archivo)  
 4. [Conexión con Repositorio Remoto](#-conexión-con-repositorio-remoto)  
-   - 4.1. [Configuración SSH](#1-configuración-ssh)  
+   - 4.1. [Configuración de Git con Autenticación SSH](#1-configuración-de-git-con-autenticación-ssh)  
    - 4.2. [Configurar conexión con el remoto](#2-configurar-conexión-con-el-remoto)  
       - 4.2.1. [Crear y Usar Nuevo Repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
       - 4.2.2. [Clonar y Usar Repositorio Existente](#22-clonar-y-usar-un-repositorio-existente)  
@@ -119,7 +119,7 @@ flowchart TD
    
 ## 🔗 Conexión con Repositorio Remoto
 
-### 1. _**Configuración SSH**_
+### 1. _**Configuración de Git con Autenticación SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
 Para más información visita: [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
 
