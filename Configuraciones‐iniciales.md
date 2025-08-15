@@ -321,14 +321,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
 Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
 
-1. **Sincronizar** antes de crear ramas:
-
-   ```bash
-   git fetch --all  # Actualiza todas las ramas remotas
-   git pull origin main  # Asegura estar al día
-   ```
-
-2. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
+1. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
 
    ```bash
    git checkout -b feature/nueva-funcionalidad  # Crea y cambia a la rama
@@ -337,14 +330,14 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
 
    - **Convención de nombres**: Usa prefijos como `feature/`, `fix/`, o `docs/` para organizar (ej: `feature/search-algorithm`).
 
-3. **Trabaja en tu rama y haz commits**:
+2. **Trabaja en tu rama y haz commits**:
 
    ```bash
    git add .
    git commit -m "Implementa búsqueda binaria"
    ```
 
-4. **Sube la rama al remoto por primera vez**:
+3. **Sube la nueva rama al remoto por primera vez**:
 
    ```bash
    git push -u origin feature/nueva-funcionalidad  
@@ -354,17 +347,21 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
    - **Nota**: Desde el segundo push, solo necesitarás `git push`.
    - La rama remota se crea automáticamente con el mismo nombre que la local.
 
-5. **Cuando termines, fusiona con `main`**:
+4. **Cuando termines, haz merge con `main`**:
 
-   - Opción A - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
+   - Opción A - **Merge directo (solo para proyectos personales)**:
 
-   - Opción B - **Merge directo (solo para proyectos personales)**:
+      Consulta [aquí](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas#3-pasos-para-hacer-un-merge) los pasos para hacer un merge
 
-     ```bash
-     git checkout main
-     git merge feature/nueva-funcionalidad
-     git push origin main
-     ```
+      ```bash
+      git switch main # Cambia a la rama main
+      git fetch --all  # (Opcional) Actualiza todas las ramas remotas en tu local. Úsalo si trabajas con múltiples ramas remotas (ej: main, develop, staging) y necesitas ver el estado completo del repositorio remoto
+      git pull origin main  # Asegura que el main esté al día
+
+      git merge feature/nueva-funcionalidad # Fusiona la nueva rama en la rama actual
+      ```
+
+   - Opción B - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
 
 ### 4. _**⚠️ Buena práctica: Mantenimiento post-fusión**_
 
