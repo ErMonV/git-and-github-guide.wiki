@@ -317,6 +317,12 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
       git push
       ```
 
+   - ⚠️ Buenas prácticas: revisar el historial:
+
+      ```bash
+      git log --oneline --graph --all  # Debe mostrar ambos historiales fusionados
+      ```
+
 ### 3. _**⚠️ Buena práctica: Crear rama de trabajo**_
 
 Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
