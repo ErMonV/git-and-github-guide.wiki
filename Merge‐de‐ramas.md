@@ -1,4 +1,4 @@
-# Guía Completa sobre Merge de Ramas en Git
+# Fusión (merge) de Ramas
 
 ## Tabla de Contenidos
 
