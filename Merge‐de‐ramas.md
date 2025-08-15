@@ -132,8 +132,8 @@ gitGraph
 # Opción 1: Forma explícita:
 git pull origin main  
 # Esto equivale a ejecutar secuencialmente:
-# 1. git fetch origin main   → Descarga los últimos cambios del remoto (sin fusionar)
-# 2. git merge origin/main  → Fusiona los cambios en tu rama local
+# 1. git fetch origin main   → Descarga únicamente los cambios de la rama main del repositorio remoto (origin) (sin fusionar)
+# 2. git merge origin/main  → Fusiona los cambios de la rama remota (origin/main) en tu rama local actual
 
 # Opción 2: Forma abreviada (si previamente configuraste upstream)
 git pull
