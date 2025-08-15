@@ -321,7 +321,14 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
 Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
 
-1. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
+1. **Sincronizar** antes de crear ramas:
+
+   ```bash
+   git fetch --all  # Actualiza todas las ramas remotas
+   git pull origin main  # Asegura estar al día
+   ```
+
+2. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
 
    ```bash
    git checkout -b feature/nueva-funcionalidad  # Crea y cambia a la rama
@@ -330,14 +337,14 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
 
    - **Convención de nombres**: Usa prefijos como `feature/`, `fix/`, o `docs/` para organizar (ej: `feature/search-algorithm`).
 
-2. **Trabaja en tu rama y haz commits**:
+3. **Trabaja en tu rama y haz commits**:
 
    ```bash
    git add .
    git commit -m "Implementa búsqueda binaria"
    ```
 
-3. **Sube la rama al remoto por primera vez**:
+4. **Sube la rama al remoto por primera vez**:
 
    ```bash
    git push -u origin feature/nueva-funcionalidad  
@@ -347,7 +354,7 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
    - **Nota**: Desde el segundo push, solo necesitarás `git push`.
    - La rama remota se crea automáticamente con el mismo nombre que la local.
 
-4. **Cuando termines, fusiona con `main`**:
+5. **Cuando termines, fusiona con `main`**:
 
    - Opción A - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
 
@@ -361,11 +368,12 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
 
 ### 4. _**⚠️ Buena práctica: Mantenimiento post-fusión**_
 
-1. **Después de fusionar** (merge) con `main`:
+1. **Después de fusionar** (hacer merge) con `main`:
+
    - **En la remota**:  
 
      ```bash
-     git push origin --delete feature/nombre-rama
+     git push origin --delete feature/nombre-rama # Borra la rama remota del repo en origin
      # O la versión corta:
      git push origin :feature/nombre-rama
      ```
