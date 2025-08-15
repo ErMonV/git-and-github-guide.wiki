@@ -1,15 +1,16 @@
 # ⚙️ Configuraciones Iniciales
 
 ## Tabla de Contenidos  
-1. [Configuración Inicial de Git](#configuración-inicial-de-git)  
-2. [Crear Repositorio Local](#crear-repositorio-local)  
-3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)  
-4. [Conectar Repositorio Remoto](#conectar-repositorio-remoto)  
-   - **4.1** [Configuración SSH](#configuración-ssh)  
-   - **4.2** [Crear y Usar Nuevo Repositorio](#crear-y-usar-nuevo-repositorio)  
-   - **4.3** [Clonar Repositorios Existentes](#clonar-repositorios-existentes)  
-   - **4.4** [Buena Práctica: Trabajar en Otras Ramas](#buena-práctica-trabajar-en-otras-ramas)  
-   - **4.5** [Buena Práctica: Mantenimiento Post-Fusión](#buena-práctica-mantenimiento-post-fusión)  
+1. [Configuración Inicial de Git](#-configuracion-inicial-de-git)  
+2. [Crear Repositorio Local](#-crear-repositorio-local)  
+3. [Ciclo de Vida de un Archivo](#-ciclo-de-vida-de-un-archivo)  
+4. [Conectar Repositorio Remoto](#-conexion-de-repositorio-remoto)  
+   - 4.1. [Configuración SSH](#configuracion-ssh)  
+   - 4.2. [Configurar conexión con el remoto](#configurar-conexion-con-el-remoto)  
+      - 4.2.1. [Crear y Usar Nuevo Repositorio](#crear-y-usar-nuevo-repositorio)  
+      - 4.2.2. [Clonar y Usar Repositorio Existente](#clonar-y-usar-repositorio-existente)  
+   - 4.3. [Buena Práctica: Trabajar en Otras Ramas](#buena-practica-trabajar-en-otras-ramas)  
+   - 4.4. [Buena Práctica: Mantenimiento Post-Fusión](#buena-practica-mantenimiento-post-fusion)  
 
 ---
 
@@ -121,6 +122,8 @@ flowchart TD
 ### 1. _**Configuración SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
 Para más información visita: [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
+
+### 2. _**Configurar conexión con el remoto**_
 
 ### 2.1. _**Crear y usar un nuevo repositorio**_
 
