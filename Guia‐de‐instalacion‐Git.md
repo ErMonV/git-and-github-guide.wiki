@@ -76,4 +76,4 @@ Es importante primero conocer los [comandos básico de terminal](https://github.
 ---
 
 ## ⚙️ Configuraciones iniciales de Git
-Una vez instalado lo anterior, ya podemos crear nuestro primer repositorio siguiendo las [configuraciones iniciales de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
+Una vez instalado lo anterior, ya podemos crear nuestro primer repositorio siguiendo la siguiente guía: [Configuraciones Iniciales, Creación de Repositorio Local y Conexión con Repositorio Remoto](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
