@@ -1,15 +1,20 @@
 # 📚 Contenido
 
-* [Markdown - tutorial](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown)
+* [Home](https://github.com/ErMonV/Git-GitHub-Notes/wiki)
 
-* [Comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal)
+   * [Markdown - tutorial](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown)
 
-* Git/GitHub - tutorial:
-   * [1. Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
-   * [2. Configuraciones iniciales de Git/GitHub](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
-      * [2.1. Configuración de git con autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
-   * [3. Checkout vs Switch vs Reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
-   * [4. Combinar cambios: fusión (merge) de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
-   * [5. Deshacer cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
-   * [6. Otros comandos de git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
-   * [7. Cheat sheets: Git cheat sheet (English)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) / [Hoja de referencia de Git (Español)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
+   * [Comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal)
+
+   * Git/GitHub - tutorial:
+      * [Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
+      * [Configuraciones iniciales, creación de repositorio local y conexión con repositorio remoto](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
+         * [Configuración de Git con autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
+      * [Checkout vs Switch vs Reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
+      * [Combinar cambios: fusión (merge) de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
+      * [Deshacer cambios: git restore vs git checkout](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
+      * [Más allá de lo básico: Stash, Diff, Tags y más](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
+      * [Cheat sheets: Git cheat sheet (English)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) / [Hoja de referencia de Git (Español)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
+
+
+* [Fork & Pull Request](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Fork%E2%80%90and%E2%80%90Pull%E2%80%90Request/_edit)%90de%E2%80%90referencia)
