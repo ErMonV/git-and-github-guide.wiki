@@ -3,7 +3,7 @@
 ## Tabla de Contenidos
 1. [Comandos básicos de terminal](#-comandos-básicos-de-terminal)
 2. [Requisitos principales](#-requisitos-principales)
-3. [Herramientas Opcionales](#-herramientas-opcionales-recomendadas)
+3. [Herramientas Opcionales](#%EF%B8%8F-herramientas-opcionales-recomendadas)
 4. [Recursos Adicionales](#-recursos-adicionales)
 5. [Configuraciones iniciales de Git](#️-configuraciones-iniciales-de-git)
 
