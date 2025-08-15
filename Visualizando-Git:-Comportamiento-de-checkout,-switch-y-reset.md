@@ -1,4 +1,4 @@
-# Crear/cambiar de ramas: checkout, switch y reset
+# Checkout vs Switch vs Reset
 
 ## Tabla de Contenidos
 
