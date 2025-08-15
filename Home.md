@@ -8,7 +8,7 @@
    * [1. Guía de instalación de Git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Guia%E2%80%90de%E2%80%90instalacion%E2%80%90Git)
    * [2. Configuraciones iniciales de Git/GitHub](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuraciones%E2%80%90iniciales)
       * [2.1. Configuración de Git con Autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
-   * [3. Crear/cambiar ramas: checkout, switch y reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
+   * [3. Checkout vs Switch vs Reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
    * [4. Merge de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
    * [5. Deshacer cambios](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
    * [6. Otros comandos de git](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
