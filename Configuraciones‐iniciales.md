@@ -53,6 +53,7 @@
       ```bash
       git config --list
       ```
+---
 
 ## 🚀 Crear repositorio local
 
@@ -110,6 +111,7 @@
       ```bash
       git log
       ```
+---
 
 ## ♻️ Ciclo de vida de un archivo
 
@@ -134,12 +136,15 @@ flowchart TD
 	B --"git commit"--> C["Committed"]
 	D["Modified file"] --"git add"--> B
 ```
-   
+---
+
 ## 🔗 Conexión con repositorio remoto
 
 ### 1. _**Configuración de Git con Autenticación SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
 Para más información visita: [Configuración de Git con Autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
+
+---
 
 ### 2. _**Configurar conexión con el remoto**_
 
@@ -224,6 +229,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
       - Confirma fusiones (ej: si usaste --allow-unrelated-histories, muestra el commit de merge).
 
+---
 
 ### 2.2. _**Clonar y usar un repositorio existente**_
 
@@ -322,6 +328,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
       ```bash
       git log --oneline --graph --all  # Debe mostrar ambos historiales fusionados
       ```
+---
 
 ### 3. _**⚠️ Buena práctica: Crear rama de trabajo**_
 
@@ -369,6 +376,7 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
 
    - Opción B - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
 
+---
 ### 4. _**⚠️ Buena práctica: Mantenimiento post-fusión**_
 
 1. **Después de fusionar** (hacer merge) con `main`:
