@@ -2,9 +2,10 @@
 
 ## Tabla de Contenidos
 1. [Configuración Inicial de Git](#️-configuración-inicial-de-git)
-2. [Crear tu Primer Repositorio](#-cómo-crear-tu-primer-repositorio)
-3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)
-4. [Conectar con GitHub](#-conectar-repositorio-local-y-remoto)
+2. [Crear Repositorio Local](#-crear-repositorio-local)
+3. [Ciclo de Vida de un Archivo](#-ciclo-de-vida-de-un-archivo)
+4. [Conectar Repositorio Remoto](#-conectar-repositorio-remoto)
+   - 1. [Configuración SSH](#configuracion-ssh)
    - 4.1. [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
    - 4.2. [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
 
@@ -41,7 +42,7 @@
       git config --list
       ```
 
-## 🚀 Cómo Crear tu Primer Repositorio
+## 🚀 Crear Repositorio Local
 
 1. Crear Working Directory en local
    ```bash
@@ -89,7 +90,7 @@
       git log
       ```
 
-## Ciclo de vida de un archivo
+## ♻️ Ciclo de vida de un archivo
 
 ```mermaid
 flowchart TD
@@ -113,12 +114,13 @@ flowchart TD
 	D["Modified file"] --"git add"--> B
 ```
    
-## 🔗 Conectar repositorio local y remoto
+## 🔗 Conectar Repositorio Remoto
 
-### [_**Configuración SSH**_](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH) ❗❗❗
-Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
+### 1. _**Configuración SSH**_
+❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
+Para más información visita: [Configuración SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
 
-### _**Crear y usar un nuevo repositorio**_
+### 2.1. _**Crear y usar un nuevo repositorio**_
 
 1. Crear repositorio remoto (a menos que te vayas a conectar a un repositorio ya existente y clonarlo. Esto se explica más adelante):
    - Ve a [GitHub.com](https://github.com/) y haz clic en "+ New repository"
@@ -198,7 +200,7 @@ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/
       - Confirma fusiones (ej: si usaste --allow-unrelated-histories, muestra el commit de merge).
 
 
-### _**Clonar repositorio existente**_
+### 2.2. _**Clonar y usar un repositorio existente**_
 
 1. Copiar URL desde GitHub/GitLab/Bitbucket (ya sea en formato HTTPS o SSH)
    ```bash
@@ -278,13 +280,7 @@ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/
       git push
       ```
 
-### _**Manos a la obra**_
-
-
-
-
-
-
+### 3. _**Buena práctica: Crear rama de trabajo**_
 
 Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
 
@@ -310,41 +306,26 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
    - La rama remota se crea automáticamente con el mismo nombre que la local.
 
 4. **Cuando termines, fusiona con `main`**:
-   - **Opción recomendada**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios antes de fusionar.
-   - **Opción directa (si trabajas solo)**:
+
+   - Opción A - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
+
+   - Opción B - **Merge directo (solo para proyectos personales)**:
      ```bash
      git checkout main
      git merge feature/nueva-funcionalidad
      git push origin main
      ```
 
-#### **✅ Beneficios de este flujo**:
-- **`main` siempre estable**: Contiene solo código probado/fusionado.
-- **Trabajo aislado**: Si algo falla en tu rama, `main` no se afecta.
-- **Colaboración**: Otros pueden revisar tus cambios en el PR antes de fusionar.
+### 4. _**Buena práctica: Mantenimiento post-fusión**_
 
-#### **⚠️ Qué evitar**:
-- Trabajar directamente en `main` (arriesgas romper el código estable).
-- Fusionar ramas sin revisar (usar PRs es ideal).
-
-
-
-
-
-
-
-
-
-Es buena práctica borrar las ramas fusionadas:
-
-1. Si trabajas solo, **después de fusionar** (merge) con `main`:
-   - **Remota**:  
+1. **Después de fusionar** (merge) con `main`:
+   - **En la remota**:  
      ```bash
      git push origin --delete feature/nombre-rama
      # O la versión corta:
      git push origin :feature/nombre-rama
      ```
-   - **Local**:  
+   - **En la local**:  
      ```bash
      git branch -d feature/nombre-rama  # Borra la rama local (solo si está fusionada)
      git branch -D feature/nombre-rama  # Fuerza borrado (si no está fusionada)
@@ -360,35 +341,19 @@ Es buena práctica borrar las ramas fusionadas:
    git fetch --prune origin  # Sincroniza y borra referencias locales de ramas remotas eliminadas.
    ```
 
----
+#### ✅ **Beneficios Clave**  
+1. **Al trabajar con ramas (`feature/`, `fix/`, etc.)**:  
+   - 🛡️ **`main` siempre estable**: Solo contiene código probado y fusionado.  
+   - 🔄 **Trabajo aislado**: Si falla tu rama, `main` no se afecta.  
+   - 👥 **Colaboración eficiente**: Permite revisiones via Pull Requests (PRs). 
+2. **Al borrar ramas fusionadas**:  
+   - 🧟 **Evita "ramas zombie"**: Elimina ramas remotas/locales sin uso.  
+   - 🧹 **Reduce confusión**: Menos ramas = más claridad en el repositorio.  
+   - 💾 **Optimiza espacio** (aunque el impacto es mínimo en Git).   
 
-### **✅ Beneficios de borrar ramas fusionadas**:
-- **Evita "rama zombie"**: Ramas remotas/locales sin uso.  
-- **Reduce confusión**: Menos ramas = más claridad.  
-- **Optimiza espacio**: (Aunque el impacto es mínimo en Git).
-
----
-
-### **📌 Ejemplo de flujo completo**:
-```bash
-# 1. Fusionar rama a main (via PR o merge local)
-git checkout main
-git merge feature/nueva-funcionalidad
-
-# 2. Borrar rama local
-git branch -d feature/nueva-funcionalidad
-
-# 3. Borrar rama remota
-git push origin --delete feature/nueva-funcionalidad
-```
-
----
-
-### **⚠️ Excepciones**:
-- **No borres ramas si**:  
-  - Otros colaboradores aún las usan.  
-  - Son ramas largas-vivas (ej: `dev`, `staging`).  
-
---- 
-
-**Incluye esto en tu guía como "Mantenimiento post-fusion"** 😊. ¿Necesitas ajustar algo?
+#### ⚠️ **Qué Evitar**  
+- **Trabajar directamente en `main`**: Riesgo de romper el código estable.  
+- **Fusionar sin revisar**: Siempre usa PRs para validar cambios.  
+- **Borrar ramas útiles**:  
+  - Si otros colaboradores las usan.  
+  - Si son ramas de larga vida (ej: `dev`, `staging`).  
