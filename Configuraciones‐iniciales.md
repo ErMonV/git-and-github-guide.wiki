@@ -1,13 +1,15 @@
 # ⚙️ Configuraciones Iniciales
 
-## Tabla de Contenidos
-1. [Configuración Inicial de Git](#️-configuración-inicial-de-git)
-2. [Crear Repositorio Local](#-crear-repositorio-local)
-3. [Ciclo de Vida de un Archivo](#-ciclo-de-vida-de-un-archivo)
-4. [Conectar Repositorio Remoto](#-conectar-repositorio-remoto)
-   - 1. [Configuración SSH](#configuracion-ssh)
-   - 4.1. [Crear y Usar Nuevo Repositorio](#para-crear-y-usar-un-nuevo-repositorio)
-   - 4.2. [Clonar Repositorios Existentes](#clonar-repositorios-existentes)
+## Tabla de Contenidos  
+1. [Configuración Inicial de Git](#configuración-inicial-de-git)  
+2. [Crear Repositorio Local](#crear-repositorio-local)  
+3. [Ciclo de Vida de un Archivo](#ciclo-de-vida-de-un-archivo)  
+4. [Conectar Repositorio Remoto](#conectar-repositorio-remoto)  
+   - **4.1** [Configuración SSH](#configuración-ssh)  
+   - **4.2** [Crear y Usar Nuevo Repositorio](#crear-y-usar-nuevo-repositorio)  
+   - **4.3** [Clonar Repositorios Existentes](#clonar-repositorios-existentes)  
+   - **4.4** [Buena Práctica: Trabajar en Otras Ramas](#buena-práctica-trabajar-en-otras-ramas)  
+   - **4.5** [Buena Práctica: Mantenimiento Post-Fusión](#buena-práctica-mantenimiento-post-fusión)  
 
 ---
 
@@ -114,7 +116,7 @@ flowchart TD
 	D["Modified file"] --"git add"--> B
 ```
    
-## 🔗 Conectar Repositorio Remoto
+## 🔗 Conexión con Repositorio Remoto
 
 ### 1. _**Configuración SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
