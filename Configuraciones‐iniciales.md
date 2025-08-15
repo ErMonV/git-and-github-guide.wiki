@@ -1,69 +1,82 @@
 # Configuraciones Iniciales, Creación de Repositorio Local y Conexión con Repositorio Remoto
 
 ## Tabla de Contenidos  
-1. [Configuración Inicial de Git](#%EF%B8%8F-configuración-inicial-de-git)  
-2. [Crear Repositorio Local](#-crear-repositorio-local)  
-3. [Ciclo de Vida de un Archivo](#%EF%B8%8F-ciclo-de-vida-de-un-archivo)  
-4. [Conexión con Repositorio Remoto](#-conexión-con-repositorio-remoto)  
-   - 4.1. [Configuración de Git con Autenticación SSH](#1-configuración-de-git-con-autenticación-ssh)  
+1. [Configuración inicial de Git](#%EF%B8%8F-configuración-inicial-de-git)  
+2. [Crear repositorio local](#-crear-repositorio-local)  
+3. [Ciclo de vida de un archivo](#%EF%B8%8F-ciclo-de-vida-de-un-archivo)  
+4. [Conexión con repositorio remoto](#-conexión-con-repositorio-remoto)  
+   - 4.1. [Configuración de Git con autenticación SSH](#1-configuración-de-git-con-autenticación-ssh)  
    - 4.2. [Configurar conexión con el remoto](#2-configurar-conexión-con-el-remoto)  
-      - 4.2.1. [Crear y Usar Nuevo Repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
-      - 4.2.2. [Clonar y Usar Repositorio Existente](#22-clonar-y-usar-un-repositorio-existente)  
-   - 4.3. [Buena Práctica: Trabajar en Otras Ramas](#3-buena-práctica-crear-rama-de-trabajo)  
-   - 4.4. [Buena Práctica: Mantenimiento Post-Fusión](#4-buena-práctica-mantenimiento-post-fusión)  
+      - 4.2.1. [Crear y usar nuevo repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
+      - 4.2.2. [Clonar y usar repositorio existente](#22-clonar-y-usar-un-repositorio-existente)  
+   - 4.3. [Buena práctica: trabajar en otras ramas](#3-buena-práctica-crear-rama-de-trabajo)  
+   - 4.4. [Buena práctica: mantenimiento post-fusión](#4-buena-práctica-mantenimiento-post-fusión)  
 
 ---
 
-## ⚙️ Configuración Inicial de Git
+## ⚙️ Configuración inicial de Git
 
 1. Configurar tu nombre de usuario en Git a nivel global (para todos tus repositorios).
+
    ```bash
    git config --global user.name "Tu Nombre"
    ```
+
 2. Configuración que define el email asociado a tus commits en Git.
+   
    ```bash
    git config --global user.email "tu@email.com"
    ```
+
 3. Establecer 'main' como rama por defecto
+   
    ```bash
    git config --global init.defaultBranch main
    ```
+
 4. Otras configuraciones recomendadas:
 
    - Habilitar colores en la terminal
+
       ```bash
       git config --global color.ui auto
       ```
    
    - Configurar editor preferido (VS Code en este caso)
+
       ```bash
       git config --global core.editor "code --wait"
       ```
 
    - Verificar configuración
+
       ```bash
       git config --list
       ```
 
-## 🚀 Crear Repositorio Local
+## 🚀 Crear repositorio local
 
 1. Crear Working Directory en local
+
    ```bash
    mkdir mi-proyecto
    cd mi-proyecto
    ```
 
 2. Inicializar repositorio Git
+
    ```bash
    git init # Crea un directorio .git donde se almacena el historial
    ```
 
 3. Si es necesario, renombrar la rama principal:
+
    ```bash
    git branch -m main  # Cambia de 'master' a 'main'
    ```
 
 4. Crear archivo en Working Directory local
+
    ```bash
    # Ejemplo para Windows
    New-Item README.md
@@ -71,12 +84,14 @@
 
    Nota: A partir de aquí, puedes hacer otras modificaciones en el repositorio si así lo deseas, tal como editar el archivo.
 
-   - Buena práctica: Ver estado del repositorio local
+   - ⚠️ Buenas prácticas: Revisar el estado del repositorio local
+
       ```bash
       git status
       ```
 
 5. Agregar archivos al área de staging
+
    ```bash
    # git add README.md
    
@@ -85,10 +100,13 @@
    ```
 
 6. Hacer commit (guardar cambios en el historial de commits del repositorio)
+
    ```bash
    git commit -m "Primer commit: agregar README"
    ```
+
    5.1. Ver historial de commits
+
       ```bash
       git log
       ```
@@ -117,7 +135,7 @@ flowchart TD
 	D["Modified file"] --"git add"--> B
 ```
    
-## 🔗 Conexión con Repositorio Remoto
+## 🔗 Conexión con repositorio remoto
 
 ### 1. _**Configuración de Git con Autenticación SSH**_
 ❗❗❗ Es necesaria para interactuar con repositorios privados en GitHub (o hacer push/pull de forma segura).
@@ -149,13 +167,14 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
       # ❗❗❗ Además, no establece upstream automáticamente (eso lo hace git push -u origin main).
       ```
          
-   - Buena práctica: Se recomienda revisar los remotos configurados para:
+   - ⚠️ Buenas prácticas: Se recomienda revisar los remotos configurados para:
       - Verificar que la URL remota se configuró correctamente.
       - Confirmar que los endpoints (fetch/push) apuntan al repositorio deseado.
 
       ```bash
       git remote -v # Este comando lista los repositorios remotos configurados y sus URLs.
       ```
+
 3. ⚠️ Si el nuevo repositorio remoto está vacío ve directo al paso 4.
 
    Por otro lado, si ya existen otros archivos (por ejemplo, el README.md que opcionalmente se crea al crear el repositorio remoto), pero tu repositorio local también tiene archivos, sigue este proceso para fusionar ambos sin perder tus archivos locales:
@@ -192,7 +211,8 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
    # ❗❗❗ El flag -u (o --set-upstream) vincula tu rama local con la remota, permitiendo futuros git push/pull sin especificar rama. Tu rama local (main) ahora "rastrea" automáticamente la rama remota (origin/main).
    ```
-   - Buena práctica:
+
+   - ⚠️ Buenas prácticas: revisar el historial:
 
       ```bash
       git log --oneline --graph --all  # Debe mostrar ambos historiales fusionados
@@ -208,6 +228,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 ### 2.2. _**Clonar y usar un repositorio existente**_
 
 1. Copiar URL desde GitHub/GitLab/Bitbucket (ya sea en formato HTTPS o SSH)
+
    ```bash
    git clone [URL-del-repositorio]
    
@@ -228,13 +249,25 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
    # - git pull (sin especificar origen/rama)
    # - git push (después del primer push con -u)
    ```
+
+   - Si el repositorio remoto a clonar tiene un tamaño inusual puedes reducir el tiempo de descarga y el espacio del repositorio clonando solo el historial más reciente:
+
+      ```bash
+      git clone --depth 1 [URL]  # Solo clona el historial más reciente
+
+      # Para recuperar el historial completo después:
+      git fetch --unshallow
+      ```
    
 2. Entrar al directorio clonado del proyecto
+
    ```bash
    cd repositorio
    ```
-   ⚠️ Primeras acciones recomendadas:
-      - Ver todas las ramas (locales y remotas)
+
+   ⚠️ Buenas prácticas: Primeras acciones recomendadas:
+      - Visualizar todas las ramas (locales y remotas)
+
          ```bash
          git branch -a
 
@@ -242,7 +275,9 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
          # Las ramas remotas aparecen como remotes/origin/nombre-rama
          # Ayuda a identificar en qué rama debes trabajar (normalmente main/master o ramas de desarrollo)
          ```
+
       - Configurar la rama principal (si no se hizo automáticamente):
+
          ```bash
          git checkout main  # o "master" según el repositorio
 
@@ -250,7 +285,9 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
          # Previene el estado "detached HEAD" (que ocurre si accidentalmente haces checkout directamente a un commit)
          # Sincroniza tu copia local con la rama principal remota
          ```
+
       - Sincronizar cambios recientes:
+
          ```bash
          git pull # ❗❗❗ Dado lo explicado anteriormente, ya no necesitas hacer git pull origin main la primera vez
 
@@ -258,19 +295,13 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
          # Como el clone ya configuró el upstream, no necesitas especificar origen/rama
          # Especialmente importante si otros colaboradores han subido cambios después de que clonaste
          ```
-      - Crear una rama nueva para trabajar (buena práctica):
-         ```bash
-         git checkout -b mi-rama
 
-         # Nunca trabajes directamente en main/master (para no romper el código estable)
-         # Aísla tus cambios en una rama específica para esa funcionalidad/arreglo
-         # Facilita el control de versiones y la revisión de código
-         # Permite trabajar en múltiples features simultáneamente sin conflictos
-         ```
+      - [Crear una rama nueva para trabajar](#3-buena-práctica-crear-rama-de-trabajo)  
    
 3. Subir cambios a la rama:
 
    - Para rama principal existente (main/master):
+
       ```bash
       git push
       # ❗❗❗ Dado lo explicado anteriormente, ya no necesitas hacer git push -u origin main la primera vez
@@ -278,6 +309,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
       ```
 
    - Para ramas nuevas (como mi-rama):
+
       ```bash
       # Primer push (establece upstream):
       git push -u origin mi-rama
@@ -285,28 +317,33 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
       git push
       ```
 
-### 3. _**Buena práctica: Crear rama de trabajo**_
+### 3. _**⚠️ Buena práctica: Crear rama de trabajo**_
 
 Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práctica** es crear una rama nueva para trabajar, especialmente si planeas hacer cambios experimentales o añadir nuevas funcionalidades. Aquí está el flujo recomendado:
 
 1. **Crea una rama nueva** (desde `main` local, que ya está sincronizada con el remoto):
+
    ```bash
    git checkout -b feature/nueva-funcionalidad  # Crea y cambia a la rama
    # "feature/nueva-funcionalidad" es el nombre de una SOLA rama. Es una convención de nomenclatura para organizar mejor las ramas.
    ```
+
    - **Convención de nombres**: Usa prefijos como `feature/`, `fix/`, o `docs/` para organizar (ej: `feature/search-algorithm`).
 
 2. **Trabaja en tu rama y haz commits**:
+
    ```bash
    git add .
    git commit -m "Implementa búsqueda binaria"
    ```
 
 3. **Sube la rama al remoto por primera vez**:
+
    ```bash
    git push -u origin feature/nueva-funcionalidad  
    # El flag `-u` vincula la nueva rama local (feature/nueva-funcionalidad) con el repositorio remoto.
    ```
+
    - **Nota**: Desde el segundo push, solo necesitarás `git push`.
    - La rama remota se crea automáticamente con el mismo nombre que la local.
 
@@ -315,22 +352,26 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
    - Opción A - **Pull Request (recomendado)**: Crea un **Pull Request (PR)** en GitHub para revisar los cambios con los miembros de tu equipo antes de fusionar.
 
    - Opción B - **Merge directo (solo para proyectos personales)**:
+
      ```bash
      git checkout main
      git merge feature/nueva-funcionalidad
      git push origin main
      ```
 
-### 4. _**Buena práctica: Mantenimiento post-fusión**_
+### 4. _**⚠️ Buena práctica: Mantenimiento post-fusión**_
 
 1. **Después de fusionar** (merge) con `main`:
    - **En la remota**:  
+
      ```bash
      git push origin --delete feature/nombre-rama
      # O la versión corta:
      git push origin :feature/nombre-rama
      ```
+
    - **En la local**:  
+
      ```bash
      git branch -d feature/nombre-rama  # Borra la rama local (solo si está fusionada)
      git branch -D feature/nombre-rama  # Fuerza borrado (si no está fusionada)
@@ -342,6 +383,7 @@ Ahora que tu `main` está sincronizada y estable en el remoto, la **mejor práct
      *Settings > General > Pull Requests > "Automatically delete head branches"*.
 
 3. **Verifica ramas obsoletas**:  
+
    ```bash
    git fetch --prune origin  # Sincroniza y borra referencias locales de ramas remotas eliminadas.
    ```
