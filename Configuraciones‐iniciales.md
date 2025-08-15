@@ -1,4 +1,4 @@
-# ⚙️ Configuraciones Iniciales
+# Configuraciones Iniciales, Creación de Repositorios y Conexión con Repositorio Remoto
 
 ## Tabla de Contenidos  
 1. [Configuración Inicial de Git](#%EF%B8%8F-configuración-inicial-de-git)  
