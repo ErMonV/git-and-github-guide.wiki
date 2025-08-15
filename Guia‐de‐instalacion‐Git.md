@@ -1,4 +1,4 @@
-# Guía de Instalación y Configuración de Git y GitHub
+# Guía de Instalación Git y Herramientas
 
 ## Tabla de Contenidos
 1. [Comandos básicos de terminal](#-comandos-básicos-de-terminal)
