@@ -1,4 +1,4 @@
-# Descartando cambios: git restore vs git checkout -- archivo
+# Deshacer cambios: git restore vs git checkout -- archivo
 
 ## Tabla de Contenidos
 
