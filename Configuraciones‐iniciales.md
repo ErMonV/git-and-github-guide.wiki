@@ -9,8 +9,8 @@
    - 4.2. [Configurar conexión con el remoto](#2-configurar-conexión-con-el-remoto)  
       - 4.2.1. [Crear y usar nuevo repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
       - 4.2.2. [Clonar y usar repositorio existente](#22-clonar-y-usar-un-repositorio-existente)  
-   - 4.3. [Buena práctica: trabajar en otras ramas](#3-buena-práctica-crear-rama-de-trabajo)  
-   - 4.4. [Buena práctica: mantenimiento post-fusión](#4-buena-práctica-mantenimiento-post-fusión)  
+   - 4.3. [Buena práctica: trabajar en otras ramas](#3-%EF%B8%8F-buena-práctica-crear-rama-de-trabajo)  
+   - 4.4. [Buena práctica: mantenimiento post-fusión](#4-%EF%B8%8F-buena-práctica-mantenimiento-post-fusión)  
 
 ---
 
