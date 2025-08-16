@@ -174,23 +174,28 @@ config:
   look: neo
 ---
 flowchart TD
-    A([Start]) --> n3["Estado inicial: HEAD en main"]
-    n3 --> n1["git checkout D"]
-    n1 --> n2["Ahora HEAD es detached (en commit D)"]
-    n2 --> B{"¿Nuevo commit desde HEAD detached?"}
+    A([Start]) --> B["Estado inicial: HEAD en main"]
+    B --> C["git checkout D"]
+    C --> D["Ahora HEAD es detached (en commit D)"]
+    D --> E{"¿Nuevo commit desde HEAD detached?"}
     
-    B -->|Sí| C["Commits huérfanos (no pertenencen a ninguna rama).Si cambias de rama, se perderán."]
-    C --> n5["La solución es crear una nueva rama en el commit actual y luego mover HEAD a la nueva rama: git branch new-branch + git checkout new-branch"]
-    n5 --> n6["Los commits ahora están seguros en new-branch"]
+    E -->|Sí| F["Commits huérfanos (no pertenencen a ninguna rama).Si cambias de rama, se perderán."]
+    F --> G["La solución es crear una nueva rama en el commit actual y luego mover HEAD a la nueva rama: git branch new-branch + git checkout new-branch"]
+    G --> H["Los commits ahora están seguros en new-branch"]
     
-    B -->|No| D["Sin cambios"]
-    D --> n7["Es seguro cambiar de rama: git checkout main"]
+    E -->|No| D["Sin cambios"]
+    D --> I["Es seguro cambiar de rama: git checkout main"]
     
-    %% Estilos
-    classDef question fill:#f9f,stroke:#333;
-    classDef action fill:#bbf,stroke:#333;
-    class B question
-    class n1,n2,n5,n6,n7 action
+    %% Estilos avanzados
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white  
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black
+    style D fill:#00C853,stroke:#005005,stroke-width:4px,color:white
+    style E fill:#FF4081,stroke:#C60055,stroke-width:4px,color:white
+    style F fill:#304FFE,stroke:#0026CA,stroke-width:4px,color:white
+    style G fill:#FFAB00,stroke:#FF6D00,stroke-width:4px,color:black
+    style H fill:#00B8D4,stroke:#0088A3,stroke-width:4px,color:white
+    style I fill:#FF3D00,stroke:#DD2C00,stroke-width:4px,color:white
 
     %% Líneas gruesas y colores vibrantes
     linkStyle default stroke:#FA1446,stroke-width:4px
@@ -441,18 +446,29 @@ config:
   look: neo
 ---
 flowchart TD
-    A["Estado inicial: HEAD en G (último commit al momento)"] --> N1["git reset B: mueve HEAD (y la ubicación de la rama actual) al commit B"]
-    N1 --> B["git reset --soft B"] & C["git reset --mixed B"] & D["git reset --hard B"]
-    B --> E["Cambios se conservan en Working Directory y en Staging"]
-    C --> F["Cambios se conservan en Working Directory, pero se eliminan de Staging"]
-    D --> G["Cambios se eliminan de Staging y Working Directory"]
-    E --> H["Listo para un nuevo: git commit"]
-    F --> I["Es necesario hacer: git add + git commit"]
-    G --> J["Los cambios se pierden para siempre (a menos que uses un git reflog)"]
+    A["Estado inicial: HEAD en G (último commit al momento)"] --> B["git reset B: mueve HEAD (y la ubicación de la rama actual) al commit B"]
+    B --> C["git reset --soft B"] & D["git reset --mixed B"] & E["git reset --hard B"]
+    C --> F["Cambios se conservan en Working Directory y en Staging"]
+    D --> G["Cambios se conservan en Working Directory, pero se eliminan de Staging"]
+    E --> H["Cambios se eliminan de Staging y Working Directory"]
+    F --> I["Listo para un nuevo: git commit"]
+    G --> J["Es necesario hacer: git add + git commit"]
+    H --> K["Los cambios se pierden para siempre (a menos que uses un git reflog)"]
 
-    style B fill:#BBDEFB
-    style C fill:#FFF9C4
-    style D fill:#FFCDD2
+    %% Estilos avanzados
+
+    %% 1. Define una clase de estilo
+    classDef mismoColorC fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black 
+    classDef mismoColorD fill:#00C853,stroke:#005005,stroke-width:4px,color:white  
+    classDef mismoColorE fill:#FF4081,stroke:#C60055,stroke-width:4px,color:white 
+    
+    %% 2. Aplica la clase a los nodos
+    class C,F,I mismoColorC
+    class D,G,J mismoColorD
+    class E,H,K mismoColorE
+
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white 
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white  
 
     %% Líneas gruesas y colores vibrantes
     linkStyle default stroke:#FA1446,stroke-width:4px
@@ -471,10 +487,10 @@ flowchart TD
     B --"💾 git commit -m 'mensaje'"--> C["🔶 File va al Repositorio (guardado en historial de commits)"]
     C --"✏️ Editar archivo"--> A
 
-    %% Estilos mejorados
-    style A fill:#E1F5FE,stroke:#039BE5,stroke-width:2px
-    style B fill:#E8F5E9,stroke:#43A047,stroke-width:2px
-    style C fill:#FFF9C4,stroke:#FFD600,stroke-width:2px
+    %% Estilos avanzados
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black
     
     classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
     class A start
@@ -490,9 +506,15 @@ config:
   look: neo
 ---
 flowchart TD
-	A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
-	B --"git commit"--> C["Committed"]
-	D["Modified file"] --"git add"--> B
+    A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
+    B --"git commit"--> C["Committed"]
+    D["Modified file"] --"git add"--> B
+
+    %% Estilos avanzados
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black
+    style D fill:#00C853,stroke:#005005,stroke-width:4px,color:white
 
     %% Líneas gruesas y colores vibrantes
     linkStyle default stroke:#FA1446,stroke-width:4px
