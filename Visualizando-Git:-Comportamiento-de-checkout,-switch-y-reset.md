@@ -28,6 +28,10 @@
 **Estado inicial:**
 
 ```mermaid
+---
+config:
+  theme: 'base'
+---
 gitGraph
     commit id: "A"
     commit id: "B"
@@ -164,6 +168,11 @@ Si perdiste commits en detached HEAD:
 ### Diagrama de flujo de git checkout
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
     A([Start]) --> n3["Estado inicial: HEAD en main"]
     n3 --> n1["git checkout D"]
@@ -182,6 +191,9 @@ flowchart TD
     classDef action fill:#bbf,stroke:#333;
     class B question
     class n1,n2,n5,n6,n7 action
+
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
 ---
@@ -423,6 +435,11 @@ Git **nunca borra nada inmediatamente**. Los commits "borrados" siguen en el re
 #### Diagrama de flujo de git reset
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
     A["Estado inicial: HEAD en G (último commit al momento)"] --> N1["git reset B: mueve HEAD (y la ubicación de la rama actual) al commit B"]
     N1 --> B["git reset --soft B"] & C["git reset --mixed B"] & D["git reset --hard B"]
@@ -432,14 +449,23 @@ flowchart TD
     E --> H["Listo para un nuevo: git commit"]
     F --> I["Es necesario hacer: git add + git commit"]
     G --> J["Los cambios se pierden para siempre (a menos que uses un git reflog)"]
+
     style B fill:#BBDEFB
     style C fill:#FFF9C4
     style D fill:#FFCDD2
+
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
 ### Ciclo de vida de un archivo en Git: Working Directory → Staging → Repositorio
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
     A(["✨ File en Working Directory (cambios no stageados 🚨)"]) --"📥 git add"--> B["🟢 File pasa a Staging Area con sus respectivas modificaciones (preparado para commit)"]
     B --"💾 git commit -m 'mensaje'"--> C["🔶 File va al Repositorio (guardado en historial de commits)"]
@@ -452,13 +478,24 @@ flowchart TD
     
     classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
     class A start
+
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
 	A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
 	B --"git commit"--> C["Committed"]
 	D["Modified file"] --"git add"--> B
+
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
 ---
