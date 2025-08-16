@@ -116,25 +116,39 @@
 ## ♻️ Ciclo de vida de un archivo
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
-    A(["✨ File en Working Directory (cambios no stageados 🚨)"]) --"📥 git add"--> B["🟢 File pasa a Staging Area con sus respectivas modificaciones (preparado para commit)"]
-    B --"💾 git commit -m 'mensaje'"--> C["🔶 File va al Repositorio (guardado en historial de commits)"]
-    C --"✏️ Editar archivo"--> A
-
-    %% Estilos mejorados
-    style A fill:#E1F5FE,stroke:#039BE5,stroke-width:2px
-    style B fill:#E8F5E9,stroke:#43A047,stroke-width:2px
-    style C fill:#FFF9C4,stroke:#FFD600,stroke-width:2px
+    A(["✨ File en Working Directory (cambios no stageados 🚨)"]) -- 📥 git add --> B["🟢 File pasa a Staging Area con sus respectivas modificaciones (preparado para commit)"]
+    B -- "💾 git commit -m 'mensaje'" --> C["🔶 File va al Repositorio (guardado en historial de commits)"]
+    C -- ✏️ Editar archivo --> A
     
-    classDef start fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px
-    class A start
+    %% Estilos avanzados
+    style A fill:#E1F5FE,stroke:#039BE5,stroke-width:3px
+    style B fill:#E8F5E9,stroke:#43A047,stroke-width:3px
+    style C fill:#FFF9C4,stroke:#FFD600,stroke-width:3px
+    
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
+
 ```
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart TD
-	A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
-	B --"git commit"--> C["Committed"]
-	D["Modified file"] --"git add"--> B
+   A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
+   B --"git commit"--> C["Committed"]
+   D["Modified file"] --"git add"--> B
+
+   %% Líneas gruesas y colores vibrantes
+   linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 ---
 
