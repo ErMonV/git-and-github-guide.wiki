@@ -127,9 +127,37 @@ flowchart TD
     C -- ✏️ Editar archivo --> A
     
     %% Estilos avanzados
-    style A fill:#E1F5FE,stroke:#039BE5,stroke-width:3px
-    style B fill:#E8F5E9,stroke:#43A047,stroke-width:3px
-    style C fill:#FFF9C4,stroke:#FFD600,stroke-width:3px
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white  
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black
+
+    %% Estilos avanzados
+    %% style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white  %% Rojo intenso
+    %% style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white  %% Azul eléctrico  
+    %% style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black  %% Amarillo-Naranja
+    %% style D fill:#00C853,stroke:#005005,stroke-width:4px,color:white  %% Verde lima
+    %% style E fill:#FF4081,stroke:#C60055,stroke-width:4px,color:white  %% Rosa neón
+    %% style F fill:#304FFE,stroke:#0026CA,stroke-width:4px,color:white  %% Azul profundo
+    %% style G fill:#FFAB00,stroke:#FF6D00,stroke-width:4px,color:black  %% Dorado
+    %% style H fill:#00B8D4,stroke:#0088A3,stroke-width:4px,color:white  %% Turquesa
+    %% style I fill:#FF3D00,stroke:#DD2C00,stroke-width:4px,color:white  %% Rojo fuego
+    %% style J fill:#6200EA,stroke:#0400B3,stroke-width:4px,color:white  %% Violeta
+    %% style K fill#64DD17,stroke:#1B5E20,stroke-width:4px,color:black  %% Verde fluorescente
+    %% style L fill:#C51162,stroke:#8E0038,stroke-width:4px,color:white  %% Fucsia
+    %% style M fill:#2962FF,stroke:#0039CB,stroke-width:4px,color:white  %% Azul royal
+    %% style N fill:#FF6D00,stroke:#E65100,stroke-width:4px,color:white  %% Naranja quemado
+    %% style O fill:#00BFA5,stroke:#00897B,stroke-width:4px,color:white  %% Verde esmeralda
+    %% style P fill#AA00FF,stroke:#7200CA,stroke-width:4px,color:white  %% Púrpura
+    %% style Q fill:#FFD740,stroke:#FFAB00,stroke-width:4px,color:black  %% Amarillo brillante
+    %% style R fill:#00B0FF,stroke:#0091EA,stroke-width:4px,color:white  %% Azul cielo
+    %% style S fill#FF1744,stroke:#D50000,stroke-width:4px,color:white  %% Rojo sangre
+    %% style T fill:#3D5AFE,stroke:#0031CA,stroke-width:4px,color:white  %% Azul cobalt
+    %% style U fill#76FF03,stroke:#2E7D32,stroke-width:4px,color:black  %% Verde limón
+    %% style V fill#F50057,stroke:#BB002F,stroke-width:4px,color:white  %% Rosa shock
+    %% style W fill#536DFE,stroke:#304FFE,stroke-width:4px,color:white  %% Azul índigo
+    %% style X fill#FF9100,stroke:#FF6D00,stroke-width:4px,color:black  %% Naranja
+    %% style Y fill#00E676,stroke:#00C853,stroke-width:4px,color:black  %% Verde menta
+    %% style Z fill#D500F9,stroke:#9E00C5,stroke-width:4px,color:white  %% Magenta
     
     %% Líneas gruesas y colores vibrantes
     linkStyle default stroke:#FA1446,stroke-width:4px
@@ -146,6 +174,12 @@ flowchart TD
    A["Untracked file (e.g., a new file)"] --"git add"--> B["Staged"]
    B --"git commit"--> C["Committed"]
    D["Modified file"] --"git add"--> B
+
+   %% Estilos avanzados
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white  
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white  
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black 
+    style D fill:#00C853,stroke:#005005,stroke-width:4px,color:white  
 
    %% Líneas gruesas y colores vibrantes
    linkStyle default stroke:#FA1446,stroke-width:4px
