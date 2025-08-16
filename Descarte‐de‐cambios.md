@@ -43,10 +43,18 @@ git restore --source=HEAD~2 archivo.txt
 
 ```mermaid
 flowchart LR
-    WD[Working Directory] --"add"--> SA[Staging Area]
-    SA --"commit"--> REPO[Repository]
-    REPO --"restore/checkout"--> WD
-    SA --"restore --staged"--> WD
+    A[Working Directory] --"add"--> B[Staging Area]
+    B --"commit"--> C[Repository]
+    C --"restore/checkout"--> A
+    B --"restore --staged"--> A
+
+    %% Estilos avanzados
+    style A fill:#FF5252,stroke:#D50000,stroke-width:4px,color:white
+    style B fill:#651FFF,stroke:#0100CA,stroke-width:4px,color:white
+    style C fill:#FFD600,stroke:#FF6D00,stroke-width:4px,color:black
+
+    %% Líneas gruesas y colores vibrantes
+    linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
 | Característica                                       | `git restore`          | `git checkout -- archivo` |
