@@ -42,6 +42,11 @@ git restore --source=HEAD~2 archivo.txt
 ## 🔍 Diferencias Clave:
 
 ```mermaid
+---
+config:
+  theme: neutral
+  look: neo
+---
 flowchart LR
     A[Working Directory] --"add"--> B[Staging Area]
     B --"commit"--> C[Repository]
