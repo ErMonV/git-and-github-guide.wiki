@@ -24,27 +24,76 @@ Es especialmente útil cuando:
 3. **Quieres probar algo temporalmente** sin afectar tu trabajo actual.
 
 ```bash
-git stash # Guarda cambios (incluyendo staged)
-git stash -u # Guarda cambios + archivos no trackeados (new files)
-git stash -m "WIP: Mensaje descriptivo" # Guarda con un mensaje
+git stash                    # Guarda cambios (incluyendo staged)
+git stash -u                 # Guarda cambios + archivos no trackeados
+git stash -m "Mensaje"       # Guarda con mensaje descriptivo
 
-git stash list # Listar stashes guardados
+git stash list               # Lista todos los stashes
+git stash show               # Muestra cambios del último stash
+git stash show -p            # Muestra cambios en formato patch
 
-git stash apply # Aplica el último stash (sin borrarlo)  
-git stash pop # Aplica y ELIMINA el último stash  
-git stash apply stash@{1} # Aplica un stash específico  
+git stash apply              # Aplica el último stash (sin borrar)
+git stash pop                # Aplica y ELIMINA el último stash
+git stash apply stash@{1}    # Aplica un stash específico
 
-git stash drop stash@{0} # Borra un stash específico  
-git stash clear # Borra TODOS los stashes  
+git stash drop stash@{0}     # Borra un stash específico
+git stash clear              # Borra TODOS los stashes
 ```
 
 ### ¿Cómo Funciona Internamente?
 
-- Git guarda los cambios en una **pila (stack) temporal**.
-    
-- Cada `stash` se almacena como un **WIP (Work In Progress) commit**, pero no aparece en el historial normal.
+- Git guarda los cambios en una **pila (stack) temporal** donde cada stash se almacena como **dos commits especiales**:
+
+    - Un commit para los cambios del _Working Directory_
+
+    - Un commit para los cambios del _Staging Area_ (_index_)
+
+- Estos commits se unen mediante un merge commit en la referencia `refs/stash`.
     
 - Puedes tener **múltiples stashes** y recuperarlos cuando los necesites.
+
+### Estructura interna del stash
+
+Cuando ejecutas `git stash`, Git crea esta estructura:
+
+```bash
+*   abc123 (refs/stash) On [branch]: WIP on master: [mensaje]  <-- Merge commit que une ambos estados
+|\  
+| * def456 index on [branch]: [hash-commit] [mensaje]          <-- Estado del STAGING (cambios en staging area)
+|/  
+* d161f4c (HEAD -> [branch]) [mensaje]                         <-- Commit original
+```
+
+**Cómo funciona realmente**:
+
+1. Git crea `def456`: Commit con solo los cambios del staging area.
+   - NO es una rama nueva - es un commit normal cuyo padre es `d161f4c`.
+
+2. Git crea `abc123`: Commit con todos los cambios del working directory (staged + unstaged).
+
+3. Git establece la relación: Hace que `abc123` sea un merge commit que tiene como padres:
+
+   - `def456` (commit del staging)
+
+   - `d161f4c` (commit original)
+
+4. Git actualiza la referencia. Apunta `refs/stash` al merge commit `abc123`.
+
+El hecho de que Git distinga entre cambios staged y unstaged, permite que al aplicar el stash (`pop`/`apply`) Git sepa exactamente:
+
+- Qué archivos deben volver al staging area
+
+- Qué archivos deben volver al working directory.
+
+**Los mensajes explicados**:
+
+- refs/stash: Referencia especial donde Git guarda los stashes
+
+- On [branch]: Indica desde qué rama se hizo el stash
+
+- WIP: "Work In Progress" - Trabajo en progreso
+
+- index on [branch]: Commit que preserva el estado del staging area
 
 ---
 
