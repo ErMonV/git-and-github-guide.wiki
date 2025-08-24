@@ -20,6 +20,7 @@
    - 5.1. [Resumen comparativo](#resumen-git-switch-vs-git-checkout-vs-git-reset)
    - 5.2. [Tabla comparativa](#tabla-comparativa)
    - 5.3. [Recomendaciones](#cuándo-usar-cada-uno)
+6. [HEAD local vs HEAD remoto](#head-local-vs-head-remoto)
 
 ---
 
@@ -607,3 +608,35 @@ flowchart TD
     
 - `reset` → Borrar/reescribir commits.
 
+---
+
+## HEAD Local vs HEAD Remoto
+
+### Comportamiento de HEAD en local
+- **HEAD local** es dinámico y se mueve con cada:
+  - `git switch` / `git checkout`
+  - `git reset`
+  - `git commit`
+  - `git merge` / `git rebase`
+- Indica tu posición actual en el repositorio local
+
+### Comportamiento de HEAD en remoto (`origin/HEAD`)
+- **`origin/HEAD`** es estático y simbólico
+- **Siempre apunta** a la branch por defecto del repositorio remoto (normalmente `main` o `master`)
+- **No cambia** automáticamente cuando creas nuevas branches
+- Es solo una referencia que indica "la branch principal de este repo"
+
+### Ejemplo visual
+```
+En local:
+HEAD → dummy1  (porque hiciste `git switch dummy1`)
+
+En remoto:
+origin/HEAD → origin/master  (siempre apunta aquí, NUNCA cambia)
+origin/dummy1 existe pero origin/HEAD no apunta ahí
+```
+
+### ¿Por qué esta diferencia?
+- **HEAD local**: Tu posición de trabajo actual
+- **origin/HEAD**: Indicador de la branch principal del proyecto remoto
+- Son conceptos diferentes con propósitos diferentes
