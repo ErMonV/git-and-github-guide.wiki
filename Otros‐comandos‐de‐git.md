@@ -95,6 +95,12 @@ El hecho de que Git distinga entre cambios staged y unstaged, permite que al apl
 
 - index on [branch]: Commit que preserva el estado del staging area
 
+_❗❗❗ El stash NO va sobre ninguna rama. El stash existe en un "espacio especial" de Git._
+
+_❗❗❗ El stash se guarda en refs/stash (no en refs/heads/nombre-rama como las ramas)._
+
+_❗❗❗ Los commits del stash no pertenecen a ninguna rama. No son parte de la historia de ningún branch. Son commits "flotantes" que solo existen por la referencia refs/stash._
+
 ---
 
 ## git diff: Comparar cambios
