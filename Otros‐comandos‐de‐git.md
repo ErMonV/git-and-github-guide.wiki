@@ -109,7 +109,7 @@ Cuando aplicas un stash con `git stash pop` o `git stash apply`, pueden ocurrir 
          COMMIT BASE     ← Punto común de partida (commit original desde el que se hizo el stash)
       /              \
      /                \
-STASH            COMMIT ACTUAL (Tu HEAD y working directory actual)
+   STASH        COMMIT ACTUAL (Tu HEAD y working directory actual)
      \                /
       \              /
        MERGE RESULT ← El resultado que Git intenta crear. El conflicto ocurre aquí.
@@ -132,11 +132,13 @@ Git intenta fusionar automáticamente estos tres estados (BASE, STASH y ACTUAL).
 
 **Alternativas**:
 - Si quieres abortar la operación:
+
   ```bash
   git merge --abort
   git reset --hard
   ```
 - Para aplicar sin eliminar el stash (por si necesitas intentarlo de nuevo):
+
   ```bash
   git stash apply
   ```
@@ -155,6 +157,7 @@ Git intenta fusionar automáticamente estos tres estados (BASE, STASH y ACTUAL).
 Esencialmente, **te ayuda a entender qué se modificó** antes de hacer `git add`, `git commit` o `git push`.
 
 ### 1. Ver cambios no stageados _(Working Directory vs Staging Area)_
+
 ```bash
 git diff
 ```
@@ -248,6 +251,7 @@ git push origin --delete v1.0.0  # Elimina tag en remoto
 ## Ignorar archivos (.gitignore)
 
 ### ¿Qué es?  
+
 El archivo **`.gitignore`** le indica a Git qué archivos o carpetas **no debe rastrear** ni incluir en los commits. Es esencial para evitar subir al repositorio archivos innecesarios o sensibles (como contraseñas, archivos temporales o dependencias).
 
 ### ¿Cómo Crear y Usar `.gitignore`?
