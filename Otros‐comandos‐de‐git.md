@@ -101,7 +101,7 @@ _❗❗❗ El stash se guarda en refs/stash (no en refs/heads/nombre-rama como l
 
 _❗❗❗ Los commits del stash no pertenecen a ninguna rama. No son parte de la historia de ningún branch. Son commits "flotantes" que solo existen por la referencia refs/stash._
 
-### Resolución de Conflictos al Aplicar Stash
+### ⚠️ Resolución de Conflictos al Aplicar Stash
 
 Cuando aplicas un stash con `git stash pop` o `git stash apply`, pueden ocurrir conflictos si los cambios del stash entran en conflicto con el estado actual de tu código. Git no simplemente reemplaza lo que hay en el stash en tu working directory, sino que realmente ocurre un **merge implícito entre tres puntos**:
 
