@@ -122,10 +122,12 @@ Git intenta fusionar automáticamente estos tres estados (BASE, STASH y ACTUAL).
 1. **Git detecta conflictos** y te lo indica
 2. **Resuelve manualmente** los archivos en conflicto (busca marcadores `<<<<<<<`, `=======`, `>>>>>>>`)
 3. **Agrega los archivos resueltos** al staging area:
+
    ```bash
    git add <archivos-resueltos>
    ```
 4. **Finaliza el proceso** con un commit:
+
    ```bash
    git commit -m "Resuelve conflictos del stash aplicado"
    ```
