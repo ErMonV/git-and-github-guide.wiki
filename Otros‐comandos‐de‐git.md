@@ -101,6 +101,46 @@ _❗❗❗ El stash se guarda en refs/stash (no en refs/heads/nombre-rama como l
 
 _❗❗❗ Los commits del stash no pertenecen a ninguna rama. No son parte de la historia de ningún branch. Son commits "flotantes" que solo existen por la referencia refs/stash._
 
+### Resolución de Conflictos al Aplicar Stash
+
+Cuando aplicas un stash con `git stash pop` o `git stash apply`, pueden ocurrir conflictos si los cambios del stash entran en conflicto con el estado actual de tu código. Git no simplemente reemplaza lo que hay en el stash en tu working directory, sino que realmente ocurre un **merge implícito entre tres puntos**:
+
+```bash
+         COMMIT BASE     ← Punto común de partida (commit original desde el que se hizo el stash)
+      /              \
+     /                \
+STASH            COMMIT ACTUAL (Tu HEAD y working directory actual)
+     \                /
+      \              /
+       MERGE RESULT ← El resultado que Git intenta crear. El conflicto ocurre aquí.
+```
+
+Git intenta fusionar automáticamente estos tres estados (BASE, STASH y ACTUAL). El conflicto se produce específicamente cuando los cambios en STASH y los cambios en ACTUAL modifican la misma parte de un archivo de maneras diferentes, partiendo ambas del mismo punto BASE. Git no puede decidir automáticamente qué cambios deben prevalecer, por lo que requiere una resolución manual.
+
+**Flujo para resolver conflictos**:
+
+1. **Git detecta conflictos** y te lo indica
+2. **Resuelve manualmente** los archivos en conflicto (busca marcadores `<<<<<<<`, `=======`, `>>>>>>>`)
+3. **Agrega los archivos resueltos** al staging area:
+   ```bash
+   git add <archivos-resueltos>
+   ```
+4. **Finaliza el proceso** con un commit:
+   ```bash
+   git commit -m "Resuelve conflictos del stash aplicado"
+   ```
+
+**Alternativas**:
+- Si quieres abortar la operación:
+  ```bash
+  git merge --abort
+  git reset --hard
+  ```
+- Para aplicar sin eliminar el stash (por si necesitas intentarlo de nuevo):
+  ```bash
+  git stash apply
+  ```
+
 ---
 
 ## git diff: Comparar cambios
