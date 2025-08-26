@@ -51,6 +51,10 @@ Una bifurcación (fork) es una copia personal de un repositorio que:
 5. Decide si copiar solo la rama predeterminada o todas las ramas
 6. Haz clic en "Create fork"
 
+![Crear fork 1](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic1.png)
+
+![Crear fork 2](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic2.png)
+
 ### Clonar tu Bifurcación al local
 
 Ya tienes el flujo de trabajo en el remoto. Para trabajar localmente:
@@ -73,6 +77,8 @@ git remote add upstream https://github.com/original/repositorio.git
 1. Ve a tu repositorio bifurcado
 2. Haz clic en "Sync fork" sobre la lista de archivos
 3. Revisa los cambios y haz clic en "Update branch"
+
+![Sync fork](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic3.png)
 
 - Es la forma más sencilla y visual
 - GitHub maneja automáticamente los posibles conflictos
@@ -177,6 +183,24 @@ git push origin nueva-funcionalidad
      - Asigna revisores si es necesario
    - Haz clic en "Create pull request"
 
+![Open pull request contributor 1](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic4.png)
+
+![Open pull request contributor 2](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic5.png)
+
+![Open pull request contributor 3](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic6.png)
+
+![Open pull request contributor 4](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic7.png)
+
+![Open pull request contributor 5](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic8.png)
+
+![Open pull request contributor 6](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic9.png)
+
+![Open pull request contributor 7](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic10.png)
+
+A partir de aquí solo queda esperar a que el Maintainer acepte tu pull request y haga el merge:
+
+![Open pull request contributor ](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic17.png)
+
 ### Resolver Conflictos de Fusión (como Contributor) ?????????????????????????
 
 Cuando hay cambios conflictivos en las mismas líneas:
@@ -204,6 +228,18 @@ git push origin main
 ```
 
 ### Aprobar una Pull Request (como Maintainer)
+
+![Open pull request maintainer 1](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic11.png)
+
+![Open pull request maintainer 2](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic12.png)
+
+![Open pull request maintainer 3](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic13.png)
+
+![Open pull request maintainer 4](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic14.png)
+
+![Open pull request maintainer 5](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic15.png)
+
+![Open pull request maintainer 6](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic16.png)
 
 ---
 
