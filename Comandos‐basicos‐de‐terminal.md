@@ -1,3 +1,5 @@
+# Comandos básicos de terminal
+
 | **Acción**                      | **PowerShell**                                              | **Git Bash (Linux-like)**     | **CMD (Windows)**                  |
 |--------------------------------|-------------------------------------------------------------|-------------------------------|------------------------------------|
 | Mostrar directorio actual      | `Get-Location` o `pwd`                                     | `pwd`                         | `cd` *(muestra y cambia)*          |
