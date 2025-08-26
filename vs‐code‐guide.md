@@ -295,6 +295,8 @@ De esta manera aseguras que trabajas con las librerías correctas de tu proyecto
 
 ### Barra superior (Title Bar y Menú)
 
+![VS code interface](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic3-2.png)
+
 - **Title Bar**: en la parte más arriba. Ahí ves el nombre del archivo abierto, la ruta y botones estándar (minimizar, maximizar, cerrar).
     
 - **Menú principal**: (Archivo, Editar, Ver, Ejecutar, Terminal, Ayuda, etc.). Aquí están todas las funciones clásicas:
