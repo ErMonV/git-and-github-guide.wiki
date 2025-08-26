@@ -16,8 +16,6 @@
 
          * [Configuración de Git con autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
 
-         * [Ventanas de un repositorio de GitHub](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs)
-
       * [Checkout vs Switch vs Reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
 
       * [Combinar cambios: fusión (git merge) de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
@@ -25,6 +23,8 @@
       * [Deshacer cambios: git restore vs git checkout](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
 
       * [Más allá de lo básico: Stash, Diff, Tags y más](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
+
+      * [Ventanas de un repositorio de GitHub](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs)
 
       * [Fork & Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request)
 
