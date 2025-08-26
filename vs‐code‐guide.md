@@ -36,7 +36,7 @@
     - Comandos esenciales (para teclado SPANISH MX)
     - ¿Qué es realmente la paleta de comandos?
         
-6. **Abrir proyectos**
+6. **¿Cómo abrir tu proyecto?**
     1. Open Folder
     2. Open Workspace
         
@@ -722,7 +722,7 @@ Ctrl + Shift + P → escribe "Settings" → Enter
 
 ---
 
-## 🏗️ Open Folder vs Open Workspace
+## 🏗️ ¿Cómo abrir tu proyecto?
 
 ### 📂 Open Folder (Abrir Carpeta)
 
