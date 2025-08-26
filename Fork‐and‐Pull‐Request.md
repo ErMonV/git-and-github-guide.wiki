@@ -2,37 +2,48 @@
 
 ## Tabla de Contenidos
 
-1. [Forks (bifurcaciones)](#forks-bifurcaciones)
-   - 1.1. [Introducción](#introducción)
-   - 1.2. [Crear una Bifurcación](#crear-una-bifurcación)
-   - 1.3. [Clonar tu Bifurcación](#clonar-tu-bifurcación)
-   - 1.4. [Sincronizar una Bifurcación](#sincronizar-una-bifurcación)
-2. [Pull Requests](#pull-requests)
-   - 2.1. [Introducción](#introducción-1)
-   - 2.2. [Crear una Pull Request](#crear-una-pull-request)
-   - 2.3. [Resolver Conflictos de Fusión](#resolver-conflictos-de-fusión)
-3. [Mejores Prácticas](#mejores-prácticas)
-4. [Recursos Adicionales](#recursos-adicionales)
+1. [Forks (bifurcaciones)](#1-forks-bifurcaciones)
+   - 1.1. [Introducción](#11-introducción)
+   - 1.2. [Crear una Bifurcación](#12-crear-una-bifurcación)
+   - 1.3. [Clonar tu Bifurcación](#13-clonar-tu-bifurcación)
+   - 1.4. [Sincronizar una Bifurcación](#14-sincronizar-una-bifurcación)
+2. [Pull Requests](#2-pull-requests)
+   - 2.1. [Introducción](#21-introducción)
+   - 2.2. [Roles en una Pull Request](#22-roles-en-una-pull-request)
+   - 2.3. [Términos comunes](#22-terminos-comunes)
+   - 2.4. [Crear una Pull Request](#23-crear-una-pull-request)
+   - 2.5. [Resolver Conflictos de Fusión](#24-resolver-conflictos-de-fusión)
+   - 2.6. [Revisar y Aprobar una Pull Request](#25-revisar-y-aprobar-una-pull-request)
+3. [Mejores Prácticas](#3-mejores-prácticas)
+4. [Recursos Adicionales](#4-recursos-adicionales)
 
 ---
 
 ## Forks (bifurcaciones)
+
 ### Introducción
+
+¿Qué pasa si quieres trabajar en un repositorio público del cual no tienes permisos?
+
 Una bifurcación (fork) es una copia personal de un repositorio que:
+
 - Comparte configuración de visibilidad y código con el repositorio original ("upstream")
 - Permite hacer cambios sin afectar el proyecto original
 - Es esencial para contribuir a proyectos de código abierto
 
 **Casos de uso comunes:**
+
 - Proponer correcciones de errores
 - Desarrollar nuevas características
 - Usar un proyecto como base para tu propia idea
 
 **Limitaciones:**
+
 - Puedes bifurcar repositorios públicos a tu cuenta personal
 - Para repositorios privados, necesitas permisos específicos
 
 ### Crear una Bifurcación
+
 1. Navega al repositorio que deseas bifurcar en GitHub
 2. Haz clic en el botón "Fork" en la esquina superior derecha
 3. Selecciona el propietario (tu cuenta personal u organización)
@@ -40,65 +51,134 @@ Una bifurcación (fork) es una copia personal de un repositorio que:
 5. Decide si copiar solo la rama predeterminada o todas las ramas
 6. Haz clic en "Create fork"
 
-### Clonar tu Bifurcación
-Para trabajar localmente:
+### Clonar tu Bifurcación al local
+
+Ya tienes el flujo de trabajo en el remoto. Para trabajar localmente:
+
 ```bash
 git clone https://github.com/tu-usuario/repositorio-bifurcado.git
 cd repositorio-bifurcado
 ```
 
 Configura el repositorio upstream (original):
+ 
 ```bash
 git remote add upstream https://github.com/original/repositorio.git
 ```
 
 ### Sincronizar una Bifurcación
+
 #### Desde la interfaz web:
+
 1. Ve a tu repositorio bifurcado
 2. Haz clic en "Sync fork" sobre la lista de archivos
 3. Revisa los cambios y haz clic en "Update branch"
 
+- Es la forma más sencilla y visual
+- GitHub maneja automáticamente los posibles conflictos
+- Ideal para mantener tu `main` actualizado rápidamente
+
 #### Desde la línea de comandos:
+
 ```bash
-git fetch upstream
-git checkout main
-git merge upstream/main
-git push origin main
+# Importante: `upstream` del repositorio ORIGINAL debe estar configurado previamente:
+git remote add upstream https://github.com/usuario-original/repositorio-original.git
+
+git fetch upstream # Obtener los últimos cambios del repositorio original (upstream)
+
+# Merge:
+git checkout main # Cambia a tu rama principal local. Consideramos que previamente estabamos trabajando en otra rama (por buena práctica)
+git merge upstream/main # Fusiona los cambios en upstream/main (la rama main del repositorio original) con tu rama actual (main local, en este caso). Si has hecho cambios en tu main, tendrás que resolver conflictos manualmente
+git push origin main # Sube los cambios sincronizados a tu fork en GitHub (origin)
 ```
+
+---
 
 ## Pull Requests
 
 ### Introducción
+
 Una Pull Request (PR) es:
+
 - Una propuesta para combinar cambios entre ramas
 - Un espacio para revisar y discutir cambios antes de fusionarlos
 - El mecanismo principal para contribuir a proyectos
 
 **Características:**
+
 - Muestran diferencias entre ramas
 - Permiten revisión colaborativa
-- Pueden vincularse a issues
+- Pueden vincularse a issues  ???????????????????????
 
-### Crear una Pull Request
-1. Haz cambios en tu bifurcación y envíalos a GitHub:
+### Roles en una Pull Request
+
+#### 👑 Mantenedor (Maintainer)
+
+**También llamado:** Reviewer, Approver, Project Maintainer
+
+**Quién es:**
+
+- Dueño del repositorio original
+- Miembro con permisos de escritura (write access)
+- Persona responsable de revisar y fusionar cambios
+
+**Responsabilidades:**
+
+- ✅ Revisar el código de la PR
+- ✅ Aprobar o solicitar cambios
+- ✅ Hacer merge de la PR al branch principal
+- ✅ Mantener la calidad del código
+
+#### 🧑‍💻 Contribuidor (Contributor)
+
+**También llamado:** Author, Requester, Contributor
+
+**Quién es:**
+
+- Persona que envía la Pull Request
+- Dueño del fork o repositorio bifurcado
+- Quien propone cambios al proyecto
+
+**Responsabilidades:**
+
+- 📝 Desarrollar la funcionalidad o fix
+- 📝 Seguir las guías de contribución
+- 📝 Responder a revisiones y comentarios
+- 📝 Resolver conflicts si es necesario
+
+### Términos comunes
+
+- **PR Author**: El que creó la Pull Request
+- **PR Reviewer**: El que revisa la Pull Request  
+- **Assignee**: Persona asignada para trabajar en la PR
+- **Review requested**: Personas específicas solicitadas para revisar
+
+### Crear una Pull Request (como Contributor)
+
+1. Haz cambios en tu bifurcación (fork) local y súbelos a tu fork remoto en GitHub:
+
 ```bash
-git checkout -b nueva-funcionalidad
-# Haz tus cambios
+git checkout -b nueva-funcionalidad # Buena práctica: Crear una nueva rama llamada 'nueva-funcionalidad' y cambiar inmediatamente a ella
+
+# Haz tus cambios en la nueva rama
 git add .
 git commit -m "Descripción de los cambios"
 git push origin nueva-funcionalidad
+
+# Posteriormente, crear PR desde esa rama específica
 ```
 
 2. En GitHub:
    - Ve a tu repositorio bifurcado
-   - Haz clic en "Compare & pull request"
+   - Haz clic en "Contribute" -> "Open pull request"
    - Completa los detalles:
      - Título y descripción claros
      - Selecciona ramas correctas (tus cambios → original)
      - Asigna revisores si es necesario
    - Haz clic en "Create pull request"
 
-### Resolver Conflictos de Fusión
+### Resolver Conflictos de Fusión (como Contributor) ?????????????????????????
+
 Cuando hay cambios conflictivos en las mismas líneas:
 
 1. En la PR, haz clic en "Resolve conflicts"
@@ -110,7 +190,9 @@ Cuando hay cambios conflictivos en las mismas líneas:
 5. Confirma la combinación
 
 **Para conflictos complejos:**
-- Resuélvelos localmente:
+
+Resuélvelos localmente:
+
 ```bash
 git fetch origin
 git checkout main
@@ -121,9 +203,14 @@ git commit -m "Resuelve conflictos de fusión"
 git push origin main
 ```
 
+### Aprobar una Pull Request (como Maintainer)
+
+---
+
 ## Mejores Prácticas
+
 1. **Mantén tu bifurcación actualizada** sincronizándola regularmente
-2. **Trabaja en ramas separadas**, no directamente en main
+2. **Trabaja en ramas separadas**, no directamente en el main del fork
 3. **Haz PRs pequeñas y enfocadas** en un solo cambio/función
 4. **Proporciona contexto claro** en las descripciones de PR
 5. **Sigue las guías de contribución** del proyecto original
@@ -131,9 +218,10 @@ git push origin main
    - Incluye licencias adecuadas
    - Usa issues para discutir cambios importantes antes de implementarlos
 
+---
+
 ## Recursos Adicionales
+
 - [GitHub Skills: Introduction to GitHub](https://skills.github.com/)
 - [Open Source Guides](https://opensource.guide/)
 - [GitHub Documentation](https://docs.github.com)
-
-Esta guía está diseñada para ser incluida en una wiki de GitHub. Puedes personalizarla según las necesidades específicas de tu proyecto.
