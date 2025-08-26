@@ -4,7 +4,7 @@
 1. [Configuración inicial de Git](#%EF%B8%8F-configuración-inicial-de-git)  
 2. [Crear repositorio local](#-crear-repositorio-local)  
 3. [Ciclo de vida de un archivo](#%EF%B8%8F-ciclo-de-vida-de-un-archivo)  
-4. [Conexión con repositorio remoto](#-conexión-con-repositorio-remoto)  
+4. [Conexión con repositorio remoto de GitHub](#-conexión-con-repositorio-remoto)  
    - 4.1. [Configuración de Git con autenticación SSH](#1-configuración-de-git-con-autenticación-ssh)  
    - 4.2. [Configurar conexión con el remoto](#2-configurar-conexión-con-el-remoto)  
       - 4.2.1. [Crear y usar nuevo repositorio](#21-crear-y-usar-un-nuevo-repositorio)  
@@ -166,7 +166,7 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
 ---
 
-### 2. _**Configurar conexión con el remoto**_
+### 2. _**Configurar conexión con el repositorio remoto de GitHub**_
 
 ### 2.1. _**Crear y usar un nuevo repositorio**_
 
