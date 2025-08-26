@@ -4,21 +4,21 @@
 
 1. [**Code**: Archivos del proyecto](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs#1-code)
     
-2. [**Issues**: Reporte de errores y sugerencias](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#2-issues)
+2. [**Issues**: Reporte de errores y sugerencias](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#2-issues)
     
-3. [**Pull Requests**: Propuestas de cambios](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#3-pull-requests-prs)
+3. [**Pull Requests**: Propuestas de cambios](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#3-pull-requests-prs)
     
-4. [**Actions**: Automatización (CI/CD)](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#4-actions)
+4. [**Actions**: Automatización (CI/CD)](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#4-actions)
     
-5. [**Projects**: Gestión de tareas y tableros](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#5-projects)
+5. [**Projects**: Gestión de tareas y tableros](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#5-projects)
     
-6. [**Wiki**: Documentación extendida](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#6-wiki)
+6. [**Wiki**: Documentación extendida](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#6-wiki)
     
-7. [**Security**: Seguridad y vulnerabilidades](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#7-security)
+7. [**Security**: Seguridad y vulnerabilidades](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#7-security)
     
-8. [**Insights**: Estadísticas del repositorio](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#8-insights)
+8. [**Insights**: Estadísticas del repositorio](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#8-insights)
     
-9. [**Settings**: Configuración del repositorio](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/_edit#9-settings-no-siempre-visible-para-todos)
+9. [**Settings**: Configuración del repositorio](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#9-settings-no-siempre-visible-para-todos)
     
 
 ## 1. Code
