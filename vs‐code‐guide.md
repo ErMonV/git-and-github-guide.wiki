@@ -1,4 +1,4 @@
-# 🚀 Guía Ramp Up de Visual Studio Code — Tu setup personalizado (Paso a paso)
+![alt](url)# 🚀 Guía Ramp Up de Visual Studio Code — Tu setup personalizado (Paso a paso)
 
 **Objetivo:** dejar VS Code exactamente como te gusta **rápido**, entender lo básico de la **interfaz y comandos**, y tener un plan de **recuperación** cuando reinstales.
 
@@ -63,6 +63,8 @@
 ### 1. 📦 Instalación de extensiones esenciales
 
 #### Opción 1: `Ctrl + Shift + X` para abrir **Extensions** e instalar manualmente.
+
+![alt](url)
     
 #### Opción 2: Instalación (PowerShell/Windows).
 
