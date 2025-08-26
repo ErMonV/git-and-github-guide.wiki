@@ -1,5 +1,7 @@
 # 📌 Pestañas de un repositorio en GitHub
 
+![Tabs de un repositorio de github](https://github.com/ErMonV/git-and-github-guide/blob/main/images/github-repository-tabs/pic1.png)
+
 ## 📑 Tabla de Contenido
 
 1. [**Code**: Archivos del proyecto](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs#1-code)
