@@ -19,4 +19,4 @@
       * [Cheat sheets: Git cheat sheet (English)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) / [Hoja de referencia de Git (Español)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
 
 
-* [Fork & Pull Request](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Fork%E2%80%90and%E2%80%90Pull%E2%80%90Request/_edit)
+* [Fork & Pull Request](https://github.com/ErMonV/Git-GitHub-Notes/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit)
