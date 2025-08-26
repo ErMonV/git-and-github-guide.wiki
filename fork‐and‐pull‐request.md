@@ -78,7 +78,9 @@ git remote add upstream https://github.com/original/repositorio.git
 2. Haz clic en "Sync fork" sobre la lista de archivos
 3. Revisa los cambios y haz clic en "Update branch"
 
-![Sync fork](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic3.png)
+![Sync fork 1](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic3.png)
+
+![Sync fork 2](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic18.png)
 
 - Es la forma más sencilla y visual
 - GitHub maneja automáticamente los posibles conflictos
@@ -240,6 +242,22 @@ git push origin main
 ![Open pull request maintainer 5](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic15.png)
 
 ![Open pull request maintainer 6](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic16.png)
+
+### Resolver Conflictos de Fusión (como Maintainer)
+
+![Resolver conflictos maintainer 1](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic19.png)
+
+![Resolver conflictos maintainer 2](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic20.png)
+
+![Resolver conflictos maintainer 3](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic21.png)
+
+![Resolver conflictos maintainer 4](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic22.png)
+
+![Resolver conflictos maintainer 5](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic23.png)
+
+![Resolver conflictos maintainer 6](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic24.png)
+
+![Resolver conflictos maintainer 7](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic25.png)
 
 ---
 
