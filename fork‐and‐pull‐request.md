@@ -2,20 +2,20 @@
 
 ## Tabla de Contenidos
 
-1. [Forks (bifurcaciones)](#1-forks-bifurcaciones)
-   - 1.1. [Introducción](#11-introducción)
-   - 1.2. [Crear una Bifurcación](#12-crear-una-bifurcación)
-   - 1.3. [Clonar tu Bifurcación](#13-clonar-tu-bifurcación)
-   - 1.4. [Sincronizar una Bifurcación](#14-sincronizar-una-bifurcación)
-2. [Pull Requests](#2-pull-requests)
-   - 2.1. [Introducción](#21-introducción)
-   - 2.2. [Roles en una Pull Request](#22-roles-en-una-pull-request)
-   - 2.3. [Términos comunes](#22-terminos-comunes)
-   - 2.4. [Crear una Pull Request](#23-crear-una-pull-request)
-   - 2.5. [Resolver Conflictos de Fusión](#24-resolver-conflictos-de-fusión)
-   - 2.6. [Revisar y Aprobar una Pull Request](#25-revisar-y-aprobar-una-pull-request)
-3. [Mejores Prácticas](#3-mejores-prácticas)
-4. [Recursos Adicionales](#4-recursos-adicionales)
+1. [Forks (bifurcaciones)](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request#forks-bifurcaciones)
+   - 1.1. [Introducción](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#introducci%C3%B3n)
+   - 1.2. [Crear una Bifurcación](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#crear-una-bifurcaci%C3%B3n)
+   - 1.3. [Clonar tu Bifurcación](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#clonar-tu-bifurcaci%C3%B3n-al-local)
+   - 1.4. [Sincronizar una Bifurcación](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#sincronizar-una-bifurcaci%C3%B3n)
+2. [Pull Requests](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#pull-requests)
+   - 2.1. [Introducción](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#introducci%C3%B3n-1)
+   - 2.2. [Roles en una Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#roles-en-una-pull-request)
+   - 2.3. [Términos comunes](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#t%C3%A9rminos-comunes)
+   - 2.4. [Crear una Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#crear-una-pull-request-como-contributor)
+   - 2.5. [Resolver Conflictos de Fusión](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#resolver-conflictos-de-fusi%C3%B3n-como-contributor)
+   - 2.6. [Revisar y Aprobar una Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#aprobar-una-pull-request-como-maintainer)
+3. [Mejores Prácticas](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#mejores-pr%C3%A1cticas)
+4. [Recursos Adicionales](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit#recursos-adicionales)
 
 ---
 
@@ -201,7 +201,7 @@ A partir de aquí solo queda esperar a que el Maintainer acepte tu pull request 
 
 ![Open pull request contributor ](https://github.com/ErMonV/git-and-github-guide/blob/main/images/fork%E2%80%90and%E2%80%90pull%E2%80%90request/pic17.png)
 
-### Resolver Conflictos de Fusión (como Contributor) ?????????????????????????
+### Resolver Conflictos de Fusión (como Contributor)
 
 Cuando hay cambios conflictivos en las mismas líneas:
 
