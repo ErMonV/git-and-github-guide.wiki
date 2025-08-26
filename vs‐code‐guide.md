@@ -259,7 +259,7 @@ Ctrl + Shift + P → "CodeSnap: Take Snapshot"
 
 * En **Anaconda**: `conda activate mi_entorno`
 
-   ![Virtual environment anaconda](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic2.png)
+   ![Virtual environment anaconda](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic2.png)
 
 De esta manera aseguras que trabajas con las librerías correctas de tu proyecto.
 
@@ -289,11 +289,11 @@ De esta manera aseguras que trabajas con las librerías correctas de tu proyecto
 
 ## Interfaz de VS Code explicada
 
-![VS code interface](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic3.png)
+![VS code interface](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic3.png)
 
 ### Barra superior (Title Bar y Menú)
 
-![VS code interface](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic3-2.png)
+![VS code interface](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic3-2.png)
 
 - **Title Bar**: en la parte más arriba. Ahí ves el nombre del archivo abierto, la ruta y botones estándar (minimizar, maximizar, cerrar).
     
@@ -317,23 +317,23 @@ La columna con íconos. Permite cambiar entre secciones principales:
 
 - **Explorer (archivos)**: muestra la estructura de carpetas y archivos del proyecto.
 
-   ![Explorer](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic4.png)
+   ![Explorer](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic4.png)
     
 - **Search (buscar)**: búsqueda de texto en todos los archivos.
 
-   ![Search](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic5.png)
+   ![Search](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic5.png)
     
 - **Source Control (control de versiones)**: integración con Git y repositorios.
 
-   ![Source control](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic6.png)
+   ![Source control](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic6.png)
     
 - **Run and Debug (ejecución y depuración)**: iniciar programas con puntos de ruptura.
 
-   ![Run and debug](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic7.png)
+   ![Run and debug](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic7.png)
     
 - **Extensions (extensiones)**: instalar plugins para añadir funcionalidades (Python, themes, etc.).
 
-   ![Extensions](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic1.png)
+   ![Extensions](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic1.png)
     
 👉 Puedes añadir o quitar íconos según lo que uses más.
 
@@ -349,7 +349,7 @@ Depende de lo que abras en la barra de actividad:
 
 ### Editor (Editor Group)
 
-![Editor](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic8.png)
+![Editor](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic8.png)
 
 Es el área principal, donde escribes el código.
 
@@ -361,7 +361,7 @@ Es el área principal, donde escribes el código.
 
 ### Barra superior del editor (Breadcrumbs y Tabs)
 
-![Tabs](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic9.png)
+![Tabs](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic9.png)
 
 - **Tabs**: pestañas de los archivos abiertos.
     
@@ -369,7 +369,7 @@ Es el área principal, donde escribes el código.
 
 ### Panel inferior (Panel / Panel Bar)
 
-![Panel inferior](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic10.png)
+![Panel inferior](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic10.png)
 
 Aquí se muestran herramientas de apoyo:
 
@@ -383,7 +383,7 @@ Aquí se muestran herramientas de apoyo:
 
 ### Barra inferior (Status Bar)
 
-![Barra inferior](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic11.png)
+![Barra inferior](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic11.png)
 
 La franja azul en la parte de abajo:
 
@@ -405,14 +405,14 @@ La franja azul en la parte de abajo:
 
 ### Minimap (Mapa de código)
 
-![Minimap](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic12.png)
+![Minimap](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic12.png)
 
 A la derecha del editor, una vista reducida de todo tu archivo.  
 Sirve para navegar rápidamente en archivos largos.
 
 ### Command Palette (Paleta de Comandos)
 
-![Command palette](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic13.png)
+![Command palette](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic13.png)
 
 Con **Ctrl + Shift + P** (o Cmd en Mac), aparece una caja de búsqueda para ejecutar cualquier comando de VS Code sin navegar por menús.
 
@@ -484,7 +484,7 @@ Puedes tener varias configuraciones (por ejemplo: archivo actual, tests unitario
 
 #### 3. Paneles principales del depurador
 
-![Debug panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic14.png)
+![Debug panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic14.png)
 
 Cuando corres en modo debug, se activa una **barra flotante** y el **panel lateral** muestra 4 secciones clave:
 
@@ -585,7 +585,7 @@ El ícono es una ramita con bolitas (🌱).
 
 #### 2. Área de cambios (Changes)
 
-![Source control changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic15.png)
+![Source control changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic15.png)
 
 Cuando modificas archivos aparecen en **Changes**.
 
@@ -615,7 +615,7 @@ Puedes:
     
 #### 4. Sincronizar con repositorios remotos
 
-![Sync changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic16.png)
+![Sync changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic16.png)
 
 - **Clone Repository** → bajar un proyecto desde GitHub/URL.
     
@@ -631,7 +631,7 @@ La barra de estado (abajo) te muestra la rama actual (`main`, `dev`, etc.) y el 
 
 #### 5. Branches (Ramas)
 
-![Branches panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic17.png)
+![Branches panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic17.png)
 
 En la parte inferior izquierda (status bar) aparece la rama activa.
 
@@ -646,7 +646,7 @@ En la parte inferior izquierda (status bar) aparece la rama activa.
 
 #### 6. Merge y conflictos
 
-![Merge conflicts](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic18.png)
+![Merge conflicts](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic18.png)
 
 - Si haces merge y hay conflictos, VS Code te ayuda:
     
@@ -762,7 +762,7 @@ Ctrl + Shift + P → escribe "Settings" → Enter
 
 ## 🏗️ ¿Cómo abrir tu proyecto?
 
-![Menu file](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic19.png)
+![Menu file](https://github.com/ErMonV/git-and-github-guide/blob/main/images/vs‐code‐guide/pic19.png)
 
 ### 📂 Open Folder (Abrir Carpeta)
 
