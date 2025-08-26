@@ -1,16 +1,18 @@
 # Más Allá de lo Básico: Stash, Diff, Tags y Más
 
-## Tabla de Contenidos
+## 📑 Tabla de Contenidos
 
-1. [git stash: Guardar cambios no commitados temporalmente](#git-stash-guardar-cambios-no-commiteados-temporalmente)
-2. [git diff: Comparar cambios](#git-diff-comparar-cambios)
-3. [git tag](#git-tag)
-4. [Ignorar archivos (.gitignore)](#ignorar-archivos-gitignore)
-5. [Historial gráfico de commits](#historial-gráfico-de-commits)
+1. [🗃 git stash: Guardar cambios no commitados temporalmente](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-git-stash-guardar-cambios-no-commitados-temporalmente)  
+2. [🔍 git diff: Comparar cambios](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-git-diff-comparar-cambios)  
+3. [🏷 git tag](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-git-tag)  
+4. [🍒 git cherry-pick](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-git-cherry-pick)  
+5. [🔄 git rebase](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-git-rebase)  
+6. [🚫 Ignorar archivos (.gitignore)](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-ignorar-archivos-gitignore)  
+7. [🌳 Historial gráfico de commits](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git/_edit#-historial-gr%C3%A1fico-de-commits)
 
 ---
 
-## git stash: Guardar cambios no commitados temporalmente
+## 🗃 git stash: Guardar cambios no commitados temporalmente
 
 ### ¿Para Qué Sirve?
 `git stash` es un comando de Git que **guarda temporalmente cambios no commitados** (tanto en el _Working Directory_ como en el _Staging Area_) para que puedas limpiar tu directorio de trabajo sin perder tu progreso.
@@ -24,7 +26,7 @@ Es especialmente útil cuando:
 3. **Quieres probar algo temporalmente** sin afectar tu trabajo actual.
 
 ```bash
-git stash                    # Guarda cambios (incluyendo staged)
+git stash                    # Guarda cambios (incluyendo aquellos en el Staging Area)
 git stash -u                 # Guarda cambios + archivos no trackeados
 git stash -m "Mensaje"       # Guarda con mensaje descriptivo
 
@@ -34,7 +36,7 @@ git stash show -p            # Muestra cambios en formato patch
 
 git stash apply              # Aplica el último stash (sin borrar)
 git stash pop                # Aplica y ELIMINA el último stash
-git stash apply stash@{1}    # Aplica un stash específico
+git stash apply stash@{1}    # Aplica un stash específico (sin borrarlo)
 
 git stash drop stash@{0}     # Borra un stash específico
 git stash clear              # Borra TODOS los stashes
@@ -95,11 +97,11 @@ El hecho de que Git distinga entre cambios staged y unstaged, permite que al apl
 
 - index on [branch]: Commit que preserva el estado del staging area
 
-_❗❗❗ El stash NO va sobre ninguna rama. El stash existe en un "espacio especial" de Git._
+❗❗❗ _El stash NO va sobre ninguna rama. El stash existe en un "espacio especial" de Git._
 
-_❗❗❗ El stash se guarda en refs/stash (no en refs/heads/nombre-rama como las ramas)._
+❗❗❗ _El stash se guarda en refs/stash (no en refs/heads/nombre-rama como las ramas)._
 
-_❗❗❗ Los commits del stash no pertenecen a ninguna rama. No son parte de la historia de ningún branch. Son commits "flotantes" que solo existen por la referencia refs/stash._
+❗❗❗ _Los commits del stash no pertenecen a ninguna rama. No son parte de la historia de ningún branch. Son commits "flotantes" que solo existen por la referencia refs/stash._
 
 ### ⚠️ Resolución de Conflictos al Aplicar Stash
 
@@ -147,7 +149,7 @@ Git intenta fusionar automáticamente estos tres estados (BASE, STASH y ACTUAL).
 
 ---
 
-## git diff: Comparar cambios
+## 🔍 git diff: Comparar cambios
 
 ### ¿Para Qué Sirve?
 
@@ -197,7 +199,7 @@ git diff --staged archivo.txt  # Cambios stageados en ese archivo
 
 ---
 
-## git tag
+## 🏷 git tag
 
 ### ¿Para Qué Sirve?
 
@@ -208,7 +210,7 @@ Permiten:
     
     - Ejemplo: `v1.2.0` (versión estable), `beta-0.9` (versión de prueba).
         
-    - 📌 _Los tags son la forma estándar de gestionar versiones en proyectos_.
+    - _Los tags son la forma estándar de gestionar versiones en proyectos_.
         
 2. **Referenciar commits específicos de forma permanente**
     
@@ -250,7 +252,430 @@ git push origin --delete v1.0.0  # Elimina tag en remoto
 
 ---
 
-## Ignorar archivos (.gitignore)
+## 🍒 git cherry-pick
+
+### ¿Para Qué Sirve?
+
+`git cherry-pick` permite **traer uno o varios commits específicos de otra rama** y aplicarlos en la rama actual.  
+A diferencia de `merge` o `rebase`, no integra toda la historia: solo **copias commits puntuales** que te interesan.
+
+Casos típicos de uso:
+
+1. **Corregir un bug en otra rama**  
+    → El fix está en `develop`, pero también lo necesitas en `main`.
+    
+2. **Reutilizar una mejora**  
+    → Un commit hecho en una feature branch también es útil en otra.
+    
+3. **Evitar merges grandes**  
+    → Tomas solo los cambios necesarios, no todo el historial.
+
+### Ejemplo básico
+
+```bash
+# Estar en la rama destino
+git checkout main
+
+# Aplicar un commit específico de otra rama
+git cherry-pick abc1234
+```
+
+Esto copiará el commit `abc1234` (de cualquier rama) y lo aplicará como **un nuevo commit** en tu rama actual.
+
+### Casos prácticos
+
+- **Varios commits a la vez:**
+    
+
+```bash
+git cherry-pick hash1 hash2 hash3
+```
+
+- **Rango de commits:**
+    
+
+```bash
+git cherry-pick A..B   # Toma commits desde A (excluido) hasta B (incluido)
+git cherry-pick A^..B  # Incluye A también
+```
+
+### ⚠️ Conflictos en Cherry-pick
+
+Al igual que con `merge` o `stash apply`, pueden aparecer conflictos si el commit modificado toca las mismas partes de código que tu rama actual.
+
+Flujo de resolución:
+
+```bash
+# Git avisa de los conflictos y entonces:
+# 1. Procede a editar archivos y resolverlos
+# 2. Marcarlos como resueltos
+git add nombre-del-archivo
+
+# 3. Continuar el cherry-pick
+git cherry-pick --continue
+
+# Si quieres abortar el proceso
+git cherry-pick --abort
+```
+
+### Diferencia con merge/rebase
+
+- `merge`: Trae **todo el historial** de otra rama.
+    
+- `rebase`: Reescribe una rama sobre otra (muchos commits).
+    
+- `cherry-pick`: Copia **solo commits puntuales**.
+
+### Pro tip
+
+Puedes usar `-x` para que el mensaje de commit incluya la referencia al commit original (útil para auditoría):
+
+```bash
+git cherry-pick -x abc1234
+# Mensaje generado: "commit ... (cherry picked from commit abc1234)"
+```
+
+---
+
+## 🔄 git rebase
+
+### ¿Para qué sirve?
+
+`git rebase` **reaplica** una secuencia de commits sobre otra base.  
+En lugar de crear un _merge commit_, reescribe la historia para que parezca lineal.
+
+**Cuándo usarlo:**
+
+- Mantener una historia limpia y lineal (especialmente en ramas de feature).
+    
+- Actualizar tu feature con los últimos cambios de `main` sin generar merges.
+    
+- Combinar (squash) varios commits “ruidosos” en uno más significativo.
+
+### Rebase vs Merge (idea general)
+
+- **merge**: conserva la historia tal cual, añade un _merge commit_.
+    
+- **rebase**: reescribe la historia, “como si” hubieras partido de la base nueva desde el inicio.
+    
+#### Diagrama comparativo
+
+```mermaid
+gitGraph
+  commit id: "A"
+  commit id: "B"
+  branch feature
+  checkout feature
+  commit id: "f1"
+  commit id: "f2"
+  checkout main
+  commit id: "C"
+  %% MERGE: crea un commit de merge
+  merge feature tag: "merge"
+```
+
+```mermaid
+gitGraph
+  commit id: "A"
+  commit id: "B"
+  commit id: "C"
+  branch feature
+  checkout feature
+  commit id: "f1'"
+  commit id: "f2'"
+  %% REBASE: reescribe f1,f2 sobre C (historia lineal)
+  %%  Los commits originales `f1` y `f2` quedan huérfanos (pero no se muestran en el gráfico) porque `feature` ahora apunta a sus nuevas copias (`f1'`, `f2'`). Ahora la rama `feature` parece haber nacido después de `C`. 
+```
+
+### Rebase básico (actualizar una feature desde main)
+
+```bash
+# Estar en la rama feature
+git checkout feature
+
+# Reaplicar commits de feature encima de main
+git rebase main
+```
+
+**Qué pasa:** Git toma tus commits de `feature` y los vuelve a aplicar “encima” del último commit de `main`.
+
+### Conflictos durante rebase
+
+Si hay conflictos:
+
+```bash
+# 1) Edita archivos y resuélvelos
+git add archivos-resueltos
+
+# 2) Continúa el rebase
+git rebase --continue
+
+# Para saltar un commit problemático
+git rebase --skip
+
+# Para abortar y volver al estado anterior
+git rebase --abort
+```
+
+### Rebase de un rango específico (`--onto`)
+
+Cuando quieres mover **solo un subconjunto de commits** de una rama a otra base (sin traer todo), usa `--onto`.
+
+```bash
+git rebase --onto nueva-base upstream rama
+```
+
+- **upstream**: límite inferior del rango (lo _excluido_). Es decir, hasta dónde corto.
+    
+- **rama**: la rama cuyos commits (alcanzables desde `rama` pero **no** desde `upstream`) se re-aplicarán. Es decir, qué rama contiene los commits a mover.
+    
+- **nueva-base**: dónde se re-aplican esos commits.
+    
+En la práctica, el rango que se re-aplica es **`upstream.. rama`** (excluye `upstream`, incluye lo que está en `rama`).
+
+👉 Traducción al español:  
+**“Toma los commits de `rama` que están después del commit `upstream` y pégalos encima de `nueva-base`”**.
+    
+### Ejemplo 1
+
+#### 1) Estado inicial
+
+```mermaid
+gitGraph
+  commit id:"A"
+  commit id:"x1"
+  commit id:"B"
+  branch exp
+  checkout exp
+  commit id:"e1"
+  commit id:"e2" tag:"exp"
+  checkout main
+  commit id:"M1"
+  commit id:"M2" tag:"main"
+```
+
+👉 Observa que:
+
+- Aquí `exp` nació en `B` y avanzó con dos commits (`e1`, `e2`).  
+- `main` avanzó hasta `M2`.  
+- Queremos **cortar después de `B`** y solo llevar `e1` y `e2` a `main`.
+
+#### 2) Comando
+
+```bash
+# Opción A: operando sobre la rama nombrada (sin cambiar de HEAD)
+git rebase --onto main B exp
+
+# Opción B: haciendo checkout a exp y usando la forma de 2 argumentos
+git checkout exp
+git rebase --onto main B
+```
+
+👉 Traducción al español:  
+**“Toma los commits de `exp` que están después del commit `B` y pégalos encima de `main`”**.
+
+#### 3) Estado después del rebase
+
+```mermaid
+gitGraph
+  commit id:"A"
+  commit id:"x1"
+  commit id:"B"
+  checkout main
+  commit id:"M1"
+  commit id:"M2" tag:"main"
+  branch exp
+  checkout exp
+  commit id:"e1'"
+  commit id:"e2'" tag:"exp"
+```
+
+Los commits originales `e1`, `e2` quedan fuera del camino (no referenciados por ninguna rama), pero puedes verlos en `reflog` si los necesitas.
+
+👉 Observa que:
+
+- `exp` ahora apunta a las copias nuevas `e1'`, `e2'` basadas en `M2`.
+- `main` **no** se mueve.
+- Los commits originales `e1`, `e2` quedan fuera del camino (no referenciados por ninguna rama), pero puedes verlos en `reflog` si los necesitas.
+
+El flujo del ejemplo 1 luce igual a un **rebase normal**. Para que se aprecie la **potencia real de `--onto`**, lo ideal es mostrar un caso donde cortas una parte intermedia de la rama y dejas commits atrás.
+
+#### 4) (Opcional) Adelantar `main` con fast-forward
+
+```bash
+git checkout main
+git merge --ff-only exp
+```
+
+Resultado (historia lineal compartida):
+
+```mermaid
+gitGraph
+  commit id:"A"
+  commit id:"x1"
+  commit id:"B"
+  commit id:"M1"
+  commit id:"M2"
+  commit id:"e1'" 
+  commit id:"e2'" tag:"main, exp"
+
+```
+
+### Ejemplo 2
+
+#### 1) Estado inicial
+
+```mermaid
+gitGraph
+  commit id:"A"
+  commit id:"B"
+  branch exp
+  checkout exp
+  commit id:"e1"
+  commit id:"e2"
+  commit id:"e3" tag:"exp"
+  checkout main
+  commit id:"M1"
+  commit id:"M2" tag:"main"
+```
+
+👉 Observa que:
+
+- Aquí `exp` nació en `B` y avanzó con tres commits (`e1`, `e2`, `e3`).  
+- `main` avanzó hasta `M2`.  
+- Queremos **cortar después de `e1`** y solo llevar `e2`, `e3` a `main`.
+
+#### 2) Comando
+
+```bash
+# Opción A: operando sobre la rama nombrada (sin cambiar de HEAD)
+git rebase --onto main e1 exp
+```
+
+👉 Traducción al español:  
+**“Toma los commits de `exp` que están después del commit `e1` (o sea `e2`, `e3`) y pégalos encima de `main`”**.
+
+#### 3) Estado después del rebase
+
+```mermaid
+gitGraph
+  commit id:"A"
+  commit id:"B"
+  branch exp
+  checkout exp
+  commit id:"e1" tag:"(e1 sigue en exp antiguo)"
+  checkout main
+  commit id:"M1"
+  commit id:"M2" tag:"main"
+  branch expNew
+  checkout expNew
+  commit id:"e2'"
+  commit id:"e3'" tag:"exp"
+```
+
+👉 Observa que:
+
+- `e1` se quedó en el pasado (no se movió).
+    
+- `exp` ahora apunta a las nuevas copias `e2'`, `e3'` basadas en `M2`.
+
+- Los commits originales `e2`, `e3` quedan fuera del camino (no referenciados por ninguna rama), pero puedes verlos en `reflog` si los necesitas.
+    
+- Esto **no es posible con un rebase normal**; solo con `--onto` puedes cortar la historia a partir de un commit intermedio.
+
+### Más sobre rebase
+
+#### Rebase interactivo (limpiar historia)
+
+Útil para **reordenar**, **squashear** o **editar** mensajes antes de publicar.
+
+```bash
+# Reescribir los últimos 5 commits de tu rama actual
+git rebase -i HEAD~5
+```
+
+Se abrirá un editor con una lista de commits y acciones como:
+
+- `pick` (usar tal cual)
+    
+- `reword` (cambiar mensaje)
+    
+- `edit` (pausar para modificar contenido)
+    
+- `squash` (combinar commit con el anterior y juntar mensajes)
+    
+- `fixup` (combinar y descartar mensaje)
+    
+
+**Tip (auto-squash):**
+
+```bash
+# Marca commits como fixup/squash en sus mensajes (e.g., "fixup!: Ajuste X")
+git rebase -i --autosquash HEAD~5
+```
+
+#### Mantener tu fork/feature actualizado con `pull --rebase`
+
+Evita _merge commits_ automáticos al sincronizar:
+
+```bash
+# Config global: que 'git pull' haga rebase por defecto
+git config --global pull.rebase true
+
+# O por comando puntual
+git pull --rebase
+```
+
+#### Integración con `cherry-pick`
+
+- Usa `rebase -i` para ordenar/depurar commits y `cherry-pick` para traer fixes específicos.
+    
+- `rebase` te ayuda a **limpiar secuencias**; `cherry-pick` te ayuda a **traer commits puntuales**.
+
+### Buenas prácticas y seguridad
+
+- **No reescribas historia publicada** (commits ya _pusheados_ y usados por otros).  Si necesitas hacerlo, coordina con el equipo o usa `--force-with-lease` al empujar:
+    
+    ```bash
+    git push --force-with-lease
+    ```
+    
+- Para ramas locales de trabajo, `rebase` es ideal para mantener un historial claro.
+    
+- Si algo sale mal: **`git reflog`** te permite recuperar estados anteriores.
+    
+    ```bash
+    git reflog          # Encuentra el estado previo al rebase
+    git reset --hard <hash_anterior>
+    ```
+
+### Mini cheat-sheet de rebase
+
+```bash
+# Rebase simple de tu rama sobre main
+git checkout feature && git rebase main
+
+# Rebase interactivo (limpieza)
+git rebase -i HEAD~N
+git rebase -i --autosquash HEAD~N
+
+# Resolver conflictos
+git rebase --continue
+git rebase --skip
+git rebase --abort
+
+# Rebase de un rango sobre otra base
+git rebase --onto nueva-base upstream rama
+
+# Pull sin merge commits
+git pull --rebase
+```
+
+---
+
+## 🚫 Ignorar archivos (.gitignore)
+
+Consulta la [Lista oficial de plantillas por lenguaje en GitHub](https://github.com/github/gitignore).
 
 ### ¿Qué es?  
 
@@ -315,7 +740,7 @@ dist/
 
 ---
 
-## Historial gráfico de commits
+## 🌳 Historial gráfico de commits
 
 ### ¿Para Qué Sirve?
 
