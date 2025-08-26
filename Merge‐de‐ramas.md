@@ -1,4 +1,4 @@
-# Combinar Cambios: Fusión (Merge) de Ramas
+# Combinar Cambios: Fusión (git merge) de Ramas
 
 ## Tabla de Contenidos
 
