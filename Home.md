@@ -2,6 +2,8 @@
 
 * [Markdown - tutorial](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Tutorial%E2%80%90Markdown)
 
+* [Visual Studio Code - tutorial](https://github.com/ErMonV/git-and-github-guide/wiki/vs%E2%80%90code%E2%80%90guide)
+
 * [Comandos básico de terminal](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Comandos%E2%80%90basicos%E2%80%90de%E2%80%90terminal)
 
 * Git/GitHub - tutorial:
