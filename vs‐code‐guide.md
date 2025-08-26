@@ -1,4 +1,4 @@
-![alt](url)# 🚀 Guía Ramp Up de Visual Studio Code — Tu setup personalizado (Paso a paso)
+# 🚀 Guía Ramp Up de Visual Studio Code — Tu setup personalizado (Paso a paso)
 
 **Objetivo:** dejar VS Code exactamente como te gusta **rápido**, entender lo básico de la **interfaz y comandos**, y tener un plan de **recuperación** cuando reinstales.
 
@@ -63,8 +63,6 @@
 ### 1. 📦 Instalación de extensiones esenciales
 
 #### Opción 1: `Ctrl + Shift + X` para abrir **Extensions** e instalar manualmente.
-
-![Extensions](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic1.png)
     
 #### Opción 2: Instalación (PowerShell/Windows).
 
@@ -261,7 +259,7 @@ Ctrl + Shift + P → "CodeSnap: Take Snapshot"
 
 * En **Anaconda**: `conda activate mi_entorno`
 
-![Virtual environment anaconda](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic2.png)
+   ![Virtual environment anaconda](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic2.png)
 
 De esta manera aseguras que trabajas con las librerías correctas de tu proyecto.
 
@@ -334,6 +332,8 @@ La columna con íconos. Permite cambiar entre secciones principales:
    ![Run and debug](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic7.png)
     
 - **Extensions (extensiones)**: instalar plugins para añadir funcionalidades (Python, themes, etc.).
+
+   ![Extensions](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic1.png)
     
 👉 Puedes añadir o quitar íconos según lo que uses más.
 
@@ -484,7 +484,7 @@ Puedes tener varias configuraciones (por ejemplo: archivo actual, tests unitario
 
 #### 3. Paneles principales del depurador
 
-![Debug panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic14.png)
+   ![Debug panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic14.png)
 
 Cuando corres en modo debug, se activa una **barra flotante** y el **panel lateral** muestra 4 secciones clave:
 
@@ -585,7 +585,7 @@ El ícono es una ramita con bolitas (🌱).
 
 #### 2. Área de cambios (Changes)
 
-![Source control changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic15.png)
+   ![Source control changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic15.png)
 
 Cuando modificas archivos aparecen en **Changes**.
 
@@ -615,7 +615,7 @@ Puedes:
     
 #### 4. Sincronizar con repositorios remotos
 
-![Sync changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic16.png)
+   ![Sync changes](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic16.png)
 
 - **Clone Repository** → bajar un proyecto desde GitHub/URL.
     
@@ -631,7 +631,7 @@ La barra de estado (abajo) te muestra la rama actual (`main`, `dev`, etc.) y el 
 
 #### 5. Branches (Ramas)
 
-![Branches panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic17.png)
+   ![Branches panel](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic17.png)
 
 En la parte inferior izquierda (status bar) aparece la rama activa.
 
@@ -646,7 +646,7 @@ En la parte inferior izquierda (status bar) aparece la rama activa.
 
 #### 6. Merge y conflictos
 
-![Merge conflicts](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic18.png)
+   ![Merge conflicts](https://github.com/ErMonV/git-and-github-guide/blob/main/images/pic18.png)
 
 - Si haces merge y hay conflictos, VS Code te ayuda:
     
