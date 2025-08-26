@@ -14,7 +14,7 @@
    - 3.4 [Subir cambios y limpiar](#paso-4-sube-los-cambios-y-limpia)
 4. [Buenas Prácticas](#4-buenas-prácticas)
 5. [Comandos Clave](#5-comandos-clave)
-6. [Alternativas al Merge](#6-alternativas-al-merge)
+6. [Alternativas al Merge: rebase & cherry-pick](#6-alternativas-al-merge)
 
 ---
 
@@ -319,10 +319,12 @@ gitGraph
 
 ---
 
-## 6. Alternativas al Merge
+## 6. Alternativas al Merge: rebase & cherry-pick
 
 - **`git rebase`**: Reorganiza el historial (para una línea de tiempo limpia).  
 - **`git cherry-pick`**: Copia commits específicos de una rama a otra.  
+
+Para más información respecto a ambos comandos, constulta [aquí](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git).
 
 ---
 
