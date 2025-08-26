@@ -7,7 +7,7 @@
 ## 🗂️ Índice
 
 1. **Preparación inicial**
-    1. Extensiones esenciales
+    1. Instalación de extensiones esenciales
     2. Configuración básica (`settings.json`)
     3. Extras (Peacock, Pets, CodeSnap)
         
@@ -28,11 +28,12 @@
     9. Paleta de comandos
     10. Extensiones y personalización
         
-4. **Activity Bar en detalle**
+4. **Activity Bar (barra izquierda) en detalle**
     1. Run and Debug (Ejecución y Depuración)
     2. Source Control (Git)
         
-5. **Comandos esenciales**
+5. **Shortcuts**
+    - Comandos esenciales (para teclado SPANISH MX)
     - ¿Qué es realmente la paleta de comandos?
         
 6. **Abrir proyectos**
@@ -59,7 +60,7 @@
     
 ---
 
-### 1. 📦 Extensiones esenciales
+### 1. 📦 Instalación de extensiones esenciales
 
 #### Opción 1: `Ctrl + Shift + X` para abrir **Extensions** e instalar manualmente.
     
@@ -409,7 +410,7 @@ Con **Ctrl + Shift + P** (o Cmd en Mac), aparece una caja de búsqueda para ejec
     
 ---
 
-## Activity Bar explicada
+## Activity Bar (barra izquierda) en detalle
 
 ### 🐍 Run and Debug (Ejecución y Depuración)
 
@@ -649,7 +650,9 @@ Aunque VS Code ya trae soporte de Git, la extensión **GitLens** añade:
     
 - La barra inferior y los paneles te mantienen al tanto del estado del repo.
     
-## 🎯 Comandos esenciales (para teclado SPANISH MX)
+## 🎯 Shortcuts
+
+### Comandos esenciales (para teclado SPANISH MX)
 
 **Nota de teclado:** en muchos teclados MX-ES, _Comentar/Descomentar_ suele ser `Ctrl + /`. Si `Ctrl + }` no funciona, prueba `Ctrl + /`.
 
