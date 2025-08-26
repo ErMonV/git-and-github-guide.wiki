@@ -1,4 +1,4 @@
-# Más Allá de lo Básico: Stash, Diff, Tags y Más
+# Domina Git: Stash, Diff, Tags y Más
 
 ## 📑 Tabla de Contenidos
 
