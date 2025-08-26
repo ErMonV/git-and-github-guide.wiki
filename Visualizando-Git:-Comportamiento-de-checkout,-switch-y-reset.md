@@ -1,4 +1,4 @@
-# Navegando entre ramas y commits: git checkout vs switch vs reset
+# Navegando entre Ramas y Commits: git checkout vs switch vs reset
 
 ## Tabla de Contenidos
 
