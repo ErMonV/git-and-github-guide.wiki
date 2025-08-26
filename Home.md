@@ -14,6 +14,8 @@
 
       * [Configuración de Git con autenticación SSH](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Configuracion%E2%80%90SSH)
 
+      * [Ventanas de un repositorio de GitHub](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs)
+
    * [Checkout vs Switch vs Reset](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Visualizando-Git:-Comportamiento-de-checkout,-switch-y-reset)
 
    * [Combinar cambios: fusión (merge) de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
