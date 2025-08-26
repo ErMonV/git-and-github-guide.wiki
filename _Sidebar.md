@@ -16,7 +16,7 @@
       * [Combinar cambios: fusión (merge) de ramas](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Merge%E2%80%90de%E2%80%90ramas)
       * [Deshacer cambios: git restore vs git checkout](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Descarte%E2%80%90de%E2%80%90cambios)
       * [Más allá de lo básico: Stash, Diff, Tags y más](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
-      * [Fork & Pull Request](https://github.com/ErMonV/Git-GitHub-Notes/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request/_edit)
+      * [Fork & Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request)
       * [Cheat sheets: Git cheat sheet (English)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90cheat%E2%80%90sheet) / [Hoja de referencia de Git (Español)](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Git%E2%80%90hoja%E2%80%90de%E2%80%90referencia)
 
 
