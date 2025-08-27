@@ -127,60 +127,49 @@ ms-vsliveshare.vsliveshare
 
 ```json
 {
-    // ==================== CONFIGURACIÓN GENERAL ====================
     // Desactiva las notas de la versión al actualizar VS Code
     "update.showReleaseNotes": false,
-    
-    // Workbench: Tema de color oscuro moderno
-    "workbench.colorTheme": "Default Dark Modern",
-    
-    // Workbench: Tema de iconos de archivos
-    "workbench.iconTheme": "vs-seti",
-    
-    // Archivos: Guardado automático cuando cambias de ventana
-    "files.autoSave": "onWindowChange",
-    
-    // Git: Fetch automático de cambios remotos
-    "git.autofetch": true,
 
-    // ==================== CONFIGURACIÓN DE EDITOR ====================
-    // Habilita sugerencias rápidas en strings y comentarios
-    "editor.quickSuggestions": {
-        "strings": "on",      // Sugerencias dentro de cadenas de texto
-        "comments": "on"      // Sugerencias dentro de comentarios
-    },
-    
-    // Autocompletado con tabulador
-    "editor.tabCompletion": "on",
-    
-    // Efecto de expansión en el parpadeo del cursor
-    "editor.cursorBlinking": "expand",
-    
-    // Edición vinculada (edita simultáneamente tags HTML/XML de apertura y cierre)
-    "editor.linkedEditing": true,
-    
-    // Líneas guía verticales en las columnas 100 (dos líneas)
-    "editor.rulers": [100, 100],
-    
-    // Desplazamiento suave al navegar por el código
-    "editor.smoothScrolling": true,
-    
-    // Resaltado de línea actual
-    "editor.renderLineHighlight": "all",
-
-    // ==================== CONFIGURACIÓN DE LENGUAJES ====================
-    // Python: Completa automáticamente los paréntesis en funciones
+    // Extensión Python: Completa automáticamente los paréntesis en funciones
     "python.analysis.completeFunctionParens": true,
     
     // SQLTools: Usa Node.js como runtime para la extensión SQL
     "sqltools.useNodeRuntime": true,
 
-    // ==================== TERMINAL ====================
     // Terminal: Establece PowerShell como terminal por defecto en Windows
     "terminal.integrated.defaultProfile.windows": "PowerShell",
+    
+    // Editor: Habilita sugerencias rápidas en strings y comentarios
+    "editor.quickSuggestions": {
+        "strings": "on",      // Sugerencias dentro de cadenas de texto
+        "comments": "on"      // Sugerencias dentro de comentarios
+    },
+    
+    // Editor: Autocompletado con tabulador - completa con Tab cuando hay sugerencias
+    "editor.tabCompletion": "on",
+    
+    // Editor: Efecto de expansión en el parpadeo del cursor - el cursor se expande y contrae
+    "editor.cursorBlinking": "expand",
+    
+    // Editor: Edición vinculada (edita simultáneamente tags HTML/XML de apertura y cierre)
+    "editor.linkedEditing": true,
+    
+    // Editor: Líneas guía verticales en las columnas 100 (dos líneas)
+    "editor.rulers": [100, 100],
+    
+    // Editor: Desplazamiento suave al navegar por el código - animación al hacer scroll
+    "editor.smoothScrolling": true,
 
-    // ==================== EXCLUSIONES DE ARCHIVOS ====================
-    // Excluir estos tipos de archivos y carpetas del explorador
+    // Editor: Resaltado de línea actual - resalta toda la línea donde está el cursor
+    "editor.renderLineHighlight": "all",
+
+    // Git: Fetch automático de cambios remotos - actualiza automáticamente el repositorio
+    "git.autofetch": true,
+
+    // Archivos: Guardado automático cuando cambias de ventana - guarda al cambiar de aplicación
+    "files.autoSave": "onWindowChange",
+    
+    // Archivos: Excluir estos tipos de archivos y carpetas del explorador
     "files.exclude": {
         "**/.git": true,          // Carpeta .git de control de versiones
         "**/.svn": true,          // Carpeta .svn de Subversion
@@ -189,29 +178,38 @@ ms-vsliveshare.vsliveshare
         "**/Thumbs.db": true      // Archivos de miniaturas de Windows
     },
 
-    // ==================== EXTENSIONES ESPECÍFICAS ====================
+    // Workbench: Tema de color oscuro moderno - tema visual de VS Code
+    "workbench.colorTheme": "Default Dark Modern",
+
+    // Workbench: Tema de iconos de archivos - Seti icon theme para iconos de archivos
+    "workbench.iconTheme": "vs-seti",
+
     // Peacock: Configuración de colores para diferenciar proyectos
-    "peacock.surpriseMeFromFavoritesOnly": true,
-    "peacock.affectTitleBar": true,
-    "peacock.affectActivityBar": true,
-    "peacock.affectStatusBar": true,
-    "peacock.favoriteColors": [
-        { "name": "Forest Green",   "value": "#1B2E25" },
-        { "name": "Teal Dark",      "value": "#062020" },
-        { "name": "Midnight Blue",  "value": "#181C36" },
-        { "name": "Plum Dark",      "value": "#27172E" },
-        { "name": "Maroon Deep",    "value": "#271011" }
+    "peacock.surpriseMeFromFavoritesOnly": true,      // Solo usar colores favoritos
+    "peacock.affectTitleBar": true,                   // Aplicar color a la barra de título
+    "peacock.affectActivityBar": true,                // Aplicar color a la barra de actividad
+    "peacock.affectStatusBar": true,                  // Aplicar color a la barra de estado
+    "peacock.favoriteColors": [                       // Lista de colores favoritos predefinidos
+    { "name": "Forest Green",   "value": "#1B2E25" }, // Verde bosque oscuro
+    { "name": "Teal Dark",      "value": "#062020" }, // Verde azulado oscuro
+    { "name": "Midnight Blue",  "value": "#181C36" }, // Azul medianoche
+    { "name": "Plum Dark",      "value": "#27172E" }, // Ciruela oscuro
+    { "name": "Maroon Deep",    "value": "#271011" }  // Granate profundo
     ],
 
     // CodeSnap: Configuración para capturas de código
-    "codesnap.transparentBackground": true,
-    "codesnap.boxShadow": "rgba(0, 0, 0, 0.4) 5px 10px 20px",
-    "codesnap.containerPadding": "20px",
-    
+    "codesnap.transparentBackground": true,           // Fondo transparente en capturas
+    "codesnap.boxShadow": "rgba(0, 0, 0, 0.4) 5px 10px 20px", // Sombra del recuadro
+    "codesnap.containerPadding": "20px",              // Relleno interno del contenedor
+
     // VSCode Pets: Configuración de la mascota virtual
-    "vscode-pets.petSize": "medium",
-    "vscode-pets.petColor": "white",
-    "vscode-pets.throwBallWithMouse": true
+    "vscode-pets.petSize": "medium",                  // Tamaño mediano de la mascota
+    "vscode-pets.petColor": "white",                  // Color blanco para la mascota
+    "vscode-pets.throwBallWithMouse": true,           // Lanzar pelota con el ratón
+
+    // Markdown: Configuración de la extensión Markdown
+    "markdown.extension.toc.updateOnSave": false,     // No actualizar TOC automáticamente al guardar
+    "markdown.extension.toc.orderedList": true        // Usar listas ordenadas en la tabla de contenido
 }
 ```
 
