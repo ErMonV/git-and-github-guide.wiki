@@ -227,16 +227,26 @@ Ctrl + Shift + P → "Peacock: Change to Favorite Color"
 
 Para cambiar el color de cada ventana y diferenciar los proyectos.
 
-**VSCode Pets (mascota)**
+**Markdown All in One (actualizar tabla de contenido)**
+
+Al terminar de documentar algo en markdown, se sugiere agregar una tabla de contenido (TOC):
 
 ```text
-Ctrl + Shift + P → "VSCode Pets: Create Pet"
+Ctrl + Shift + P → "Markdown All in One: Update Table of Contents"
 ```
+
+Para corregir o actualizar la tabla de contenidos (TOC) manualmente cuando tú lo decidas.
 
 **CodeSnap (capturas de código)**
 
 ```text
 Ctrl + Shift + P → "CodeSnap: Take Snapshot"
+```
+
+**VSCode Pets (mascota)**
+
+```text
+Ctrl + Shift + P → "VSCode Pets: Create Pet"
 ```
 
 ---
