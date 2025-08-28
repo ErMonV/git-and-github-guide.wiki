@@ -221,6 +221,8 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
    git pull origin main --allow-unrelated-histories
    ```
 
+   💡 **Nota**: Este comando fusionará los historiales. Es posible que Git abra tu editor de texto para que confirmes un mensaje de commit automático. Si esto sucede, simplemente guarda y cierra el editor para aceptar el mensaje por defecto.
+
    3.3. Resuelve conflictos si Git te lo pide y luego confirma los cambios (git add + git commit).
 
    3.4. Sube los cambios fusionados al remoto (y omite el paso 4):
