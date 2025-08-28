@@ -92,6 +92,7 @@ git add . && git commit -m "Commit en detached"
 # Nuevo commit que no pertenece a ninguna rama. Si cambias de rama, se perderá.
 ```
 
+💡 Al ejecutar git commit, se abrirá tu editor de texto para que escribas el mensaje del commit. Esto es normal y esperado. Simplemente escribe tu mensaje y cierra el editor para completar la operación.
 ```mermaid
 gitGraph
     commit id: "A"
@@ -356,6 +357,8 @@ gitGraph
 git commit -m "Nuevo commit mejorado"  # Recombinas los cambios (ahora en staging)
 ```
 
+💡 **Nota**: El comando `git commit` abrirá tu editor de texto configurado (Vim, Nano, VSCode, etc.) para que escribas el mensaje del commit. Simplemente escribe tu mensaje, guarda y cierra el editor para completar la operación.
+
 ```mermaid
 gitGraph
     commit id: "A"
@@ -386,6 +389,8 @@ git reset --mixed B # Es el modo por defecto de git reset
 git add .    # Vuelve a stagear los cambios que quieres conservar
 git commit -m "Nuevo commit"  # Recombinas los cambios de forma selectiva
 ```
+
+💡 **Nota**: Al igual que con `--soft`, el comando `git commit` abrirá tu editor para que escribas el mensaje del commit. Esta es una interacción estándar en Git.
 
 #### git reset --hard \<hash\<
 
