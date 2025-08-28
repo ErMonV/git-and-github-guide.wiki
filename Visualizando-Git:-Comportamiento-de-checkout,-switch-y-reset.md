@@ -92,7 +92,8 @@ git add . && git commit -m "Commit en detached"
 # Nuevo commit que no pertenece a ninguna rama. Si cambias de rama, se perderá.
 ```
 
-💡 Al ejecutar git commit, se abrirá tu editor de texto para que escribas el mensaje del commit. Esto es normal y esperado. Simplemente escribe tu mensaje y cierra el editor para completar la operación.
+💡 **Al ejecutar `git commit`, se abrirá tu editor de texto para que escribas el mensaje del commit**. Esto es normal y esperado. Simplemente escribe tu mensaje y cierra el editor para completar la operación.
+
 ```mermaid
 gitGraph
     commit id: "A"
