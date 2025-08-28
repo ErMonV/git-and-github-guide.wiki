@@ -42,6 +42,8 @@ git stash drop stash@{0}     # Borra un stash específico
 git stash clear              # Borra TODOS los stashes
 ```
 
+**💡 Al aplicar un stash (`git stash apply` o `git stash apply`), Git recrea los cambios. Si el stash incluye cambios que fueron previamente stageados (`git add`), `git stash apply` intentará preservar ese estado de staging. Este proceso puede abrir el editor si es necesario crear un commit durante la resolución de conflictos.**
+
 ### ¿Cómo Funciona Internamente?
 
 - Git guarda los cambios en una **pila (stack) temporal** donde cada stash se almacena como **dos commits especiales**:
@@ -317,6 +319,8 @@ git cherry-pick --continue
 # Si quieres abortar el proceso
 git cherry-pick --abort
 ```
+
+💡 **Nota**: El paso `git cherry-pick --continue` abrirá el editor para confirmar el mensaje del nuevo commit. Si deseas aceptar el mensaje por defecto, simplemente guarda y cierra el editor.
 
 ### Diferencia con merge/rebase
 
@@ -594,7 +598,7 @@ gitGraph
 git rebase -i HEAD~5
 ```
 
-Se abrirá un editor con una lista de commits y acciones como:
+💡 Se abrirá tu editor de texto configurado (Vim, Nano, VSCode, etc.). Verás una lista de commits y acciones como:
 
 - `pick` (usar tal cual)
     
@@ -605,7 +609,10 @@ Se abrirá un editor con una lista de commits y acciones como:
 - `squash` (combinar commit con el anterior y juntar mensajes)
     
 - `fixup` (combinar y descartar mensaje)
-    
+
+Si usas reword o edit, Git te abrirá el editor nuevamente para que escribas los nuevos mensajes.
+
+Para abortar el rebase interactivo sin hacer cambios, simplemente cierra el editor sin guardar (en Vim, con :q!).    
 
 **Tip (auto-squash):**
 
