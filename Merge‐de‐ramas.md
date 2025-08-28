@@ -164,7 +164,7 @@ git merge feature/login # FF por defecto
 git merge --no-ff feature/login
 ```
 
-Es merge explícito SIN Fast-Forward en este caso:
+En el caso particular del diagrama del historial que estamos tomando de ejemplo, dado que ambas ramas tienen cambios nuevos, Git crea un nuevo commit de merge que una los historiales, es decir, un merge EXPLÍCITO SIN Fast-Forward:
 
 ```mermaid
 gitGraph
@@ -179,6 +179,21 @@ gitGraph
 	commit id: "F"
 	commit id: "G" tag: "📍HEAD | main"
 	merge feature/login id: "No Fast-Forward Merge"
+```
+
+**💡 ¿Al hacer git pull (git fetch + git merge) o git merge se abrió un editor de texto (Vim, Nano, VSCode)? Es normal.**
+Esto sucede porque Git necesita que confirmes el mensaje para el **commit de merge**. Simplemente:
+
+1.  **Si no hay conflictos:** El editor se abre con un mensaje pre-escrito. Ciérralo guardando el archivo para aceptarlo.
+    *   En **Vim**: Presiona `ESC`, luego escribe `:wq` y pulsa `Enter`.
+    *   En **Nano**: Presiona `Ctrl+O`, luego `Enter`, y luego `Ctrl+X`.
+    *   En **VSCode**: Cierra la pestaña y confirma que quieres guardar.
+
+2.  **Si hay conflictos:** Git te lo indicará antes. El editor se abrirá para el mensaje, pero primero debes resolver los conflictos manualmente en tus archivos, hacer `git add .` y luego `git commit`.
+
+**Para aceptar el mensaje por defecto sin abrir el editor**, usa:
+```bash
+git merge --no-ff feature/login --no-edit
 ```
 
 ### Paso 3: Resuelve Conflictos (si los hay)  
