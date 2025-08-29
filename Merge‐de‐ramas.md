@@ -19,6 +19,7 @@
 ---
 
 ## 1. ¿Qué es un Merge?
+
 Un **merge** (fusión) combina los cambios de una rama con otra, integrando el historial de commits. Es fundamental para trabajar con equipos y mantener un código organizado. 
 
 ---
@@ -181,36 +182,91 @@ gitGraph
 	merge feature/login id: "No Fast-Forward Merge"
 ```
 
-**💡 ¿Al hacer git pull (git fetch + git merge) o git merge se abrió un editor de texto (Vim, Nano, VSCode)? Es normal.**
-Esto sucede porque Git necesita que confirmes el mensaje para el **commit de merge**. Simplemente:
+**💡 ¿Al hacer git pull (git fetch + git merge) o git merge se abrió un editor de texto (Vim, Nano, VSCode)?**
 
-1.  **Si no hay conflictos:** El editor se abre con un mensaje pre-escrito. Ciérralo guardando el archivo para aceptarlo.
-    *   En **Vim**: Presiona `ESC`, luego escribe `:wq` y pulsa `Enter`.
-    *   En **Nano**: Presiona `Ctrl+O`, luego `Enter`, y luego `Ctrl+X`.
-    *   En **VSCode**: Cierra la pestaña y confirma que quieres guardar.
+Es normal. Esto sucede porque Git necesita que confirmes el mensaje para el **commit de merge**. Sigue estas instrucciones según tu caso:
 
-2.  **Si hay conflictos:** Git te lo indicará antes. El editor se abrirá para el mensaje, pero primero debes resolver los conflictos manualmente en tus archivos, hacer `git add .` y luego `git commit`.
+**Caso A: Si NO HUBO conflictos (Merge Exitoso)**
 
-**Para aceptar el mensaje por defecto sin abrir el editor**, usa:
-```bash
-git merge --no-ff feature/login --no-edit
-```
+El editor se abre **únicamente** para que confirmes o edites el mensaje del commit de merge.
 
-### Paso 3: Resuelve Conflictos (si los hay)  
-1. Git marca los archivos conflictivos:  
+1.  Verás un mensaje pre-escrito por Git (e.g., `Merge branch 'feature/login'`).
 
-   ```bash
-   git status  # Muestra archivos con "both modified"
-   ```
-   
-2. Edita los archivos (busca `<<<<<<<`, `=======`, `>>>>>>>`).  
+2. **Para ACEPTAR el mensaje por defecto:**
 
-3. Marca como resueltos:  
+    - En **Vim**: Presiona `ESC`, luego escribe `:wq` y pulsa `Enter`.
+    - En **Nano**: Presiona `Ctrl+O`, luego `Enter`, y luego `Ctrl+X`.
+    - En **VSCode**: Cierra la pestaña y confirma que quieres guardar.
 
-   ```bash
-   git add archivo_resuelto.txt
-   git commit  # Git genera un mensaje automático
-   ```
+3.  El merge se completará inmediatamente.
+
+4.  *Consejo: Para evitar que se abra el editor y aceptar el mensaje automáticamente, usa el flag `--no-edit`:*
+
+    ```bash
+    git merge --no-ff feature/login --no-edit
+    ```
+
+**Caso B: Si HUBO conflictos (Merge Fallido / Pausado)**
+
+Git te lo informará claramente en la terminal **ANTES** de abrir el editor, con un mensaje tipo `CONFLICT (content): Merge conflict in <file>`. **¡No edites el mensaje de commit todavía!**
+
+1. El editor se abrirá, pero el proceso de merge está **incompleto**.
+
+2. **Cierra el editor inmediatamente** (en Vim, con `:q!` para salir sin guardar).
+
+3. **Ve al Paso 3** para resolver los conflictos manualmente.
+
+4. *No uses `--no-edit` en este caso, ya que no evitará los conflictos.*
+
+### Paso 3: Resuelve los Conflictos Manualmente (si los hay)  
+
+Este paso es solo necesario si `git merge` reportó conflictos.
+
+1.  **Identifica los archivos con conflictos:**
+
+    ```bash
+    git status
+    ```
+
+    - Busca la sección `Unmerged paths:` y los archivos marcados como `both modified`.
+
+2.  **Edita los archivos conflictivos:**
+
+    - Abre cada archivo listado en `git status`.
+
+    - Encontrarás marcadores especiales que muestran las diferencias:
+
+      ```plaintext
+      <<<<<<< HEAD
+      Cambios realizados en la rama actual (main).
+      =======
+      Cambios realizados en la rama que estás fusionando (feature/login).
+      >>>>>>> feature/login
+      ```
+
+    - **Decide qué código conservar** (el tuyo, el de la otra rama, o una combinación de ambos).
+
+    - **Elimina todos los marcadores** (`<<<<<<<`, `=======`, `>>>>>>>`) y deja el código como debe quedar definitivamente.
+
+    - Guarda los archivos.
+
+3.  **Finaliza el merge:**
+
+    - Marca cada archivo conflictivo como resuelto usando `git add`:
+
+      ```bash
+      git add archivo_resuelto_1.txt archivo_resuelto_2.txt
+      # o
+      git add . # Para agregar todos los archivos modificados
+      ```
+
+    - **Ejecuta `git commit` para finalizar el merge:**
+
+      ```bash
+      git commit
+      ```
+
+    - Se abrirá el editor again con un mensaje predeterminado para el commit de merge. Simplemente ciérralo guardando (como en el **Caso A** del Paso 2). Git creará el commit de merge, uniendo oficialmente las historias.
 
 ```mermaid
 gitGraph
@@ -266,11 +322,15 @@ gitGraph
 ## 4. Buenas Prácticas
 
 1. **Mergea solo cuando esté listo**: Nunca merges código no probado. 
+
 2. Siempre usa --no-ff en merges importantes: Evita merges invisibles (siempre crea un commit de fusión).  
+
    ```bash
    git merge --no-ff feature/login
    ```
+
 3. Sincroniza antes de mergear:
+
    ```bash
    # Sincroniza tu rama local con el remoto:
    git pull origin main # 'git pull' si ya se estableció el upstream
@@ -278,9 +338,13 @@ gitGraph
    # Alternativa con rebase (para historial lineal):
    git pull --rebase origin main # 'git pull --rebase' si ya se estableció el upstream
    ```
+
 4. Elimina ramas mergeadas:
+
    - Reduce desorden en el repositorio
+
    - Evita confusiones futuras
+
       ```bash
      # Eliminación segura de ramas:
      # 1. Primero eliminar rama remota (si existe)
@@ -291,12 +355,17 @@ gitGraph
      # Eliminación forzada (si tiene cambios no mergeados)
      git branch -D feature/login  # ¡Cuidado! Pierdes cambios no mergeados
      ```
+
    **⚠️ Precaución**: Solo elimina ramas después de:
+
       - Haber hecho merge a la rama principal
+
       - Confirmar que todos los cambios están integrados
+
       - Asegurarte que nadie más está trabajando en esa rama
 
 5. Usa mensajes descriptivos:
+
    ```bash
    git merge --no-ff feature/login -m "FEAT: Merge login authentication system"
    ```
@@ -306,6 +375,7 @@ gitGraph
 ## 5. Comandos Clave
 
 ### Merge
+
 | Comando | Descripción | Notas |
 |---------|-------------|-------|
 | `git merge <rama>` | Fusiona una rama con la actual | Usa fast-forward si es posible |
@@ -313,12 +383,14 @@ gitGraph
 | `git merge --abort` | Cancela merge en caso de conflictos | Restaura estado anterior |
 
 ### Sincronización
+
 | Comando | Descripción | Notas |
 |---------|-------------|-------|
 | `git push -u origin <rama>` | Sube cambios y establece upstream | El `-u` configura tracking |
 | `git pull origin <rama>` | Obtiene y fusiona cambios | No establece tracking permanente |
 
 ### Limpieza de Ramas
+
 | Comando | Descripción | Notas |
 |---------|-------------|-------|
 | `git push origin --delete <rama>` | Elimina rama remota | Alternativa: `git push origin :<rama>` 
@@ -326,6 +398,7 @@ gitGraph
 | `git branch -D <rama>` | Fuerza eliminación de rama local | ¡Pérdida de cambios no mergeados! 
 
 ### Diagnóstico
+
 | Comando                           | Descripción                        | Notas                     |
 | --------------------------------- | ---------------------------------- | ------------------------- |
 | `git log --graph --oneline --all` | Muestra historial visual           | Útil para ver merges      |
@@ -337,6 +410,7 @@ gitGraph
 ## 6. Alternativas al Merge: rebase & cherry-pick
 
 - **`git rebase`**: Reorganiza el historial (para una línea de tiempo limpia).  
+
 - **`git cherry-pick`**: Copia commits específicos de una rama a otra.  
 
 Para más información respecto a ambos comandos, constulta [aquí](https://github.com/ErMonV/git-and-github-guide/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git).
@@ -344,4 +418,5 @@ Para más información respecto a ambos comandos, constulta [aquí](https://gith
 ---
 
 **⚠️ Advertencia**:  
+
 Evita `git push --force` después de un merge, ya que reescribe el historial (peligroso en equipo).
