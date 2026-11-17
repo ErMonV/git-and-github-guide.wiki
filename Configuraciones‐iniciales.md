@@ -202,28 +202,39 @@ Para más información visita: [Configuración de Git con Autenticación SSH](ht
 
 3. ⚠️ Si el nuevo repositorio remoto está vacío ve directo al paso 4.
 
-   Por otro lado, si ya existen otros archivos (por ejemplo, el README.md que opcionalmente se crea al crear el repositorio remoto), pero tu repositorio local también tiene archivos, sigue este proceso para fusionar ambos sin perder tus archivos locales:
+   Por otro lado, si el repositorio remoto ya contiene archivos (por ejemplo, el README.md que se crea opcionalmente al crear el repositorio) y tu repositorio local también tiene archivos, sigue este proceso para fusionar ambos historiales sin perder tus archivos locales:
 
-   3.1. Descarga los cambios del remoto pero sin fusionarlos aún:
+   3.1. Descarga las referencias del remoto sin modificar tus archivos aún:
 
    ```bash
-   git fetch origin # Descarga los últimos cambios del repositorio remoto (origin) pero no los fusiona con tu código local.
-   # Actualiza referencias remotas (ej: origin/main).
-   # No modifica tus archivos locales ni el historial.
+   git fetch origin
    ```
+   - Qué hace: se comunica con el repositorio remoto (origin) y actualiza tus referencias remotas (por ejemplo, origin/main). No modifica tus archivos locales ni tu historial.
    - Para qué sirve:
-      - Ver cambios nuevos en el remoto.
-      - Prepararte para decidir si fusionar (git pull) o no.
+     - Ver qué cambios nuevos hay en el remoto.
+     - Prepararte para decidir si fusionar (git pull) o no.
+   - Es la opción segura para inspeccionar qué hay nuevo en GitHub antes de mezclarlo con tu trabajo.
 
-   3.2. Fusiona los historiales permitiendo que no estén relacionados (esto preservará tus archivos locales y traerá el README remoto):
+   3.2. Fusiona los historiales permitiendo que no estén relacionados:
 
    ```bash
-   git pull origin main --allow-unrelated-histories
+   git pull origin main --allow-unrelated-histories # Es un atajo de fetch + merge
    ```
 
-   💡 **Nota**: Este comando fusionará los historiales. Es posible que Git abra tu editor de texto para que confirmes un mensaje de commit automático. Si esto sucede, simplemente guarda y cierra el editor para aceptar el mensaje por defecto.
+   - git pull descarga y fusiona automáticamente los cambios remotos en tu rama actual. Es un atajo de fetch + merge.
+   - La opción --allow-unrelated-histories es necesaria porque tu repositorio local y el remoto tienen historiales independientes (no comparten un commit ancestro común). Sin ella, Git rechazaría la fusión.
+   - Esto preservará tus archivos locales y traerá el README.md remoto.
+   
+   💡 Nota: Git puede abrir tu editor de texto para que confirmes el mensaje de commit automático de la fusión. Si ocurre, guarda y cierra el editor para aceptar el mensaje por defecto.
 
-   3.3. Resuelve conflictos si Git te lo pide y luego confirma los cambios (git add + git commit).
+   3.3. Resuelve conflictos si Git te lo pide y luego confirma los cambios:
+   
+   Si hay conflictos, edítalos manualmente y luego:
+
+   ```bash
+   git add .
+   git commit
+   ```
 
    3.4. Sube los cambios fusionados al remoto (y omite el paso 4):
 
