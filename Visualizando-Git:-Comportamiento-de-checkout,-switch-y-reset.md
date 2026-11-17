@@ -173,10 +173,10 @@ gitGraph
    Convierte tu commit huérfano en una rama segura:
    ```bash
    # Con switch
-   git switch -c new-branch  # Crea una rama en el commit actual y mueve el HEAD a esa rama, preservando así tus cambios
+   git switch -c new-branch  # Crea una rama en el commit actual y mueve el HEAD a esa rama, preservando así tus cambios. Ambos comandos hacen lo mismo
    
    # Con checkout:   
-   git checkout -b new-branch  # Ambos comandos hacen lo mismo
+   git checkout -b new-branch
    ```
 4. **💾 Recuperación de emergencia**  
 Si perdiste commits en detached HEAD:
