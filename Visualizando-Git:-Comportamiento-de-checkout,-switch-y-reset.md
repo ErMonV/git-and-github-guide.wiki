@@ -415,7 +415,7 @@ git commit -m "Nuevo commit"  # Recombinas los cambios de forma selectiva
 
 💡 **Nota**: Al igual que con `--soft`, el comando `git commit` abrirá tu editor para que escribas el mensaje del commit. Esta es una interacción estándar en Git.
 
-#### git reset --hard \<hash\<
+#### git reset --hard \<hash\>
 
 El **estado inicial** es el mismo. De igual manera suponemos que \<hash\> es B:
 
