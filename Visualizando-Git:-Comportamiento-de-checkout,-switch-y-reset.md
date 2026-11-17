@@ -115,11 +115,16 @@ gitGraph
 #### Recuperar commits en HEAD detached
 
 ```bash
-git branch new-branch  # Crea una rama en el commit actual (H, en este caso)
-
-git switch new-branch  # Mueve HEAD a la rama new-branch
-
+git branch new-branch  # Crea una referencia llamada new-branch que apunta al commit donde está HEAD ahora mismo (H), es decir, crea una "rama" en el commit donde está HEAD ahora mismo (H)
 # Así "guardamos" el commit H en una rama nueva
+```
+
+A continuación, esto se realiza solo para salir del estado detached HEAD y quedar trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
+
+```bash
+git switch new-branch  # Mueve HEAD a la rama new-branch
+# Si te quedas en detached HEAD, cualquier commit nuevo que hagas volverá a ser huérfano (a menos que crees otra rama).
+# Al hacer git switch new-branch, HEAD pasa a apuntar a la rama, y a partir de ahí los commits nuevos sí "caen" en la rama automáticamente.
 ```
 
 ```mermaid
