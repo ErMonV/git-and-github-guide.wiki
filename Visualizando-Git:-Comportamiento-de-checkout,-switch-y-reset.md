@@ -119,13 +119,26 @@ git branch new-branch  # Crea una referencia llamada new-branch que apunta al c
 # Así "guardamos" el commit H en una rama nueva
 ```
 
-A continuación, realizamos git switch solo para salir del estado detached HEAD y quedar trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
+A continuación, salimos del estado detached HEAD y quedamos trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
 
 ```bash
-git switch new-branch  # Mueve HEAD a la rama new-branch
-# Si te quedas en detached HEAD, cualquier commit nuevo que hagas volverá a ser huérfano (a menos que crees otra rama).
-# Al hacer git switch new-branch, HEAD pasa a apuntar a la rama, y a partir de ahí los commits nuevos sí "caen" en la rama automáticamente.
+# Con git switch:
+git switch new-branch
+
+# Con git checkout:
+git checkout new-branch
 ```
+
+Ambos comandos hacen exactamente lo mismo: Mueve HEAD para que apunte a la rama new-branch (en lugar de apuntar directamente al commit H).
+
+#### Un matiz importante sobre "mover HEAD"
+Fíjate en que HEAD ya estaba apuntando al commit H. Y new-branch también apunta a H. Entonces, ¿qué cambia realmente al hacer git switch new-branch?
+
+Antes: HEAD → commit H (directamente, detached).
+
+Después: HEAD → rama new-branch → commit H (indirectamente, a través de la rama).
+
+El commit al que apunta HEAD no cambia (sigue siendo H). Lo que cambia es a través de qué apunta: antes era un commit suelto, ahora es una rama. Eso es lo que te saca del estado detached. Y por eso, a partir de ahora, si haces un commit nuevo, la rama new-branch avanzará con él (en detached HEAD, HEAD avanzaría solo, sin rama).
 
 ```mermaid
 gitGraph
