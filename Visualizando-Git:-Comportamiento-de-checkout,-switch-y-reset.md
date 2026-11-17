@@ -578,10 +578,9 @@ flowchart TD
         
     - **Desplaza HEAD a un commit específico** (entra en _detached HEAD_):
         
-        bash
-        
+        ```bash
         git checkout abc123  # HEAD apunta al commit abc123 (no a una rama).
-        
+        ```     
     - Restaura archivos del repositorio al Working Directory (`git checkout -- archivo.txt`).
         
 - **Diferencia clave**:
