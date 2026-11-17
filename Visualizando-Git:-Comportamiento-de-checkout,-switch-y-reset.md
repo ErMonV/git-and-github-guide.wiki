@@ -119,7 +119,7 @@ git branch new-branch  # Crea una referencia llamada new-branch que apunta al c
 # Así "guardamos" el commit H en una rama nueva
 ```
 
-A continuación, esto se realiza solo para salir del estado detached HEAD y quedar trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
+A continuación, realizamos git switch solo para salir del estado detached HEAD y quedar trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
 
 ```bash
 git switch new-branch  # Mueve HEAD a la rama new-branch
