@@ -431,9 +431,9 @@ git reset --hard B # Descartar TODOS los cambios locales y volver al commit B:
     - Los cambios en el **Working Directory** (archivos modificados pero no commitidos).
 3. **Reescribe el historial**: Los commits posteriores a `B` (`E`, `F` y `G` en tu ejemplo) quedan huérfanos (pero temporales en `reflog`).
 
-**¡Peligro!**:
+**⚠️ ¡Peligro!**:
 - **Pérdida permanente**: Todos los cambios posteriores a `B` (stageados o no) **se eliminan del disco**.
-- **Solo para uso local**: Nunca lo uses si ya hiciste `git push` (reescribe el historial remoto).
+- **Solo para historial no compartido**: git reset --hard es un comando local; si ya hiciste git push, el reset no borra nada del remoto (GitHub sigue intacto), pero tu rama local quedará por detrás o divergente respecto al remoto. Por eso, si después intentas git push, será rechazado (non-fast-forward), porque subir B como nuevo main borraría E, F y G del remoto y Git no permite eso por defecto. Para deshacer cambios ya publicados, lo recomendable es git revert (crea un commit que deshace, sin borrar historia); si la rama es solo tuya, podrías forzar con git push --force-with-lease, pero es peligroso en ramas compartidas.
 
 **Cómo recuperarte si lo usaste por error**:
 
