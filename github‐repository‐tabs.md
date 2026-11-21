@@ -143,7 +143,7 @@ Solo lo ven quienes tienen permisos de administración.
 
 # 🦊 Parte 2: Menú lateral de un repositorio en GitLab
 
-![Interfaz de GitLab](ruta-a-tu-imagen-de-gitlab.png)
+![Interfaz de GitLab](https://github.com/ErMonV/git-and-github-guide/blob/main/images/github-repository-tabs/pic2.png)
 
 A diferencia de GitHub (que usa pestañas planas en la parte superior), GitLab organiza todas sus herramientas en un **menú lateral izquierdo agrupado por fases del ciclo de vida del desarrollo (DevOps)**. 
 
