@@ -7,14 +7,15 @@
    - 2.1 [Fast-Forward Merge](#a-fast-forward-merge)
    - 2.2 [Merge con Commit de Fusión](#b-merge-con-commit-de-fusión)
    - 2.3 [Merge con Conflictos](#c-merge-con-conflictos)
-3. [Pasos para Hacer un Merge](#3-pasos-para-hacer-un-merge)
-   - 3.1 [Actualizar rama local](#paso-1-actualiza-tu-rama-local)
-   - 3.2 [Fusionar la rama](#paso-2-fusiona-la-rama-en-la-rama-actual)
-   - 3.3 [Resolver conflictos](#paso-3-resuelve-conflictos-si-los-hay)
-   - 3.4 [Subir cambios y limpiar](#paso-4-sube-los-cambios-y-limpia)
-4. [Buenas Prácticas](#4-buenas-prácticas)
-5. [Comandos Clave](#5-comandos-clave)
-6. [Alternativas al Merge: rebase & cherry-pick](#6-alternativas-al-merge)
+3. [El Flujo de Trabajo en Equipo: Centralizado vs Fork](#3-el-flujo-de-trabajo-en-equipo-centralizado-vs-fork)
+4. [Pasos para Hacer un Merge Local](#4-pasos-para-hacer-un-merge-local-escenario-centralizado)
+   - 4.1 [Actualizar rama local](#paso-1-actualiza-tu-rama-local)
+   - 4.2 [Fusionar la rama](#paso-2-fusiona-la-rama-en-la-rama-actual)
+   - 4.3 [Resolver conflictos](#paso-3-resuelve-los-conflictos-manualmente-si-los-hay)
+   - 4.4 [Subir cambios y limpiar](#paso-4-sube-los-cambios-y-limpia)
+5. [Buenas Prácticas](#5-buenas-prácticas)
+6. [Comandos Clave](#6-comandos-clave)
+7. [Alternativas al Merge: rebase & cherry-pick](#7-alternativas-al-merge-rebase--cherry-pick)
 
 ---
 
