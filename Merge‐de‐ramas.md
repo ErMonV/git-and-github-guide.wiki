@@ -437,12 +437,9 @@ gitGraph
      ```
 
    > ⚠️ **Precaución**: Solo elimina ramas después de:
-
-      - Haber hecho merge a la rama principal
-
-      - Confirmar que todos los cambios están integrados
-
-      - Asegurarte que nadie más está trabajando en esa rama
+   > - Haber hecho merge a la rama principal
+   > - Confirmar que todos los cambios están integrados
+   > - Asegurarte que nadie más está trabajando en esa rama
 
 5. Usa mensajes descriptivos:
 
@@ -498,5 +495,4 @@ Para más información respecto a ambos comandos, constulta [aquí](https://gith
 ---
 
 > ⚠️ **Advertencia**:  
-
-Evita `git push --force` después de un merge, ya que reescribe el historial (peligroso en equipo).
+> Evita `git push --force` después de un merge, ya que reescribe el historial (peligroso en equipo).
