@@ -34,6 +34,9 @@ A continuación, exploramos ambas interfaces.
 9. [**Analyze**: Estadísticas avanzadas](#-analyze-análisis)
 10. [**Settings**: Configuración del proyecto](#️-settings-configuración)
 
+**Anexo**
+11. [**Tabla Comparativa: GitHub vs GitLab**](#️-tabla-comparativa-github-vs-gitlab)
+
 ---
 
 # 🐙 Parte 1: Pestañas de un repositorio en GitHub
@@ -213,3 +216,27 @@ Estadísticas avanzadas sobre el proyecto y el equipo (similar a *Insights* en G
 - **Contributor analytics**: Muestra quién contribuye más y cómo fluye el trabajo.
 - **CI/CD analytics**: Estadísticas de éxito/fallo de los pipelines.
 - **Repository analytics**: Gráficos de actividad del repositorio (commits a lo largo del tiempo).
+
+---
+
+## ⚖️ Tabla Comparativa: GitHub vs GitLab
+
+Aunque ambas plataformas comparten el mismo motor (Git), la forma en que nombran y agrupan sus herramientas cambia. Aquí tienes la equivalencia directa entre las funciones más importantes:
+
+| Funcionalidad | En GitHub | En GitLab | Descripción general |
+| :--- | :--- | :--- | :--- |
+| **Explorador de código** | `Code` | `Code > Repository` | Donde ves las carpetas, archivos y el último commit. |
+| **Propuestas de cambios** | `Pull Requests (PR)` | `Merge Requests (MR)` | Solicitudes para fusionar una rama con la principal (revisión de código). |
+| **Tickets / Tareas** | `Issues` | `Plan > Issues` | Reporte de bugs, tareas pendientes o propuestas de mejora. |
+| **Tableros Kanban** | `Projects` | `Plan > Issue boards` | Tableros visuales para organizar las tareas del equipo. |
+| **Automatización (CI/CD)** | `Actions` | `Build > Pipelines` | Ejecución automática de pruebas y despliegues al hacer un commit. |
+| **Documentación extra** | `Wiki` | `Plan > Wiki` | Espacio para manuales, tutoriales y guías extendidas del proyecto. |
+| **Seguridad y auditoría** | `Security` | `Secure` | Alertas de vulnerabilidades y registro de acciones administrativas. |
+| **Estadísticas del repo** | `Insights` | `Analyze` | Gráficos de actividad, contribución del equipo y tráfico. |
+| **Configuración del repo** | `Settings` | `Settings` | Cambiar visibilidad, invitar miembros, proteger ramas, etc. |
+| **Historial gráfico** | *(No tiene nombre propio, se ve en la pestaña Code)* | `Code > Repository graph` | Vista visual del árbol de commits, ramas y merges. |
+| **Marcar versiones** | `Releases` (en la barra derecha) | `Deploy > Releases` | Crear versiones estables del software (ej. `v1.0.0`). |
+
+> 💡 **Conclusión rápida**: 
+> - **GitHub** se enfoca en tener las cosas a la mano de forma directa (pestañas superiores simples).
+> - **GitLab** ofrece un ecosistema mucho más robusto y estructurado (menú lateral con fases de DevOps), lo que puede ser abrumador al principio, pero es muy potente para equipos grandes que gestionan todo el ciclo de vida del software en una sola herramienta.
