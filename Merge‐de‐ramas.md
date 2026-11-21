@@ -151,14 +151,14 @@ Este es el flujo que **debes usar cuando NO tienes permisos de escritura en el r
 
 7. **Sincroniza tu main local** (Limpieza final):
 Una vez aprobado, tu main local se quedó atrás. Debes actualizarlo:
-```bash
-git switch main
-git pull upstream main
-```
-   (Y opcionalmente, borras tu rama local y remota porque ya cumplió su ciclo).
+   ```bash
+   git switch main
+   git pull upstream main
+   ```
+      (Y opcionalmente, borras tu rama local y remota porque ya cumplió su ciclo).
 
-⚠️ **¿Por qué es un error hacer merge local a main en un Fork?**
-Si tú haces git merge feature/nueva-funcionalidad estando en main local, tu main local tendrá commits que el upstream/main no tiene. Cuando intentes hacer git pull upstream main, Git se quejará de que los historiales han divergido. Mantener tu main local limpio y espejo del original te ahorra dolores de cabeza.
+      > ⚠️ **¿Por qué es un error hacer merge local a main en un Fork?**
+      > Si tú haces git merge feature/nueva-funcionalidad estando en main local, tu main local tendrá commits que el upstream/main no tiene. Cuando intentes hacer git pull upstream main, Git se quejará de que los historiales han divergido. Mantener tu main local limpio y espejo del original te ahorra dolores de cabeza.
 
 ## 4. Pasos para Hacer un Merge Local (Escenario Centralizado)
 
@@ -246,9 +246,8 @@ gitGraph
 	merge feature/login id: "No Fast-Forward Merge"
 ```
 
-**💡 ¿Se abrió un editor de texto (Vim, Nano, VSCode)?**
-
-Es normal. Esto ocurre porque Git necesita que confirmes el mensaje del **commit de merge**. Sigue estas instrucciones según tu caso:
+> 💡 ¿Se abrió un editor de texto (Vim, Nano, VSCode)?
+> Es normal. Esto ocurre porque Git necesita que confirmes el mensaje del **commit de merge**. Sigue estas instrucciones según tu caso:
 
 **Caso A: Si NO HUBO conflictos (Merge Exitoso)**
 
@@ -395,8 +394,8 @@ gitGraph
 	commit id: "New-Commit" tag: "📍HEAD | main"
 ```
 
-**💡 ¿Por qué borrar la rama?**
-En equipos de trabajo, mantener ramas viejas acumula "basura" en el repositorio y confunde a otros desarrolladores. Una vez que el código está en main, la rama cumplió su propósito.
+> 💡 ¿Por qué borrar la rama?
+> En equipos de trabajo, mantener ramas viejas acumula "basura" en el repositorio y confunde a otros desarrolladores. Una vez que el código está en main, la rama cumplió su propósito.
 
 ---
 
@@ -437,7 +436,7 @@ En equipos de trabajo, mantener ramas viejas acumula "basura" en el repositorio 
      git branch -D feature/login  # ¡Cuidado! Pierdes cambios no mergeados
      ```
 
-   **⚠️ Precaución**: Solo elimina ramas después de:
+   > ⚠️ **Precaución**: Solo elimina ramas después de:
 
       - Haber hecho merge a la rama principal
 
@@ -498,6 +497,6 @@ Para más información respecto a ambos comandos, constulta [aquí](https://gith
 
 ---
 
-**⚠️ Advertencia**:  
+> ⚠️ **Advertencia**:  
 
 Evita `git push --force` después de un merge, ya que reescribe el historial (peligroso en equipo).
