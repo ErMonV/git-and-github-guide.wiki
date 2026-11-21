@@ -70,7 +70,7 @@ gitGraph
 	commit id: "D" tag: "feature"
 	checkout main
 	commit id: "E"
-	merge feature/login id: "Fast-Forward Merge" tag: "📍HEAD | main"
+	merge feature/login id: "Merge Commit" tag: "📍HEAD | main"
 ```
 
 ### C. Merge con Conflictos
@@ -328,7 +328,7 @@ Este paso es solo necesario si `git merge` reportó conflictos.
       git commit
       ```
 
-    - Se abrirá el editor again con un mensaje predeterminado para el commit de merge. Simplemente ciérralo guardando (como en el **Caso A** del Paso 2). Git creará el commit de merge final, uniendo oficialmente las historias.
+    - Se abrirá el editor de nuevo con un mensaje predeterminado para el commit de merge. Simplemente ciérralo guardando (como en el **Caso A** del Paso 2). Git creará el commit de merge final, uniendo oficialmente las historias.
 
 ```mermaid
 gitGraph
