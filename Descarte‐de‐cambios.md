@@ -12,22 +12,19 @@
 ## 1. git restore (Recomendado en Git moderno)
 
 **Qué hace**:
-
-- Restaura archivos desde el **Staging Area** o el **último commit** al Working Directory.
-    
-- Diseñado para reemplazar el uso ambiguo de `git checkout -- archivo`.
-    
+- Descarta los cambios locales de un archivo, restaurándolo a su estado anterior (ya sea la versión que está en el Staging Area o la del último commit).
+- Diseñado específicamente para reemplazar el uso ambiguo de `git checkout -- archivo`.
 
 #### **Casos de uso**:
 
 ```bash
-# Descarta cambios en el Working Directory (lo vuelve igual al último commit):
+# Descarta cambios en el Working Directory (lo vuelve igual al último commit o al Staging):
 git restore archivo.txt
 
-# Quita el archivo del Staging Area (pero mantiene cambios en Working Directory):
+# 2. Quita el archivo del Staging Area (unstage), pero mantiene los cambios en el Working Directory:
 git restore --staged archivo.txt
 
-# Descarta cambios en el Working Directory (trae la versión del archivo desde 2 commits atrás):
+# 3. Trae la versión de un archivo desde un commit específico (ej. 2 commits atrás):
 git restore --source=HEAD~2 archivo.txt
 ```
 
@@ -35,9 +32,9 @@ git restore --source=HEAD~2 archivo.txt
 
 **Qué hace**:
 
-- Descarta cambios en el **Working Directory** (igual que `git restore archivo.txt`).
+- Descarta cambios en el **Working Directory** (hace lo mismo que `git restore archivo.txt`).
     
-- **No puede sacar archivos del Staging** (para eso se usa `git restore --staged archivo.txt` o `git reset HEAD archivo`).
+- **No puede sacar archivos del Staging** (para eso se necesita `git restore --staged archivo.txt` o `git reset HEAD archivo`).
 
 ## 🔍 Diferencias Clave:
 
@@ -62,30 +59,30 @@ flowchart LR
     linkStyle default stroke:#FA1446,stroke-width:4px
 ```
 
-| Característica                                       | `git restore`          | `git checkout -- archivo` |
-| ---------------------------------------------------- | ---------------------- | ------------------------- |
-| **Restaurar version del Staging y quitarla de ahí**  | ✅ `--staged`          | ❌ (Requiere `git reset`) |
-| **Restaurar versiones de commits antiguos**          | ✅ `--source=<commit>` | ❌                        |
-| **Restaurar versión del último commit**              | ✅                     | ✅                        |
-| **Recomendado**                                      | ✅ (Git 2.23+)         | ⚠️ (Legacy)               |
+| Característica | `git restore` | `git checkout -- archivo` |
+| :--- | :--- | :--- |
+| **Sacar archivo del Staging (unstage)** | ✅ `--staged` | ❌ (Requiere `git reset`) |
+| **Restaurar versiones de commits antiguos** | ✅ `--source=<commit>` | ❌ (Solo trae la del HEAD actual) |
+| **Restaurar versión del último commit** | ✅ (Por defecto) | ✅ |
+| **Recomendado** | ✅ (Git 2.23+) | ⚠️ (Legacy / Obsoleto) |
 
 ## 📌 ¿Cuándo usar cada uno?
 
-1. **Para descartar cambios locales**:
+1. **Para descartar cambios locales en un archivo** (volver al último commit):
 
 ```bash
-git restore archivo.txt      # Moderno
-git checkout -- archivo.txt  # Legacy (funciona igual)
+git restore archivo.txt      # Moderno (recomendado)
+git checkout -- archivo.txt  # Legacy (funciona igual, pero no se recomienda)
 ```
     
-2. **Para sacar archivos del Staging**: 
+2. **Para sacar archivos del Staging** (deshacer un : `git add`):
 
 ```bash
 git restore --staged archivo.txt  # Moderno
-git reset HEAD archivo.txt        # Alternativa
+git reset HEAD archivo.txt        # Alternativa clásica
 ```
 
-3. **Para recuperar versiones antiguas**:
+3. **Para recuperar versiones antiguas de un archivo**:
 
 ```bash
 git restore --source=HEAD~2 archivo.txt  # Trae versión de 2 commits atrás
