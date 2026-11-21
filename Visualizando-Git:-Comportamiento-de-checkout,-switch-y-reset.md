@@ -55,7 +55,7 @@ gitGraph
 
 ---
 
-## Git checkout
+## Git checkout y Git switch
 
 ### Cambiar de commit
 
@@ -82,17 +82,20 @@ gitGraph
 ```
 
 **Cambios**:
-- Ahora HEAD es detached y apunta directamente al commit D (no a una rama)
-- Si ejecutas git status, verás: "HEAD detached at D"
+- Ahora HEAD es detached y apunta directamente al commit D (no a una rama).
+- Si ejecutas git status, verás: "HEAD detached at D".
 
-### Hacer nuevos commits desde HEAD detached
+### Recuperación de nuevos commits desde HEAD detached
+
+Si HEAD se encuentra en estado *detached* (desprendido) e inmediatamente después creas un nuevo commit, este **no pertenecerá a ninguna rama**. El commit existe en el historial de Git, pero al no haber una referencia (rama) que lo apunte, quedará huérfano. Si cambias de rama, ese commit quedará "suelto" y tarde o temprano el recolector de basura de Git lo eliminará (a menos que lo rescates con `reflog`).
 
 ```bash
 git add . && git commit -m "Commit en detached"
 # Nuevo commit que no pertenece a ninguna rama. Si cambias de rama, se perderá.
+# HEAD (detached) apunta al nuevo commit sin rama
 ```
 
-💡 **Al ejecutar `git commit`, se abrirá tu editor de texto para que escribas el mensaje del commit**. Esto es normal y esperado. Simplemente escribe tu mensaje y cierra el editor para completar la operación.
+💡 **Al ejecutar git commit, se abrirá tu editor de texto para que escribas el mensaje del commit. Esto es normal y esperado. Simplemente escribe tu mensaje y cierra el editor para completar la operación.
 
 ```mermaid
 gitGraph
@@ -109,36 +112,38 @@ gitGraph
     merge feature/login id: "Merge"
     commit id: "G" tag: "main"
 ```
+#### Recuperar commits en estado HEAD detached (desprendidos de una rama)
 
-**¡Problema!**: El nuevo commit (H) no está en ninguna rama. Si cambias de rama, se perderá.
+Para evitar perder el commit H, debes crear una referencia que lo apunte. El comando git branch new-branch crea una rama que apuntará a donde HEAD apunte en ese momento (en este caso, al commit H-staged).
 
-#### Recuperar commits en HEAD detached
+Al crear esta rama, el commit queda "anclado" o ligado a ella y ya no se perderá. Sin embargo, HEAD sigue apuntando directamente al commit y no a una rama, por lo que seguimos en estado detached.
 
 ```bash
-git branch new-branch  # Crea una referencia llamada new-branch que apunta al commit donde está HEAD ahora mismo (H), es decir, crea una "rama" en el commit donde está HEAD ahora mismo (H)
-# Así "guardamos" el commit H en una rama nueva
+git branch new-branch  # Crea una rama en el commit actual (ancla el commit)
 ```
-
-A continuación, salimos del estado detached HEAD y quedamos trabajando "normalmente" sobre una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
+Ahora, aunque el commit ya está a salvo gracias a la rama que acabamos de crear, tenemos que salir del estado HEAD detached y volver a una rama. Es una cuestión de comodidad y seguridad, no de preservar el commit:
 
 ```bash
-# Con git switch:
+# Opción moderna (recomendada):
 git switch new-branch
 
-# Con git checkout:
+# Opción clásica:
 git checkout new-branch
 ```
 
-Ambos comandos hacen exactamente lo mismo: Mueve HEAD para que apunte a la rama new-branch (en lugar de apuntar directamente al commit H).
+El cambio conceptual:
+- Antes: HEAD → commit H (directamente, estado detached).
+- Después: HEAD → rama new-branch → commit H (indirectamente, a través de la rama).
 
-#### Un matiz importante sobre "mover HEAD"
-Fíjate en que HEAD ya estaba apuntando al commit H. Y new-branch también apunta a H. Entonces, ¿qué cambia realmente al hacer git switch new-branch?
+El commit al que apunta HEAD no cambia (sigue siendo H). Lo que cambia es a través de qué apunta: antes era un commit suelto, ahora es una rama. Eso es lo que te saca del estado detached.
 
-Antes: HEAD → commit H (directamente, detached).
+A partir de ahora, si haces un nuevo commit, la rama new-branch avanzará con él. (En estado detached, HEAD avanzaría solo, sin rama, volviendo a dejar el commit huérfano).
 
-Después: HEAD → rama new-branch → commit H (indirectamente, a través de la rama).
+💡 Atajo (todo en un solo paso): Si acabas de hacer el commit en detached y quieres crear la rama y moverte a ella de golpe, puedes usar:
 
-El commit al que apunta HEAD no cambia (sigue siendo H). Lo que cambia es a través de qué apunta: antes era un commit suelto, ahora es una rama. Eso es lo que te saca del estado detached. Y por eso, a partir de ahora, si haces un commit nuevo, la rama new-branch avanzará con él (en detached HEAD, HEAD avanzaría solo, sin rama).
+```bash
+git switch -c new-branch  # (o git checkout -b new-branch)
+```
 
 ```mermaid
 gitGraph
@@ -161,20 +166,23 @@ gitGraph
 **Ahora**:
 
 - HEAD está seguro en new-branch.
-- El commit H ya no se perderá.
+- El commit H-staged (o H) ya no se perderá.
 
 **Reglas de Oro en Detached HEAD**
 
 1. **🚫 Nunca commits importantes**  
-   Evita hacer commits críticos en estado detached HEAD sin antes crear una rama.
+Evita hacer commits críticos en estado detached HEAD sin antes crear una rama.
+
 2. **🔍 Verifica tu estado**  
-   Siempre ejecuta `git status` para confirmar si estás en detached HEAD.
-3. **🆘 Solución rápida** (si ya hiciste commit) 
-   Convierte tu commit huérfano en una rama segura:
+Siempre ejecuta git status para confirmar si estás en detached HEAD.
+
+3. **🆘 Solución rápida** (si ya hiciste commit)
+Convierte tu commit huérfano en una rama segura. Ambos comandos hacen exactamente lo mismo (crean la rama en el commit actual y mueven el HEAD a ella):
+
    ```bash
    # Con switch
-   git switch -c new-branch  # Crea una rama en el commit actual y mueve el HEAD a esa rama, preservando así tus cambios. Ambos comandos hacen lo mismo
-   
+   git switch -c new-branch
+
    # Con checkout:   
    git checkout -b new-branch
    ```
@@ -186,7 +194,7 @@ Si perdiste commits en detached HEAD:
    # NOTA: toma en cuenta que si rescatas un commit, automáticamente rescatas a todos sus ancestros.
 
    # Recuperar commit perdido en una nueva rama:
-   git branch rama-rescate <hash-perdido>  # Crea rama en el commit deseado. 
+   git branch rama-rescate <hash-perdido>  # Crea rama en el commit deseado. 
    git switch rama-rescate # Vuelve al estado seguro
    ```
 
