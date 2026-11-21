@@ -23,16 +23,16 @@ A continuación, exploramos ambas interfaces.
 9. [**Settings**: Configuración del repositorio](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs/#9-settings-no-siempre-visible-para-todos)
 
 **Parte 2: GitLab**
-1. [Manage](#-manage-gestión)
-2. [Plan](#-plan-planificación)
-3. [Code](#-code-código)
-4. [Build](#-build-construcción-y-cicd)
-5. [Secure](#️-secure-seguridad)
-6. [Deploy](#-deploy-despliegue)
-7. [Operate](#️-operate-operación)
-8. [Monitor](#-monitor-monitoreo)
-9. [Analyze](#-analyze-análisis)
-10. [Settings](#-settings-configuración)
+1. [**Manage**: Gestión de miembros y etiquetas](#-manage-gestión)
+2. [**Plan**: Planificación de tareas y tableros](#-plan-planificación)
+3. [**Code**: Repositorio y Merge Requests](#-code-código)
+4. [**Build**: CI/CD y automatización](#-build-construcción-y-cicd)
+5. [**Secure**: Auditoría y vulnerabilidades](#️-secure-seguridad)
+6. [**Deploy**: Despliegue y versiones](#-deploy-despliegue)
+7. [**Operate**: Infraestructura y entornos](#️-operate-operación)
+8. [**Monitor**: Monitoreo en producción](#-monitor-monitoreo)
+9. [**Analyze**: Estadísticas avanzadas](#-analyze-análisis)
+10. [**Settings**: Configuración del proyecto](#️-settings-configuración)
 
 ---
 
