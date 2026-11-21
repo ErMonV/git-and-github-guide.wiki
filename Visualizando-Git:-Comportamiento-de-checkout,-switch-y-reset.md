@@ -559,61 +559,42 @@ flowchart TD
 
 ---
 
-## Git switch
+## git switch vs git checkout vs git reset
 
-### **Resumen: git switch vs git checkout vs git reset**
+Los tres comandos pueden parecer similares al principio, pero tienen propósitos muy distintos. Entender qué hace cada uno es clave para no cometer errores que afecten al historial.
 
 #### **1. git switch**
 
 - **Qué hace**:
-    
     - Cambia entre **ramas** (ej: `git switch main`).
-        
     - Crea y cambia a una rama nueva (`git switch -c nueva-rama`).
-        
 - **Diferencia clave**:
-    
     - Especializado **solo para cambiar ramas** (más seguro y claro que `git checkout`).
-        
     - No permite manipular commits individuales (para eso usa `git checkout <commit>`).
-        
 
 #### **2. git checkout**
 
 - **Qué hace**:
-    
     - Cambia ramas (**igual que `switch`**).
-        
     - **Desplaza HEAD a un commit específico** (entra en _detached HEAD_):
-        
         ```bash
         git checkout abc123  # HEAD apunta al commit abc123 (no a una rama).
-        ```     
+        ```
     - Restaura archivos del repositorio al Working Directory (`git checkout -- archivo.txt`).
         
 - **Diferencia clave**:
-    
     - Es un **"navaja suiza"** (hace muchas cosas, lo que puede confundir).
-        
     - `git switch` y `git restore` fueron creados para reemplazar sus funciones principales.
-        
 
 #### **3. git reset**
-
 - **Qué hace**:
-    
     - **Mueve HEAD y la rama actual** a un commit anterior (reescribe el historial).
-        
     - Tres modos:
-        
-        - `--soft`: Conserva cambios en **Staging**.
-            
-        - `--mixed` (default): Conserva cambios en **Working Directory**.
-            
+        - `--soft`: Conserva cambios en **Staging** (listos para commit).
+        - `--mixed` (default): Conserva cambios en **Working Directory**.     
         - `--hard`: **Borra todo** (Staging + Working Directory).
             
 - **Diferencia clave**:
-    
     - **No cambia entre ramas**, sino que **modifica el historial** de la rama actual.
 
 ### **Tabla Comparativa**
@@ -626,40 +607,38 @@ flowchart TD
 
 ### **¿Cuándo usar cada uno?**
 
-- Para **cambiar de rama**: `git switch` (recomendado) o `git checkout`.
-    
-- Para **explorar commits viejos**: `git checkout <hash>`.
-    
+- Para **cambiar de rama**: `git switch` (recomendado) o `git checkout`.    
+- Para **explorar commits viejos**: `git switch --detach <hash>` o `git checkout <hash>`.
 - Para **deshacer commits locales**: `git reset --soft/--mixed`.
-    
 - Para **descargar archivos del repositorio**: `git restore` (o `git checkout -- archivo`).
-    
 
 👉 **Regla mnemotécnica**:
 
-- `switch` → Solo ramas.
-    
+- `switch` → Solo ramas. 
 - `checkout` → Ramas + commits + archivos.
-    
 - `reset` → Borrar/reescribir commits.
+- `restore` → Solo archivos (el reemplazo moderno de la parte de archivos de checkout).
 
 ---
 
 ## HEAD Local vs HEAD Remoto
 
+Aunque ambos se llamen "HEAD", representan conceptos distintos con propósitos distintos.
+
 ### Comportamiento de HEAD en local
-- **HEAD local** es dinámico y se mueve con cada:
+- **HEAD local** es **dinámico**: se mueve constantemente para indicar dónde estás parado.
+- Cambia con cada una de estas acciones:
   - `git switch` / `git checkout`
   - `git reset`
   - `git commit`
   - `git merge` / `git rebase`
-- Indica tu posición actual en el repositorio local
+- **Propósito**: Es tu marcador de posición de trabajo actual. Indica sobre qué rama (o commit, si está en *detached*) se aplicarán los próximos cambios.
 
 ### Comportamiento de HEAD en remoto (`origin/HEAD`)
-- **`origin/HEAD`** es estático y simbólico
-- **Siempre apunta** a la branch por defecto del repositorio remoto (normalmente `main` o `master`)
-- **No cambia** automáticamente cuando creas nuevas branches
-- Es solo una referencia que indica "la branch principal de este repo"
+- **`origin/HEAD`** es una **referencia simbólica** que vive en tu repositorio local.
+- **Apunta** a la rama por defecto del repositorio remoto (normalmente `main` o `master`).
+- **No cambia** automáticamente cuando tú creas ramas locales.
+- **Propósito**: Es un "faro" informativo que te dice cuál es la rama principal del proyecto en el servidor.
 
 ### Ejemplo visual
 ```
@@ -667,11 +646,14 @@ En local:
 HEAD → dummy1  (porque hiciste `git switch dummy1`)
 
 En remoto:
-origin/HEAD → origin/master  (siempre apunta aquí, NUNCA cambia)
-origin/dummy1 existe pero origin/HEAD no apunta ahí
+origin/HEAD → origin/master (apunta a la rama principal del remoto)
+origin/dummy1 existe como referencia remota, pero origin/HEAD no apunta ahí
 ```
 
 ### ¿Por qué esta diferencia?
-- **HEAD local**: Tu posición de trabajo actual
-- **origin/HEAD**: Indicador de la branch principal del proyecto remoto
-- Son conceptos diferentes con propósitos diferentes
+- **HEAD local**: Responde a *"¿Dónde estoy trabajando ahora mismo?"*.
+- **origin/HEAD**: Responde a *"¿Cuál es la rama principal de ese repositorio remoto?"*.
+
+Son conceptos diferentes. El local se mueve contigo; el remoto es una etiqueta fija que te indica la rama oficial del proyecto.
+
+> ⚠️ **Nota importante**: Aunque decimos que `origin/HEAD` es "estático", **no es inmutable**. Puede cambiar si el administrador del repositorio remoto cambia la rama por defecto en GitLab/GitHub (por ejemplo, de `master` a `main`). Al hacer `git fetch`, Git actualizará `origin/HEAD` para reflejar el nuevo estándar del servidor.
