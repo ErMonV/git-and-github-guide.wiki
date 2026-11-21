@@ -51,7 +51,7 @@ gitGraph
     
 ### B. Merge con Commit de Fusión
 
-Cuando ambas ramas tienen cambios nuevos, Git crea un **nuevo commit de merge** que une los historiales.  
+Cuando ambas ramas tienen cambios nuevos (la rama destino avanzó después de que creaste tu rama), Git crea un **nuevo commit de merge** que une ambos historiales.
 
 **Ejemplo**:  
 
@@ -92,8 +92,76 @@ gitGraph
 ```
 
 ---
+## 3. El Flujo de Trabajo en Equipo: Centralizado vs Fork
 
-## 3. Pasos para Hacer un Merge 
+Cuando trabajas en equipo, es vital entender **quién es el dueño del código y dónde se hace el merge final**. No es lo mismo trabajar en un repositorio donde tienes permisos de escritura, que contribuir a un proyecto open-source o de otra área de la empresa donde no los tienes.
+
+### Escenario A: Centralizado (Tienes permisos en el `origin`)
+
+Este es el flujo tradicional en muchas empresas pequeñas o equipos cerrados. Todos los desarrolladores clonan el mismo repositorio original y tienen permisos para subir ramas directamente a él (haciendo `push` a `origin`).
+
+**El flujo paso a paso:**
+1. **Sincronizas tu `main` local** con el servidor: `git switch main` y `git pull origin main`.
+2. **Creas tu rama de trabajo**: `git switch -c feature/login`.
+3. **Trabajas, commiteas y subes tu rama al servidor**: `git add .`, `git commit -m "..."`, `git push origin feature/login`.
+4. **Fusionas localmente**: Te mueves a `main` (`git switch main`), te aseguras de tener lo último (`git pull origin main`) y fusionas tu rama (`git merge feature/login`).
+5. **Subes el resultado final**: `git push origin main`.
+6. *(Opcional)* Creas un Merge Request en la web desde tu rama hacia `main` para que otro compañero revise tu código antes de fusionarlo.
+
+> **Nota:** En este flujo, el merge final puede ocurrir en tu computadora (paso 4) o en la nube (paso 6), dependiendo de las reglas de la empresa.
+
+---
+
+### Escenario B: Fork (El estándar en la industria)
+
+Este es el flujo que **debes usar cuando NO tienes permisos de escritura en el repositorio original**. Ocurre cuando haces un Fork. Tú tienes tu propia copia en la nube (tu `origin`), pero el repositorio de la empresa o del proyecto original vive en otro lugar (lo llamaremos `upstream`).
+
+**La regla de oro:** En este flujo, **NUNCA hagas merge de tu rama de trabajo hacia tu `main` local**. Tu `main` local debe ser un espejo exacto de `upstream/main` para no ensuciar tu copia. El merge final siempre lo hace el administrador en la nube.
+
+**El flujo paso a paso:**
+
+1. **Sincroniza tu `main` local con el original `upstream/main` (no con tu fork `origin/main`):**
+   Te aseguras de tener lo último que la empresa subió al proyecto original.
+   ```bash
+   git switch main
+   git pull upstream main
+   ´´´
+
+2. Crea tu rama de trabajo desde ese main actualizado
+   ```bash
+   git switch -c feature/nueva-funcionalidad
+   ´´´
+
+3. Trabaja, haz commits y sube tu rama a TU fork (tu origin)
+   ```bash
+   git add .
+   git commit -m "Feat: nueva funcionalidad"
+   git push origin feature/nueva-funcionalidad
+   ´´´
+   Nota: Aquí subes la rama a tu fork para respaldarla y compartirla.
+
+4. **NO hagas merge local**. En su lugar, ve a la interfaz web (GitLab o GitHub) y crea un Merge Request (o Pull Request).
+   - Source branch: ´feature/nueva-funcionalidad´ (de tu fork).
+   - Target branch: ´main (del upstream, el repositorio original)´.
+
+5. **Revisión y Aprobación**: Tus compañeros revisan tu código directamente en la web. Si hay cambios, los haces en tu rama local, haces push de nuevo, y la web se actualiza automáticamente.
+
+6. **El Merge final en la nube**: El administrador del proyecto hace clic en "Merge" en la web. GitLab/GitHub fusiona tu código en el main del upstream. Tú no haces nada en tu consola para este paso.
+
+7. **Sincroniza tu main local** (Limpieza final):
+Una vez aprobado, tu main local se quedó atrás. Debes actualizarlo:
+´´´bash
+git switch main
+git pull upstream main
+´´´
+   (Y opcionalmente, borras tu rama local y remota porque ya cumplió su ciclo).
+
+⚠️ **¿Por qué es un error hacer merge local a main en un Fork?**
+Si tú haces git merge feature/nueva-funcionalidad estando en main local, tu main local tendrá commits que el upstream/main no tiene. Cuando intentes hacer git pull upstream main, Git se quejará de que los historiales han divergido. Mantener tu main local limpio y espejo del original te ahorra dolores de cabeza.
+
+## 4. Pasos para Hacer un Merge Local (Escenario Centralizado)
+
+*Nota: Si trabajas con Fork, el merge final se hace en la interfaz web, no en tu consola.*
 
 ### Paso 1: Actualiza tu rama local
 
@@ -109,9 +177,7 @@ gitGraph
 	commit id: "D" tag: "📍HEAD | feature"
 ```
 
-Observa los commits de la rama main antes de sincronizar con el repositorio remoto.
-
-Antes de fusionar las ramas (paso 2), pasamos a la rama main y jalamos los cambios desde el repositorio remoto:
+Antes de fusionar, debes actualizar la rama receptora (main) con los últimos cambios del servidor:
 
 ```bash
 git switch main # Cambia a la rama main
@@ -127,18 +193,16 @@ gitGraph
 	commit id: "D" tag: "feature"
 ```
 
-```bash
-# Sincroniza con el repositorio remoto:
+Sincroniza con el repositorio remoto:
 
+´´´bash
 # Opción 1: Forma explícita:
 git pull origin main  
-# Esto equivale a ejecutar secuencialmente:
-# 1. git fetch origin main   → Descarga únicamente los cambios de la rama main del repositorio remoto (origin) (sin fusionar)
-# 2. git merge origin/main  → Fusiona los cambios de la rama remota (origin/main) en tu rama local actual
+# Equivale a: git fetch origin main + git merge origin/main
 
-# Opción 2: Forma abreviada (si previamente configuraste upstream)
+# Opción 2: Forma abreviada (si ya configuraste el upstream)
 git pull
-```
+´´´
 
 ```mermaid
 gitGraph
@@ -158,14 +222,13 @@ gitGraph
 
 ```bash
 # Opción 1: Merge con Fast-Forward (si es posible)
-# No crea commit de merge, Git simplemente mueve el puntero de la rama destino hacia adelante.
 git merge feature/login # FF por defecto
 
 # Opción 2: Merge explícito SIN Fast-Forward (siempre crea commit de merge)
 git merge --no-ff feature/login
 ```
 
-En el caso particular del diagrama del historial que estamos tomando de ejemplo, dado que ambas ramas tienen cambios nuevos, Git crea un nuevo commit de merge que una los historiales, es decir, un merge EXPLÍCITO SIN Fast-Forward:
+En el caso particular del diagrama del historial que estamos tomando de ejemplo, dado que ambas ramas tienen cambios nuevos, Git crea un nuevo commit de merge que una los historiales, es decir, un merge EXPLÍCITO (SIN Fast-Forward):
 
 ```mermaid
 gitGraph
@@ -182,15 +245,13 @@ gitGraph
 	merge feature/login id: "No Fast-Forward Merge"
 ```
 
-**💡 ¿Al hacer git pull (git fetch + git merge) o git merge se abrió un editor de texto (Vim, Nano, VSCode)?**
+**💡 ¿Se abrió un editor de texto (Vim, Nano, VSCode)?**
 
-Es normal. Esto sucede porque Git necesita que confirmes el mensaje para el **commit de merge**. Sigue estas instrucciones según tu caso:
+Es normal. Esto ocurre porque Git necesita que confirmes el mensaje del **commit de merge**. Sigue estas instrucciones según tu caso:
 
 **Caso A: Si NO HUBO conflictos (Merge Exitoso)**
 
-El editor se abre **únicamente** para que confirmes o edites el mensaje del commit de merge.
-
-1.  Verás un mensaje pre-escrito por Git (e.g., `Merge branch 'feature/login'`).
+1. El editor se abre solo para que confirmar el mensaje. Verás un mensaje pre-escrito por Git (e.g., `Merge branch 'feature/login'`).
 
 2. **Para ACEPTAR el mensaje por defecto:**
 
@@ -208,15 +269,16 @@ El editor se abre **únicamente** para que confirmes o edites el mensaje del com
 
 **Caso B: Si HUBO conflictos (Merge Fallido / Pausado)**
 
-Git te lo informará claramente en la terminal **ANTES** de abrir el editor, con un mensaje tipo `CONFLICT (content): Merge conflict in <file>`. **¡No edites el mensaje de commit todavía!**
+Git te lo informará claramente en la terminal **ANTES** de abrir el editor, con un mensaje como `CONFLICT (content): Merge conflict in <file>`. 
+**¡No edites el mensaje de commit todavía!**
 
 1. El editor se abrirá, pero el proceso de merge está **incompleto**.
 
 2. **Cierra el editor inmediatamente** (en Vim, con `:q!` para salir sin guardar).
 
-3. **Ve al Paso 3** para resolver los conflictos manualmente.
+3. Ve a **Paso 3** para resolver los conflictos manualmente.
 
-4. *No uses `--no-edit` en este caso, ya que no evitará los conflictos.*
+4. *Usar `--no-edit` en este caso NO evitará los conflictos*.
 
 ### Paso 3: Resuelve los Conflictos Manualmente (si los hay)  
 
@@ -266,7 +328,7 @@ Este paso es solo necesario si `git merge` reportó conflictos.
       git commit
       ```
 
-    - Se abrirá el editor again con un mensaje predeterminado para el commit de merge. Simplemente ciérralo guardando (como en el **Caso A** del Paso 2). Git creará el commit de merge, uniendo oficialmente las historias.
+    - Se abrirá el editor again con un mensaje predeterminado para el commit de merge. Simplemente ciérralo guardando (como en el **Caso A** del Paso 2). Git creará el commit de merge final, uniendo oficialmente las historias.
 
 ```mermaid
 gitGraph
@@ -286,26 +348,41 @@ gitGraph
 
 ### Paso 4: Sube los cambios y limpia
 
+Una vez que el merge se completó con éxito en tu computadora, el historial local de `main` tiene commits nuevos (incluyendo el commit de merge). Ahora debes subir esos cambios a tu repositorio remoto y hacer limpieza.
+
+> 💡 **Aclaración importante sobre la palabra "upstream"**:
+> En Git, "upstream" tiene dos significados que pueden confundirse:
+> 1. **El remoto llamado `upstream`**: El repositorio original de la empresa (del cual hiciste el Fork).
+> 2. **El "upstream" de seguimiento (tracking)**: La rama remota a la que tu rama local está "casada" o vinculada por defecto.
+> El flag `-u` en el comando de abajo se refiere al **significado 2** (vincula tu `main` local con tu `origin/main`). No tiene nada que ver con el repositorio de la empresa.
+
+**Subir cambios al remoto:**
+
 ```bash
-# Subir cambios al remoto:
-
-# Opción 1: Push con seguimiento de upstream
+# Opción 1: Push con seguimiento (tracking)
 git push -u origin main
-# El flag -u establece la relación de tracking para futuros pushes/pulls
+# El flag -u (o --set-upstream) establece el vínculo entre tu rama local "main" 
+# y la rama remota "main" de tu Fork (origin).
+# Gracias a esto, en el futuro solo tendrás que escribir "git push" o "git pull"
+# y Git sabrá a dónde ir, sin necesidad de repetir "origin main".
 
-# Opción 2 (Si ya existe upstream configurado):
+# Opción 2 (Si ya estableciste el seguimiento previamente con -u):
 git push
+´´´
 
-# Eliminación segura de ramas:
+**Eliminación segura de ramas:**
+Como tu rama ´feature/login´ ya fue fusionada y sus cambios ya están a salvo en main, es hora de borrarla para mantener el repositorio limpio.
 
-# 1. Primero eliminar rama remota (si existe)
+```bash
+# 1. Primero eliminar la rama remota (en tu Fork)
 git push origin --delete feature/login
 
-# 2. Luego eliminar rama local (solo si está mergeada)
+# 2. Luego eliminar la rama local (esto solo funciona si Git detecta que ya está mergeada)
 git branch -d feature/login
-# Eliminación forzada (si tiene cambios no mergeados)
-git branch -D feature/login  # ¡Cuidado! Pierdes cambios no mergeados
-```
+
+# Eliminación forzada (Úsalo solo si estás 100% seguro)
+git branch -D feature/login  # ¡Cuidado! Si la rama no estaba mergeada, pierdes los cambios
+´´´
 
 ```mermaid
 gitGraph
@@ -317,9 +394,12 @@ gitGraph
 	commit id: "New-Commit" tag: "📍HEAD | main"
 ```
 
+**💡 ¿Por qué borrar la rama?**
+En equipos de trabajo, mantener ramas viejas acumula "basura" en el repositorio y confunde a otros desarrolladores. Una vez que el código está en main, la rama cumplió su propósito.
+
 ---
 
-## 4. Buenas Prácticas
+## 5. Buenas Prácticas
 
 1. **Mergea solo cuando esté listo**: Nunca merges código no probado. 
 
@@ -372,7 +452,7 @@ gitGraph
 
 ---
 
-## 5. Comandos Clave
+## 6. Comandos Clave
 
 ### Merge
 
@@ -407,7 +487,7 @@ gitGraph
 
 ---
 
-## 6. Alternativas al Merge: rebase & cherry-pick
+## 7. Alternativas al Merge: rebase & cherry-pick
 
 - **`git rebase`**: Reorganiza el historial (para una línea de tiempo limpia).  
 
