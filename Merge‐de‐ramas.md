@@ -125,19 +125,19 @@ Este es el flujo que **debes usar cuando NO tienes permisos de escritura en el r
    ```bash
    git switch main
    git pull upstream main
-   ´´´
+   ```
 
 2. Crea tu rama de trabajo desde ese main actualizado
    ```bash
    git switch -c feature/nueva-funcionalidad
-   ´´´
+   ```
 
 3. Trabaja, haz commits y sube tu rama a TU fork (tu origin)
    ```bash
    git add .
    git commit -m "Feat: nueva funcionalidad"
    git push origin feature/nueva-funcionalidad
-   ´´´
+   ```
    Nota: Aquí subes la rama a tu fork para respaldarla y compartirla.
 
 4. **NO hagas merge local**. En su lugar, ve a la interfaz web (GitLab o GitHub) y crea un Merge Request (o Pull Request).
@@ -150,10 +150,10 @@ Este es el flujo que **debes usar cuando NO tienes permisos de escritura en el r
 
 7. **Sincroniza tu main local** (Limpieza final):
 Una vez aprobado, tu main local se quedó atrás. Debes actualizarlo:
-´´´bash
+```bash
 git switch main
 git pull upstream main
-´´´
+```
    (Y opcionalmente, borras tu rama local y remota porque ya cumplió su ciclo).
 
 ⚠️ **¿Por qué es un error hacer merge local a main en un Fork?**
@@ -195,14 +195,14 @@ gitGraph
 
 Sincroniza con el repositorio remoto:
 
-´´´bash
+```bash
 # Opción 1: Forma explícita:
 git pull origin main  
 # Equivale a: git fetch origin main + git merge origin/main
 
 # Opción 2: Forma abreviada (si ya configuraste el upstream)
 git pull
-´´´
+```
 
 ```mermaid
 gitGraph
@@ -368,7 +368,7 @@ git push -u origin main
 
 # Opción 2 (Si ya estableciste el seguimiento previamente con -u):
 git push
-´´´
+```
 
 **Eliminación segura de ramas:**
 Como tu rama ´feature/login´ ya fue fusionada y sus cambios ya están a salvo en main, es hora de borrarla para mantener el repositorio limpio.
@@ -382,7 +382,7 @@ git branch -d feature/login
 
 # Eliminación forzada (Úsalo solo si estás 100% seguro)
 git branch -D feature/login  # ¡Cuidado! Si la rama no estaba mergeada, pierdes los cambios
-´´´
+```
 
 ```mermaid
 gitGraph
