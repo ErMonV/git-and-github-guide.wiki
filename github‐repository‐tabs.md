@@ -1,4 +1,4 @@
-# 📌 Explorando un Repositorio: GitHub vs GitLab
+# Explorando un Repositorio: GitHub vs GitLab
 
 Aunque GitHub y GitLab comparten la misma base (ambos son plataformas para alojar repositorios Git), su interfaz y la forma en que agrupan las herramientas cambian ligeramente. 
 
