@@ -24,8 +24,7 @@
 
       * [Domina git: stash, diff, tags y más](https://github.com/ErMonV/Git-GitHub-Notes/wiki/Otros%E2%80%90comandos%E2%80%90de%E2%80%90git)
 
-      * [Ventanas de un Repositorio: GitHub vs GitLab
-](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs)
+      * [Ventanas de un Repositorio: GitHub vs GitLab](https://github.com/ErMonV/git-and-github-guide/wiki/github%E2%80%90repository%E2%80%90tabs)
 
       * [Fork & Pull Request](https://github.com/ErMonV/git-and-github-guide/wiki/fork%E2%80%90and%E2%80%90pull%E2%80%90request)
 
